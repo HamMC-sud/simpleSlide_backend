@@ -1,0 +1,668 @@
+import { initTemplateOne, initTemplateTwo } from './templates.js';
+const baseWidth = 1510;
+const baseHeight = 849;
+let i = 0
+export function updateScale() {
+  const slides = document.querySelectorAll('.editor-slide');
+
+  slides.forEach(slide => {
+    const scaler = slide?.querySelector('.editor-slide-scaler');
+    console.log(i++ ,slide );
+    
+    const inner = slide?.querySelector('.editor-slide-inner');
+    const availableWidth = scaler?.clientWidth;
+    const availableHeight = scaler.clientHeight;
+    const scaleX = availableWidth / baseWidth;
+    const scaleY = availableHeight / baseHeight;
+    const scale = Math.min(scaleX, scaleY);
+    inner.style.setProperty('--scale', scale);
+  });
+}
+
+export function initDragAndDrop(elementsSelector, containerSelector) {
+  const containers = document.querySelectorAll(containerSelector);
+
+  containers.forEach(container => {
+    if (!container) return;
+
+    let draggedEl = null;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    const paddingThreshold = 10;
+
+    function getScale(element) {
+      // Get the closest scaled parent with the --scale variable
+      const inner = element.closest('.editor-slide-inner');
+      if (!inner) return 1;
+
+      const scale = parseFloat(getComputedStyle(inner).getPropertyValue('--scale'));
+      return isNaN(scale) ? 1 : scale;
+    }
+
+    function isInBorderZone(e) {
+      const rect = e.target.getBoundingClientRect();
+      const offsetX = e.clientX - rect.left;
+      const offsetY = e.clientY - rect.top;
+      return (
+        offsetX < paddingThreshold ||
+        offsetX > rect.width - paddingThreshold ||
+        offsetY < paddingThreshold ||
+        offsetY > rect.height - paddingThreshold
+      );
+    }
+
+    function onMouseDown(e) {
+      const target = e.target.closest(elementsSelector);
+      if (!target || !isInBorderZone(e)) return;
+
+      e.target.style.cursor = "grab";
+
+      if (target.isContentEditable) {
+        target.setAttribute("data-was-editable", "true");
+        target.contentEditable = false;
+      }
+
+      draggedEl = target;
+
+      const rect = draggedEl.getBoundingClientRect();
+      const scale = getScale(draggedEl);
+
+      offsetX = (e.clientX - rect.left) / scale;
+      offsetY = (e.clientY - rect.top) / scale;
+
+      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mouseup", onMouseUp);
+      e.preventDefault();
+    }
+
+    function onMouseMove(e) {
+      if (!draggedEl) return;
+
+      const scale = getScale(draggedEl);
+      const containerRect = container.getBoundingClientRect();
+      const draggedRect = draggedEl.getBoundingClientRect();
+
+      let newLeft = (e.clientX - containerRect.left) / scale - offsetX;
+      let newTop = (e.clientY - containerRect.top) / scale - offsetY;
+
+      // Clamp position so element doesn't go outside container
+      const maxLeft = (container.clientWidth / scale) - draggedEl.offsetWidth;
+      const maxTop = (container.clientHeight / scale) - draggedEl.offsetHeight;
+
+      newLeft = Math.min(Math.max(0, newLeft), maxLeft);
+      newTop = Math.min(Math.max(0, newTop), maxTop);
+
+      draggedEl.style.left = `${newLeft}px`;
+      draggedEl.style.top = `${newTop}px`;
+    }
+
+
+    function onMouseUp(e) {
+      if (draggedEl) {
+        if (draggedEl.getAttribute("data-was-editable") === "true") {
+          draggedEl.contentEditable = true;
+          draggedEl.removeAttribute("data-was-editable");
+        }
+
+        draggedEl = null;
+      }
+
+      document.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("mouseup", onMouseUp);
+      e.preventDefault();
+    }
+
+    container.addEventListener("mousedown", onMouseDown);
+  });
+}
+
+
+// landscape: 16:9
+// portrait: 9:16
+// classic: 4:3
+// no-image
+export const templateOneParams = {
+  title_slide: {
+    // Параметры титульного слайда
+    default: {
+      positions: {
+        title: { x: 100, y: 100 },
+        text: { x: 100, y: 280 },
+        author_slide: { x: 100, y: 600 },
+        image: { x: 850, y: 60 },
+
+      },
+      styles: {
+        title: { width: 500, font_size: 28 },
+        text: { width: 700, font_size: 20 },
+        author_slide: { width: 700, font_size: 20 },
+        image: { height: 600, width: 600 }
+      }
+    }
+  },
+  landscape: {
+    // Параметры для всех видов отоброжений 16 на 9
+    threeTexts: {
+      positions: {
+        title: { x: 100, y: 50 },
+        textOne: { x: 100, y: 170 },
+        textTwo: { x: 560, y: 170 },
+        textThree: { x: 1060, y: 170 },
+        image: { x: 850, y: 60 },
+      },
+      styles: {
+        title: { width: 500, font_size: 28 },
+        text: { width: 300, font_size: 20 },
+        image: { height: 600, width: 600 }
+      }
+    },
+    oneTextLeft: {
+      positions: {
+        title: { x: 100, y: 100 },
+        textOne: { x: 100, y: 250 },
+        image: { x: 850, y: 60 },
+      },
+      styles: {
+        title: { width: 500, font_size: 28 },
+        text: { width: 700, font_size: 20 },
+        image: { height: 600, width: 600 }
+      }
+    },
+    oneTextBottom: {
+      positions: {
+        title: { x: 100, y: 450 },
+        textOne: { x: 100, y: 550 },
+        image: { x: 850, y: 60 },
+      },
+      styles: {
+        title: { width: 500, font_size: 32 },
+        text: { width: 700, font_size: 20 },
+        image: { height: 600, width: 600 }
+      }
+    }
+  },
+  portrait: {
+    // Параметры для всех видов отоброжений 9 на 16
+    threeTexts: {
+      positions: {
+        title: { x: 100, y: 130 },
+        textOne: { x: 100, y: 250 },
+        textTwo: { x: 100, y: 350 },
+        textThree: { x: 100, y: 450 },
+        image: { x: 1060, y: 50 },
+      },
+      styles: {
+        title: { width: 500, font_size: 32 },
+        text: { width: 700, font_size: 20 },
+        image: { width: 420, height: 747 }
+      }
+    },
+    twoTexts: {
+      positions: {
+        title: { x: 565, y: 130 },
+        textOne: { x: 565, y: 250 },
+        textTwo: { x: 565, y: 450 },
+        image: { x: 60, y: 50 },
+      },
+      styles: {
+        title: { width: 500, font_size: 32 },
+        text: { width: 700, font_size: 20 },
+        image: { width: 420, height: 750 }
+      }
+    }
+  },
+  classic: {
+    twoTextsLeft: {
+      positions: {
+        title: { x: 100, y: 130 },
+        textOne: { x: 100, y: 250 },
+        textTwo: { x: 100, y: 450 },
+        image: { x: 869, y: 63 },
+      },
+      styles: {
+        title: { width: 500, font_size: 32 },
+        text: { width: 700, font_size: 20 },
+        image: { width: 585, height: 750 }
+      }
+    },
+    twoTextsRight: {
+      positions: {
+        title: { x: 700, y: 130 },
+        textOne: { x: 700, y: 250 },
+        textTwo: { x: 700, y: 450 },
+        image: { x: 55, y: 63 },
+      },
+      styles: {
+        title: { width: 500, font_size: 32 },
+        text: { width: 700, font_size: 20 },
+        image: { width: 585, height: 750 }
+      }
+    }
+  },
+  only_text: {
+    oneCenter: {
+      positions: {
+        title: { x: 200, y: 230 },
+        textOne: { x: 200, y: 350 },
+      },
+      styles: {
+        title: { width: 500, font_size: 32 },
+        textOne: { width: 1200, font_size: 20 },
+      }
+    },
+    oneLeft: {
+      positions: {
+        title: { x: 100, y: 130 },
+        textOne: { x: 100, y: 250 },
+      },
+      styles: {
+        title: { width: 500, font_size: 32 },
+        textOne: { width: 900, font_size: 20 },
+      }
+    },
+    oneRight: {
+      positions: {
+        title: { x: 500, y: 130 },
+        textOne: { x: 500, y: 250 },
+      },
+      styles: {
+        title: { width: 500, font_size: 32 },
+        textOne: { width: 900, font_size: 20 },
+      }
+    },
+    twoColumns: {
+      positions: {
+        title: { x: 175, y: 50 },
+        textOne: { x: 175, y: 250 },
+        textTwo: { x: 175, y: 450 },
+        image: { x: 55, y: 63 },
+      },
+      styles: {
+        title: { width: 500, font_size: 32 },
+        textOne: { width: 1200, font_size: 20 },
+        textTwo: { width: 1200, font_size: 20 },
+        image: { width: 585, height: 750 }
+      }
+    },
+    twoFlex: {
+      positions: {
+        title: { x: 175, y: 50 },
+        textOne: { x: 175, y: 200 },
+        textTwo: { x: 825, y: 200 },
+        image: { x: 55, y: 63 },
+      },
+      styles: {
+        title: { width: 500, font_size: 32 },
+        textOne: { width: 500, font_size: 20 },
+        textTwo: { width: 500, font_size: 20 },
+        image: { width: 585, height: 750 }
+      }
+    },
+    threeColumns: {
+      positions: {
+        title: { x: 175, y: 50 },
+        textOne: { x: 175, y: 200 },
+        textTwo: { x: 175, y: 400 },
+        textThree: { x: 175, y: 600 },
+      },
+      styles: {
+        title: { width: 600, font_size: 32 },
+        textOne: { width: 800, font_size: 20 },
+        textTwo: { width: 800, font_size: 20 },
+        textThree: { width: 800, font_size: 20 },
+      }
+    },
+    threeChaotic: {
+      positions: {
+        title: { x: 150, y: 50 },
+        textOne: { x: 150, y: 200 },
+        textTwo: { x: 150, y: 500 },
+        textThree: { x: 900, y: 500 },
+      },
+      styles: {
+        title: { width: 600, font_size: 32 },
+        textOne: { width: 1100, font_size: 20 },
+        textTwo: { width: 500, font_size: 20 },
+        textThree: { width: 500, font_size: 20 },
+      }
+    },
+    threeFlex: {
+      positions: {
+        title: { x: 50, y: 100 },
+        textOne: { x: 50, y: 250 },
+        textTwo: { x: 550, y: 250 },
+        textThree: { x: 1050, y: 250 },
+      },
+      styles: {
+        title: { width: 600, font_size: 32 },
+        textOne: { width: 400, font_size: 20 },
+        textTwo: { width: 400, font_size: 20 },
+        textThree: { width: 400, font_size: 20 },
+      }
+    }
+  },
+  thanks_slide: {
+    thanksSlide: {
+      positions: {
+        title: { x: 150, y: 400 },
+        textOne: { x: 150, y: 200 },
+      },
+      styles: {
+        title: { width: 600, font_size: 48 },
+        textOne: { width: 1100, font_size: 20 },
+      }
+    }
+  }
+};
+
+export function editText(holderId, blockData, tools = { paragraph: Paragraph }, inline = true) {
+  const el = document.querySelector(`#${holderId}`);
+  if (el.dataset.editorInitialized === 'true') return;
+
+  el.innerHTML = '';
+  el.classList.add('editing');
+
+  const editor = new EditorJS({
+    holder: holderId,
+    tools,
+    data: { blocks: blockData },
+    inlineToolbar: false,
+    onReady: () => {
+      el.dataset.editorInitialized = 'true';
+
+      const handleClickOutside = (event) => {
+        if (!el.contains(event.target)) {
+          editor.save().then((outputData) => {
+            const html = outputData.blocks.map(block => block.data.text).join('<br>');
+            el.innerHTML = html;
+
+            el.classList.remove('editing');
+            el.dataset.editorInitialized = 'false';
+
+            document.removeEventListener('mousedown', handleClickOutside);
+          }).catch((err) => {
+            console.error('Save failed', err);
+            el.classList.remove('editing');
+            el.dataset.editorInitialized = 'false'; // Reset here too
+            document.removeEventListener('mousedown', handleClickOutside);
+          });
+        }
+      };
+
+      setTimeout(() => {
+        document.addEventListener('mousedown', handleClickOutside);
+      }, 0);
+    }
+  });
+
+}
+export function extractSlideData(slide, index) {
+  const titleEl = slide.querySelector('.slide-title');
+  const slideText = slide.querySelectorAll('.slide-text');
+  const authorEl = slide.querySelector('.slide-text-author');
+  const imageEl = slide.querySelector('.content-image');
+  const innerSlide = slide.querySelector('.editor-slide-inner');
+  const text = Array.from(slideText).map(el => el.innerText.trim()).filter(t => t);
+  return {
+    id: index,
+    title: titleEl?.innerText.trim() || '',
+    text,
+    author_slide: authorEl?.innerText.trim() || '',
+    image: imageEl?.src || '',
+    style: innerSlide?.classList[1] || 'default',
+  };
+}
+
+export function saveSlidesToLocalStorage() {
+  const updatedSlides = Array.from(document.querySelectorAll('#main-slides .editor-slide'));
+
+  updatedSlides.forEach((slide, i) => {
+    slide.dataset.index = i;
+    slide.id = `slide-${i}`;
+  });
+
+  const slideDataArray = updatedSlides.map((slide, index) => extractSlideData(slide, index));
+  localStorage.setItem('slidesData', JSON.stringify(slideDataArray));
+}
+
+export function renderThumbnails() {
+  const slideWrapper = document.getElementById('main-slides');
+  const slides = slideWrapper.querySelectorAll('.editor-slide');
+  const thumbnailWrapper = document.getElementById('slide-thumbnails');
+
+  if (!slides.length) return;
+
+  thumbnailWrapper.innerHTML = '';
+
+  slides.forEach((slide, index) => {
+    const clone = slide.cloneNode(true);
+    const editableElements = clone.querySelectorAll('.editable');
+    editableElements.forEach(el => el.removeAttribute('id'));
+
+    const slideThumbnail = document.createElement('div');
+    slideThumbnail.dataset.index = index;
+    slideThumbnail.className = 'slide-thumbnail';
+    slideThumbnail.innerHTML = `
+      <div class="thumbnail-actions">
+        <div class="thumbnail-id">${index + 1}</div>
+        <div class="thumbnail-drag">
+        </div>
+      </div>
+      <div id="thumbnail${index + 1}" class="thumbnail">
+        <div class="slide-thumbnail-overlay"></div>
+        <div class="actions-btn-wrapper"><span>...</span></div>
+      </div>
+    `;
+
+    const thumbnailContainer = slideThumbnail.querySelector(`#thumbnail${index + 1}`);
+    if (thumbnailContainer) {
+      thumbnailContainer.appendChild(clone);
+    } else {
+      console.warn(`Не найден контейнер thumbnail${index + 1}`);
+    }
+
+    thumbnailWrapper.appendChild(slideThumbnail);
+
+    const btnsHolder = document.querySelector('.btns-holder');
+    const btnsWrapper = slideThumbnail.querySelector('.actions-btn-wrapper');
+
+    btnsWrapper.addEventListener('click', (e) => {
+      e.stopPropagation();
+      btnsHolder.classList.toggle('hidden');
+      btnsHolder.style.left = `${e.clientX - 35}px`;
+      btnsHolder.style.top = e.clientY < 715 ? `${e.clientY + 25}px` : `${e.clientY - 140}px`;
+
+      const deleteBtn = btnsHolder.querySelector('.delete');
+      const duplicateBtn = btnsHolder.querySelector('.doublication');
+
+      if (!deleteBtn || !duplicateBtn) return;
+
+      // DELETE
+      deleteBtn.onclick = () => {
+        const thumbnail = btnsWrapper.closest('.slide-thumbnail');
+        if (!thumbnail) return;
+
+        const indexToDelete = Number(thumbnail.dataset.index);
+        const slides = Array.from(document.querySelectorAll('#main-slides .editor-slide'));
+        const slideToRemove = slides[indexToDelete];
+        if (!slideToRemove) return;
+
+        slideToRemove.remove();
+        saveSlidesToLocalStorage();
+        renderThumbnails();
+        updateScale()
+        btnsHolder.classList.add('hidden');
+      };
+
+      // DUPLICATE
+      duplicateBtn.onclick = () => {
+        const thumbnail = btnsWrapper.closest('.slide-thumbnail');
+        if (!thumbnail) return;
+
+        const indexToDuplicate = Number(thumbnail.dataset.index);
+        const slides = Array.from(document.querySelectorAll('#main-slides .editor-slide'));
+        const slideToDuplicate = slides[indexToDuplicate];
+        if (!slideToDuplicate) return;
+
+        const newSlide = document.createElement('div');
+        newSlide.className = 'editor-slide';
+        newSlide.innerHTML = slideToDuplicate.innerHTML;
+        slideToDuplicate.after(newSlide);
+
+        saveSlidesToLocalStorage();
+        renderThumbnails();
+        updateScale()
+        btnsHolder.classList.add('hidden');
+      };
+    });
+  });
+
+  // Scroll to slide on thumbnail click
+  thumbnailWrapper.querySelectorAll('.slide-thumbnail').forEach(thumbnail => {
+    thumbnail.addEventListener('click', () => {
+      const targetIndex = thumbnail.dataset.index;
+      const targetSlide = document.querySelector(`.editor-slide[data-index="${targetIndex}"]:not(.slide-thumbnail .editor-slide)`);
+      if (targetSlide) {
+        targetSlide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        console.warn(`Слайд с id slide-${targetIndex} не найден`);
+      }
+    });
+  });
+}
+// HAMO
+document.addEventListener("DOMContentLoaded",async () => {
+  window.addEventListener('resize', updateScale);
+  renderThumbnails(); 
+  updateScale()
+  const getDiscountModalBtn = document.getElementById('main-btn');
+  const getSpeechModalbtn = document.querySelector("#simple-btn");
+  const getDownloadModalBtn = document.querySelector(".download")
+  const localData = JSON.parse(localStorage.getItem("slidesData"))
+  getDiscountModalBtn.addEventListener("click", () => {
+    openDiscountModal()
+  })
+  getDownloadModalBtn.addEventListener("click", () => {
+    openDownlaodModal()
+  })
+  getSpeechModalbtn.addEventListener("click", () => {
+    openDownlaodModal()
+  })
+  const sliderTypes = document.querySelector(".design-body-types")
+  const arrOfSlides = ['image/showSlide/FirstSlide.jpg', 'image/showSlide/SecondSlide.jpg'];
+  const arrOfTemplate = [initTemplateOne, initTemplateTwo];
+
+  for (let i = 0; i < arrOfSlides.length; i++) {
+    const sliderItem = document.createElement("div");
+    sliderItem.classList.add("design-img-holder");
+
+    sliderItem.addEventListener("click", (e) => {
+      arrOfTemplate[i](localData);
+      designModalInner.classList.add("designhidden");
+      setTimeout(() => {
+        designModal.classList.add("hidden");
+      }, 300);
+      window.addEventListener('resize', updateScale);
+      renderThumbnails()      
+      updateScale()
+    });
+
+    const sliderItemImage = document.createElement("img");
+    sliderItemImage.setAttribute("src", arrOfSlides[i]);
+    sliderItemImage.setAttribute("alt", `Design Image ${i + 1}`);
+
+    sliderItem.appendChild(sliderItemImage);
+    sliderTypes.appendChild(sliderItem);
+  }
+
+  const designBtn = document.querySelector(".action.design");
+  const designModal = document.querySelector(".design-modal");
+  const designModalInner = document.querySelector(".design-modal-content-holder");
+  const closeDesignBtn = document.querySelector("#design-closing-btn");
+
+  designModal.addEventListener("click", (e) => {
+    if (e.target == designModal) {
+      designModalInner.classList.add("designhidden");
+      setTimeout(() => {
+        designModal.classList.add("hidden");
+      }, 300);
+    }
+  });
+
+
+  designBtn?.addEventListener("click", () => {
+    designModal.classList.remove("hidden");
+    void designModalInner.offsetWidth;
+    designModalInner.classList.remove("designhidden");
+  });
+
+  closeDesignBtn?.addEventListener("click", () => {
+    designModalInner.classList.add("designhidden");
+    setTimeout(() => {
+      designModal.classList.add("hidden");
+    }, 300);
+  });
+  const closeDiscountBtn = document.querySelector("#discount-closing-btn");
+  const discountModal = document.querySelector(".discount-modal");
+  const discountModalInner = document.querySelector(".discount-modal-content-holder");
+
+
+  discountModal.addEventListener("click", (e) => {
+    if (e.target == discountModal) {
+      discountModalInner.classList.add("discounthidden");
+      setTimeout(() => {
+        discountModal.classList.add("hidden");
+      }, 300); // Match the CSS transition duration
+    }
+  });
+
+
+  const openDiscountModal = () => {
+
+    discountModal.classList.remove("hidden");
+    void discountModalInner.offsetWidth;
+    discountModalInner.classList.remove("discounthidden");
+    closeDiscountBtn.addEventListener("click", () => {
+      discountModalInner.classList.add("discounthidden");
+      setTimeout(() => {
+        discountModal.classList.add("hidden");
+      }, 300); // Match the CSS transition duration
+    });
+  }
+
+  const downloadModal = document.querySelector(".download-modal")
+  const downloadModalInner = document.querySelector(".download-modal-holder")
+  const vouchbtnlist = document.querySelector(".voucher-btn-list")
+  const voucher = document.querySelector(".voucherCode-btn")
+  const closeDownloadBtn = document.querySelector("#download-closing-btn")
+
+  voucher.addEventListener("click", () => {
+    vouchbtnlist.classList.remove("hidePromocode")
+  })
+
+  downloadModal.addEventListener("click", (e) => {
+    if (e.target == downloadModal) {
+      vouchbtnlist.classList.add("hidePromocode")
+      downloadModalInner.classList.add("discounthidden");
+      setTimeout(() => {
+        downloadModal.classList.add("hidden");
+      }, 300); // Match the CSS transition duration
+    }
+  });
+
+
+  const openDownlaodModal = () => {
+    downloadModal.classList.remove("hidden");
+    void downloadModalInner.offsetWidth;
+    downloadModalInner.classList.remove("discounthidden");
+    closeDownloadBtn.addEventListener("click", () => {
+      vouchbtnlist.classList.add("hidePromocode")
+      downloadModalInner.classList.add("discounthidden");
+      setTimeout(() => {
+        downloadModal.classList.add("hidden");
+      }, 300); // Match the CSS transition duration
+    });
+  }
+
+  });

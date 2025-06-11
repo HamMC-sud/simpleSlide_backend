@@ -1,0 +1,126 @@
+#cropper-modal {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.055);
+  z-index: 1000;
+}
+
+#cropper-modal > div {
+  background: #ffffff00;
+  padding: 16px;
+  border-radius: 8px; 
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+#cropper-modal-inner{
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+}
+.cropper-container {
+  overflow: visible !important; /* allow image to overflow outside crop box */
+}
+
+.cropper-canvas {
+  overflow: visible !important;
+}
+
+.cropper-crop-box{
+  resize: none;
+  width: 100% !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cropper-drag-box{
+  border: 10px solid rgb(0, 0, 0);
+}
+
+#cropper-image {
+  max-width: 100%;
+  max-height: 70vh;
+  display: block;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+#crop-confirm,
+#crop-cancel {
+  cursor: pointer;
+  padding: 8px 16px;
+  margin: 0 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  position: absolute;
+  top: -20px;
+}
+
+#crop-confirm {
+  color: white;
+  background-color: green;
+}
+
+#crop-cancel {
+  background-color: #f44336;
+  color: white;
+}
+
+/* Buttons container */
+.cropWrapper{
+  display: flex;
+  justify-content: flex-end;
+  position: absolute;
+  top: 0px;
+}
+
+.cropper-container{
+  height: 20vh;
+  width: unset;
+}
+#radix-cropper-dialog{
+  display: none;
+  gap: 10px;
+  width: 600px;
+  height: 50px;
+  background-color: #ffffff;
+  padding: 5px;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+#radix-cropper-dialog button{
+  background-color: transparent;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.23s;
+  border: none;
+  font-size: 20px;
+  gap: 5px;
+}
+#radix-cropper-dialog button:hover{
+  background-color: #c9c9c9;
+  border-radius: 10px;
+}
+
+.cropper-container {
+  overflow: visible !important;
+  overflow: visible !important; /* allow image to overflow */
+  width: 100% !important;
+  height: 100% !important;
+
+}
+.cropper-face.cropper-move{
+  width: 100% !important;
+  height: 100% !important;
+}

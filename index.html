@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slider</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/cropper.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.1/dist/cropper.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.1/dist/cropper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@latest/dist/editor.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+</head>
+
+<body>
+  <!-- Modals -->
+  <div class="header">
+    <div class="header-navigation">
+      <nav class="breadcrumbs">
+        <a href="" class="logo-url">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <g clip-path="url(#clip0_642_1912)">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M11.3291 1.18517C8.34508 1.18517 5.92603 3.56764 5.92603 6.50658L5.92603 16.5005L16.9554 6.2096C20.399 2.99656 26.0745 5.40084 26.0745 10.0727V14.3142L30.3021 10.3697C33.8479 7.06127 31.4705 1.18517 26.5861 1.18517H11.3291Z"
+                fill="#EE5478" style="mix-blend-mode:multiply" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M15.0449 24.6051L26.0743 14.3142L26.0743 24.3082C26.0743 27.2471 23.6553 29.6296 20.6712 29.6296L5.41422 29.6296C0.529859 29.6296 -1.84755 23.7535 1.69827 20.4451L5.92588 16.5005V20.7421C5.92588 25.4139 11.6013 27.8182 15.0449 24.6051Z"
+                fill="#5BBDFD" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M26.0745 14.3142L15.0451 24.6052C11.6015 27.8182 5.92603 25.4139 5.92603 20.7421V16.5005L16.9554 6.20962C20.399 2.99657 26.0745 5.40086 26.0745 10.0727V14.3142Z"
+                fill="#545DB5" />
+            </g>
+            <defs>
+              <clipPath id="clip0_642_1912">
+                <rect width="32" height="32" fill="white" />
+              </clipPath>
+            </defs>
+          </svg>
+        </a>
+        <span class="sep">></span>
+        <a href="#" class="my-projects">
+          <div class="my-projects-wrapper">
+            <div class="my-projects-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-shopping-bag size-4" aria-hidden="true" data-sentry-element="ShoppingBag"
+                data-sentry-source-file="Header.tsx">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <path d="M3 6h18"></path>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
+            <span class="my-projects-text">Мои проекты</span>
+          </div>
+        </a>
+        <span class="sep">></span>
+        <div class="current-slide">
+          Война
+        </div>
+      </nav>
+      <div class="last-change-controls">
+        <div class="step-back" id="test-id-change-template">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-undo" aria-hidden="true" data-sentry-element="Undo"
+            data-sentry-source-file="Header.tsx">
+            <path d="M3 7v6h6"></path>
+            <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+          </svg>
+        </div>
+        <div class="step-forward"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-redo" aria-hidden="true" data-sentry-element="Redo"
+            data-sentry-source-file="Header.tsx">
+            <path d="M21 7v6h-6"></path>
+            <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div id="main-btn" class="main-btn gradient">
+        <span class="main-btn-text">Получить скидку</span>
+        <div id="main-btn-icon" class="main-btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-percent" aria-hidden="true">
+            <line x1="19" x2="5" y1="5" y2="19"></line>
+            <circle cx="6.5" cy="6.5" r="2.5"></circle>
+            <circle cx="17.5" cy="17.5" r="2.5"></circle>
+          </svg>
+        </div>
+      </div>
+      <div id="simple-btn" class="main-btn simple hidden">
+        <span class="main-btn-text white">Получить скидку</span>
+        <div id="simple-btn-icon" class="main-btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-file-text" aria-hidden="true" data-sentry-element="FileText"
+            data-sentry-source-file="Header.tsx">
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+            <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+            <path d="M10 9H8"></path>
+            <path d="M16 13H8"></path>
+            <path d="M16 17H8"></path>
+          </svg>
+        </div>
+      </div>
+      <div id="help-btn" class="help-btn hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="lucide lucide-message-circle-question" aria-hidden="true">
+          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <path d="M12 17h.01"></path>
+        </svg>
+        Поддержка
+      </div>
+      <div class="user hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="lucide lucide-user-round text-neutral-400" aria-hidden="true">
+          <circle cx="12" cy="8" r="5"></circle>
+          <path d="M20 21a8 8 0 0 0-16 0"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div id="design-modal" class="design-modal hidden">
+    <div class="design-modal-content-holder designhidden">
+      <div class="design-modal-content">
+        <div class="design-modal-navbar">
+          <div class="design-modal-navbar-option"><span>Templates</span></div>
+          <div class="design-modal-navbar-option"><span>Fonts</span></div>
+        </div>
+        <div class="design-body">
+          <div class="design-body-filters">
+            <div class="filters-block">
+              <div class="design-header">Change design</div>
+              <div class="select-info">Select the template you like</div>
+              <div class="filters">
+                <div class="all">All</div>
+                <div class="simple">Simple</div>
+                <div class="strict">Strict</div>
+                <div class="creative">Creative</div>
+              </div>
+            </div>
+            <div id="design-closing-btn" class="close-btn">
+              &#x2715;
+            </div>
+          </div>
+          <div class="design-body-types"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="discount-modal" class="discount-modal hidden" role="dialog" aria-modal="true" aria-labelledby="discount-modal-title">
+    <div class="discount-modal-content-holder discounthidden">
+      <div class="discount-body">
+        <div class="discount-block">
+          <h2 id="discount-modal-title">Referral program</h2>
+          <button id="discount-closing-btn" class="close-btn" aria-label="Close modal">
+            &#x2715;
+          </button>
+        </div>
+        <div class="img-holder">
+          <img src="/image/showSlide/FirstSlide.jpg" alt="Discount promotion banner">
+        </div>
+        <div class="select-info">50% discount for each invited friend!</div>
+        <p>
+          Send a link to a friend — using this link, they will immediately receive a 50% discount on their first order.
+          When the order is paid, you will automatically receive a promo code with 50% discount.
+        </p>
+        <button class="discountCopy" aria-label="Copy referral link">
+          <span>Copy link</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="download-modal hidden">
+    <div class="download-modal-holder discounthidden ">
+      <div class="download-model-content">
+        <div class="download-header">
+          <div class="download-title">
+            <span> Full access</span>
+            <img src="https://sokratic.ru/_next/static/media/lock.3ee45657.svg" alt="">
+          </div>
+          <div id="download-closing-btn" class="close-btn">
+            &#x2715;
+          </div>
+        </div>
+        <div class="flw-price-block">
+          <div class="follow">
+            <div class="follow-header">One-time</div>
+            <div class="flw-info-block">
+              <div class="follow-info">
+                <span class="cyrcle"></span>
+                <p>Full access to this presentation <span class="strong">without watermark</span></p>
+              </div>
+              <div class="follow-info">
+                <span class="cyrcle"></span>
+                <p>Unlimited download in formats <span class="strong">pdf</span> and <span class="strong">pptx</span>
+                </p>
+              </div>
+              <div class="follow-info">
+                <span class="cyrcle"></span>
+                <p><span class="strong">Text for the speech</span> as a gift</p>
+              </div>
+            </div>
+            <button class="follow-pay-btn">To pay · 140P</button>
+            <div class="voucher-code">
+              <div class="voucher-btn-list hidePromocode">
+                <input type="text" placeholder="Промокод">
+                <button>Применить</button>
+              </div>
+              <button class="voucherCode-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="lucide lucide-tag h-5 w-5" aria-hidden="true">
+                  <path
+                    d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z">
+                  </path>
+                  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                </svg>
+                Промокод
+              </button>
+            </div>
+          </div>
+          <div class="follow">
+            <div class="good-deal">Выгодно<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true">
+                <path
+                  d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z">
+                </path>
+                <path d="M20 3v4"></path>
+                <path d="M22 5h-4"></path>
+                <path d="M4 17v2"></path>
+                <path d="M5 18H3"></path>
+              </svg></div>
+            <div class="follow-header">Подписка: <span> Безлимит</span></div>
+            <div class="flw-info-block">
+              <div class="follow-info">
+                <span class="cyrcle"></span>
+                <p><span class="strong">Неограниченное количество презентаций</span>, без водяного знака</p>
+              </div>
+              <div class="follow-info">
+                <span class="cyrcle"></span>
+                <p>Безлимитное скачивание в форматах <span class="strong">pdf</span> и <span class="strong">pptx</span>
+                </p>
+              </div>
+              <div class="follow-info">
+                <span class="cyrcle"></span>
+                <p><span class="strong">Текст для выступления в подарок</span></p>
+              </div>
+            </div>
+            <button class="follow-pay-btn">469₽ · в месяц</button>
+
+          </div>
+        </div>
+        <div class="modal-footer">
+          By making a payment you agree with user agreement.
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="btns-holder hidden" role="group" aria-label="Slide actions">
+    <button class="btns doublication" type="button">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-copy-plus" aria-hidden="true">
+        <line x1="15" x2="15" y1="12" y2="18"></line>
+        <line x1="12" x2="18" y1="15" y2="15"></line>
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+      </svg> 
+      <span> Duplicate slide</span>
+    </button>
+    <button class="btns delete" type="button">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-trash" aria-hidden="true">
+        <path d="M3 6h18"></path>
+        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+      </svg>
+      <span> Delete slide</span>
+    </button>
+  </div>
+
+  
+  <div role="dialog" id="radix-cropper-dialog">
+    <button>
+      <span class="loader-container">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+        </svg>
+      </span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path>
+        <path d="m15 5 4 4"></path>
+      </svg>
+      Replace
+    </button>
+    <button>
+      <span class="loader-container">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+        </svg>
+      </span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
+        <path d="M18 22V8a2 2 0 0 0-2-2H2"></path>
+      </svg>
+      Crop
+    </button>
+  </div>
+  <!-- Modals -->
+  <div id="loader" class="spinner-overlay">
+    <div class="spinner"></div>
+  </div>
+  <div id="editor">
+    <div id="editor-header" class="editor-header"></div>
+    <div id="editor-main-section" class="editor-main-section">
+      <div id="slide-thumbnails" class="slide-thumbnails">
+        <div class="slide-thumbnail">
+          <div class="thumbnail-actions">
+            <div class="thumbnail-id">1</div>
+            <div class="thumbnail-drag">
+              <!-- <img src="/public/icons/draggable.svg" alt=""> -->
+            </div>
+          </div>
+          <div id="thumbnail" class="thumbnail"></div>
+        </div>
+      </div>
+      <div id="main-slides" class="main-slides"></div>
+      <div class="actions-holder">
+        <div id="slide-actions" class="slide-actions">
+          <div class="action action-draggable">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-arrow-up-down" aria-hidden="true">
+              <path d="m21 16-4 4-4-4"></path>
+              <path d="M17 20V4"></path>
+              <path d="m3 8 4-4 4 4"></path>
+              <path d="M7 4v16"></path>
+            </svg>
+            </svg>
+          </div>
+          <div class="action slide-show">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-presentation" aria-hidden="true" data-sentry-element="Presentation"
+              data-sentry-source-file="RightSidebar.tsx">
+              <path d="M2 3h20"></path>
+              <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"></path>
+              <path d="m7 21 5-5 5 5"></path>
+            </svg>
+            <span>Слайд-шоу</span>
+            <img src="/backgrounds/backgroundOne/title-slide/title-slide copy.png" alt="">
+          </div>
+          <div class="action design">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-palette" aria-hidden="true" data-sentry-element="Palette"
+              data-sentry-source-file="RightSidebar.tsx">
+              <path
+                d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z">
+              </path>
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+            </svg>
+            <span>Дизайн</span>
+          </div>
+          <div class="action download">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-download" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" x2="12" y1="15" y2="3"></line>
+            </svg>
+            <span>Скачать</span>
+          </div>
+        </div>
+        <div class="last-change-controls">
+          <div class="step-back" id="test-id-change-template">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-undo" aria-hidden="true" data-sentry-element="Undo"
+              data-sentry-source-file="Header.tsx">
+              <path d="M3 7v6h6"></path>
+              <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+            </svg>
+          </div>
+          <div class="step-forward"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-redo" aria-hidden="true" data-sentry-element="Redo"
+              data-sentry-source-file="Header.tsx">
+              <path d="M21 7v6h-6"></path>
+              <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+       <div id="cropper-modal">
+       <div id="cropper-modal-inner">
+         <img id="cropper-image" src="" alt="Cropper Image" />
+         <div >
+           <button id="crop-confirm">Crop</button>  
+         </div>
+       </div>
+     </div>
+    </div>
+  </div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
