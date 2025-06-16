@@ -149,8 +149,12 @@
   #radix-cropper-dialog{
     height: 30px;
     width: 35vw;
+    display: none!important;
   }
   #radix-cropper-dialog button{
     font-size: 10px;
+  }
+  .content-image {
+    filter: unset!important;
   }
 }
