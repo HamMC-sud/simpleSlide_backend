@@ -72,7 +72,10 @@ export function initDragAndDrop(elementsSelector, containerSelector) {
 
       document.addEventListener("mousemove", onMouseMove);
       document.addEventListener("mouseup", onMouseUp);
-      e.preventDefault();
+      const isDesktop = window.innerWidth > 768;
+      if (isDesktop) {
+        e.preventDefault();
+      }
     }
 
     function onMouseMove(e) {
