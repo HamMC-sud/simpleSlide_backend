@@ -62,16 +62,6 @@
     line-height: 1.5;
   }
 
-  .ce-toolbar__plus,
-  .ce-toolbar__settings-btn,
-  .ce-settings,
-  .ce-popover,
-  .ce-toolbar__actions,
-  .ce-inline-toolbar,
-  .ce-conversion-toolbar {
-    display: none !important;
-  }
-
   .codex-editor__redactor {
     padding-bottom: 10px!important;
   }
@@ -193,11 +183,6 @@
     display: flex;
     align-items: center;
     gap: 2px;
-  }
-
-  .user {
-    height: 24px;
-    cursor: pointer;
   }
   .slide-actions .last-change-controls{
     display: none;
@@ -401,6 +386,7 @@
     width: 100%;
     height: 100%;
     user-select: none;
+    -webkit-user-drag: none;
   }
 
   .slide-text {
@@ -602,7 +588,6 @@
   }
 
   .design-modal,
-  .discount-modal,
   .download-modal {
     width: 100vw;
     height: 100vh;
@@ -768,91 +753,6 @@
   #design-closing-btn {
     top: 0px;
     right: 0px;
-  }
-
-  .discount-modal-content-holder {
-    width: 500px;
-    height: 550px;
-    background-color: white;
-    padding-inline: 10px;
-    padding-bottom: 15px;
-    border-radius: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: all 0.3s ease;
-    opacity: 1;
-    transform: translateY(0px) scale(1);
-  }
-
-  .discount-modal-content-holder.discounthidden {
-    opacity: 0;
-    transform: translateY(100px) scale(0.8);
-    pointer-events: none;
-  }
-
-  .discount-modal-content {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .discount-block {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
-    font-weight: 600;
-    font-size: 17px;
-  }
-
-  .discount-body {
-    width: 100%;
-    height: 100%;
-    padding: 10px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .discount-body .img-holder {
-    width: 70%;
-  }
-
-  .discount-body .img-holder img {
-    width: 100%;
-    height: 220px;
-  }
-
-  .discount-body .select-info {
-    font-size: 24px;
-    color: black;
-    font-weight: 500;
-  }
-
-  .discount-body .select-info + p {
-    text-align: center;
-    font-size: 16px;
-    color: rgba(0, 0, 0, 0.795);
-    padding: 12px;
-  }
-
-  .discountCopy {
-    width: 117px;
-    height: 40px;
-    border-radius: 8px;
-    border: none;
-    background-color: rgba(0, 102, 255, 0.555);
-    color: white;
-  }
-
-  #discount-closing-btn {
-    top: 10px;
-    right: 0px;
-    border: 1px solid rgba(0, 0, 0, 0.644);
   }
 
   .download-modal-holder {

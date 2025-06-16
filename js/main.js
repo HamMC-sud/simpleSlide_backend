@@ -1,9 +1,5 @@
-import './pptxgenjs.js';
-import './templates.js';
-import './draggable.js';
-import './utils.js';
 import { initThumbnailsDraggable } from "../js/draggable.js";
-import { updateScale, renderThumbnails, initDragAndDrop, saveSlidesToLocalStorage, extractSlideData } from "./utils.js";
+import { updateScale, renderThumbnails, initDragAndDrop, saveSlidesToLocalStorage } from "./utils.js";
 import { initTemplateOne } from "../js/templates.js";
 import { CreateCropperImage} from './cropper.js';
 var slidesData = [];
@@ -30,16 +26,10 @@ fetch("/Db/slides.json")
     CreateCropperImage();    
     updateScale()
     saveSlidesToLocalStorage()
-    // saveToLocalStorage(originalSlideData,originalSlideData)
   })
   .catch((error) => {
     console.error("Ошибка при загрузке слайдов:", error);
   });
-
-  // function saveToLocalStorage(key, value) {
-  //   localStorage.setItem(key, JSON.stringify(value));
-  // }
-  
 function initThumbnails(slidesData) {
   const slidesContainer = document.getElementById("slide-thumbnails");
 

@@ -1,4 +1,4 @@
-import { saveSlidesToLocalStorage } from "../js/utils.js";
+
 export function initThumbnailsDraggable() {
   const thumbnails = document.getElementById('slide-thumbnails');
   const mainSlides = document.getElementById('main-slides');

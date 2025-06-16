@@ -1,4 +1,3 @@
-
 let cropper = null;
 let activeImage = null;
 
@@ -8,7 +7,7 @@ const modal = document.querySelector("#cropper-modal");
 const cropperImg = document.querySelector("#cropper-image");
 const cropBtn = document.querySelector("#crop-confirm");
 const cropInner = document.querySelector("#cropper-modal-inner");
-
+const imgSizingRange = document.querySelector("#cropper-modal-inner input");
 export function CreateCropperImage() {
   const contentImages = document.querySelectorAll(".content-image");
   if (contentImages.length === 0) {
@@ -23,18 +22,12 @@ export function CreateCropperImage() {
       activeImage = img;
       const rect = img.getBoundingClientRect();
       const dialogHeight = container.offsetHeight;
-      const spaceAbove = rect.top;
-
       container.style.position = "fixed";
       container.style.left = `${rect.left + rect.width / 2}px`;
       container.style.transform = "translateX(-50%)";
       container.style.zIndex = 100;
 
-      container.style.top =
-        spaceAbove > dialogHeight + 100
-          ? `${rect.top - dialogHeight - 30}px`
-          : `${rect.bottom}px`;
-
+      container.style.top = `${rect.top - dialogHeight - 30}px`;
       img.style.filter = "blur(10px)";
       container.style.display = "flex";
 
@@ -57,51 +50,50 @@ export function CreateCropperImage() {
 
   buttons[1].addEventListener("click", () => {
     if (!activeImage) return;
-
+    activeImage.style.opacity = 0;
     const rect = activeImage.getBoundingClientRect();
     const { x, y, width, height } = rect;
-
     centerModal(x, y, width, height);
     showModal();
   });
-
   cropBtn.addEventListener("click", () => {
     if (!cropper || !activeImage) return;
-  
+
     if (!activeImage.dataset.originalSrc) {
       activeImage.dataset.originalSrc = activeImage.src;
     }
+    activeImage.style.opacity = 1;
     const rawCanvas = cropper.getCroppedCanvas({
       maxWidth: 1000,
       maxHeight: 1000,
+      transform:"scale(0.95)"
     });
-    
-    // 🧪 Create a new canvas with white background
     const whiteCanvas = document.createElement("canvas");
     whiteCanvas.width = rawCanvas.width;
     whiteCanvas.height = rawCanvas.height;
-    
+    whiteCanvas.transform = rawCanvas.transform;
+
     const ctx = whiteCanvas.getContext("2d");
-    ctx.fillStyle = "#ffffff"; // ✅ White background
-    ctx.fillRect(0, 0, whiteCanvas.width, whiteCanvas.height);
-    
-    // Draw the cropped image over the white background
+    ctx.fillStyle = "#ffffff"; 
+    ctx.fillRect(0, 0, whiteCanvas.width, whiteCanvas.height ,whiteCanvas.transform);
+
     ctx.drawImage(rawCanvas, 0, 0);
-    
-    // Generate compressed JPEG with white background
+
     const newSrc = whiteCanvas.toDataURL("image/jpeg", 0.7);
-  
+
     activeImage.src = newSrc;
-  
+
     const slideDataKey = "pptxSlidesData";
     let slides = JSON.parse(localStorage.getItem(slideDataKey)) || [];
-  
-    slides = slides.filter(s => s.id !== (activeImage.dataset.id || activeImage.src));
-  
+
+    slides = slides.filter(
+      (s) => s.id !== (activeImage.dataset.id || activeImage.src)
+    );
+
     const cropData = cropper.getData();
     const cropBox = cropper.getCropBoxData();
     const canvasData = cropper.getCanvasData();
-  
+
     slides.push({
       id: activeImage.dataset.id || activeImage.src,
       base64: newSrc,
@@ -109,25 +101,24 @@ export function CreateCropperImage() {
       cropBox,
       canvasData,
     });
-  
+
     try {
       localStorage.setItem(slideDataKey, JSON.stringify(slides));
     } catch (err) {
       console.error("❌ localStorage full:", err.message);
       alert("Storage full. Try cropping fewer or smaller images.");
     }
-  
+
     destroyCropper();
   });
-  
 }
 
 function centerModal(x, y, width, height) {
   cropInner.style.position = "fixed";
   cropInner.style.left = `${x - 15}px`;
-  cropInner.style.top = `${y}px`;
+  cropInner.style.top = `${y - 25}px`;
   cropInner.style.width = `${width + 30}px`;
-  cropInner.style.height = `${height + 30}px`;
+  cropInner.style.height = `${height + 50}px`;
 }
 
 function showModal() {
@@ -148,7 +139,6 @@ function showModal() {
         const cropBox = cropper.cropBox;
         const viewBox = cropper.viewBox;
         const faceBox = cropper.face;
-        const cropperContainer = cropper.cropper;
         const img = viewBox.querySelector("img");
 
         cropBox.style.transform = "none";
@@ -165,7 +155,7 @@ function showModal() {
         if (img) {
           Object.assign(img.style, {
             transform: "none",
-            background:"#ffffff"
+            background: "#ffffff",
           });
         }
 
@@ -192,9 +182,20 @@ function showModal() {
           } else {
             img.style.display = "none";
           }
+          imgSizingRange.value = 1
+          imgSizingRange.addEventListener("input", () => {
+            if (!cropper) return;
+            const zoomLevel = parseFloat(imgSizingRange.value);
+            if(img.index == 0){
+              cropper.zoomTo(0.5 + zoomLevel * 0.05);
+            }else{
+              cropper.zoomTo(0.3 + zoomLevel * 0.05);
+            }
+          });
         });
       },
     });
+
   };
 
   cropperImg.src = activeImage.dataset.originalSrc || activeImage.src;
@@ -203,6 +204,7 @@ function showModal() {
 
 window.addEventListener("click", (e) => {
   if (cropper && !cropInner.contains(e.target)) {
+    activeImage.style.opacity = 1;
     destroyCropper();
   }
 });
