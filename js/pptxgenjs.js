@@ -5,36 +5,6 @@ function pxToIn(px) {
   return px / 110;
 }
 
-export function determineLayoutKey(slide) {
-  const style = slide.style;
-
-  switch (style) {
-    case 'landscape':
-      return slide.text?.length === 3
-        ? 'threeTexts'
-        : Math.random() < 0.5 ? 'oneTextBottom' : 'oneTextLeft';
-
-    case 'portrait':
-      if (slide.text?.length === 3) return 'threeTexts';
-      if (slide.text?.length === 2) return 'twoTexts';
-      return Math.random() < 0.5 ? 'twoTexts' : 'threeTexts';
-
-    case 'classic':
-      return Math.random() < 0.5 ? 'twoTextsLeft' : 'twoTextsRight';
-
-    case 'only_text':
-      if (slide.text?.length === 3) return 'threeFlex';
-      if (slide.text?.length === 2) return 'twoFlex';
-      return 'oneLeft';
-
-    case 'thanks_slide':
-      return 'thanksSlide';
-
-    case 'title_slide':
-    default:
-      return 'default';
-  }
-}
 
 // === Image Caching & Conversion Helpers ===
 const imageCache = new Map();
@@ -225,144 +195,211 @@ async function convertImageToBase64(imageUrl) {
 }
 
 // === PPTX Generation ===
-async function generatePptxFromSlides(slidesData) {
+
+export async function generatePptxFromSlides(slidesData) {
   const pptx = new PptxGenJS();
-  pptx.layout = 'LAYOUT_WIDE';
+  pptx.layout = "LAYOUT_WIDE";
 
   for (const slide of slidesData) {
-    const styleLayouts = templateOneParams[slide.style];
-    if (!styleLayouts) continue;
-
-    const layoutKey = determineLayoutKey(slide);
-    const layoutParams = styleLayouts[layoutKey];
-    if (!layoutParams) continue;
-
     const pptSlide = pptx.addSlide();
-    const { positions, styles } = layoutParams;
 
-    if (slide.title && positions.title) {
-      const style = styles.title || {};
-      pptSlide.addText(slide.title, {
-        x: pxToIn(positions.title.x),
-        y: pxToIn(positions.title.y) + 0.25,
-        w: pxToIn((style.width || 500) + 100),
-        fontSize: (style.font_size ? style.font_size - 9 : 28),
-        bold: true,
-        color: '000000',
-        backgroundColor:"transparent",
+    // Add background if available
+    if (slide.background) {
+      pptSlide.addImage({
+        data: slide.background,
+        x: 0,
+        y: 0,
+        w: "100%",
+        h: "100%",
       });
     }
 
-    if (slide.author_slide && positions.author_slide) {
-      const style = styles.author_slide || {};
-      pptSlide.addText(slide.author_slide, {
-        x: pxToIn(positions.author_slide.x),
-        y: pxToIn(positions.author_slide.y) + 1,
-        w: pxToIn(style.width || 500),
-        fontSize: (style.font_size ? style.font_size - 10 : 20),
-        color: '666666',
-        backgroundColor:"transparent",
+    // Add title
+
+    // Add author if present
+    if (slide.author_slide && slide.author_slide.text) {
+      pptSlide.addText(slide.author_slide.text, {
+        x: pxToIn(slide.author_slide.x),
+        y: pxToIn(slide.author_slide.y) + 0.25,
+        w: pxToIn(slide.author_slide.w || 300),
+        h: pxToIn(slide.author_slide.h || 30),
+        fontSize: 10,
+        color: "#000000",
+        backgroundColor: "transparent",
+        align: "left",
       });
     }
+    if (slide.image && slide.image.src) {
+      try {
+        let imgBase64 = slide.image.src.startsWith("data:")
+          ? slide.image.src
+          : await convertImageToBase64(slide.image.src);
+    
+        // Apply opacity ONLY if landscape
 
-    if (slide.text) {
-      const texts = Array.isArray(slide.text) ? slide.text : [slide.text];
-
-      for (const [key, pos] of Object.entries(positions)) {
-        if (key.toLowerCase().startsWith('text')) {
-          // Determine index based on key pattern
-          let idx = 0;
-          if (/One/i.test(key)) idx = 0;
-          else if (/Two/i.test(key)) idx = 1;
-          else if (/Three/i.test(key)) idx = 2;
-
-          const content = texts[idx];
-          if (content) {
-            const style = styles[key] || styles.text || {};
-            pptSlide.addText(content, {
-              x: pxToIn(pos.x),
-              y: pxToIn(pos.y) + 1,
-              w: pxToIn(style.width || 1000),
-              fontSize: style.font_size ? style.font_size - 8 : 20,
-              color: '000000',
-              lineSpacing: 20,
+        if(slide.style !== "landscape"){
+          pptSlide.addImage({
+            data: imgBase64,
+            x: pxToIn(slide.image.x),
+            y: pxToIn(slide.image.y),
+            w: pxToIn(slide.image.w),
+            h: pxToIn(slide.image.h),
+            fill: { color: "transparent" },
+          });
+        }else if (slide.style === "landscape") {
+          imgBase64 = await applyImageOpacity(imgBase64, 0.8);
+          
+          // if(slide.image == ){} 
+          
+          if(slide.id == 4){
+            
+            pptSlide.addImage({
+              data: imgBase64,
+              x: pxToIn(slide.image.x),
+              y: pxToIn(slide.image.y),
+              w: pxToIn(slide.image.w),
+              h: "70%",
+              fill: { color: "transparent" },
+            });
+          }
+          if(slide.id == 8){
+            pptSlide.addImage({
+              data: imgBase64,
+              x: pxToIn(slide.image.x),
+              y: pxToIn(slide.image.y),
+              w: "70%",
+              h: pxToIn(slide.image.h),
+              fill: { color: "transparent" },
+            });
+          }
+          if(slide.id == 12){
+            pptSlide.addImage({
+              data: imgBase64,
+              x: pxToIn(slide.image.x),
+              y: pxToIn(slide.image.y + 400),
+              w: pxToIn(slide.image.w-40),
+              h: "53%",
+              fill: { color: "transparent" },
             });
           }
         }
+      } catch (e) {
+        console.warn("Failed to add slide image:", e);
+      }
+
+    }
+    function applyImageOpacity(imgBase64, opacity = 0.8) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "Anonymous";
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext("2d");
+    
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.globalAlpha = opacity;
+          ctx.drawImage(img, 0, 0);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.onerror = reject;
+        img.src = imgBase64;
+      });
+    }
+    
+    if (slide.title && slide.title.text) {
+      
+      pptSlide.addText(slide.title.text, {
+        x: pxToIn(slide.title.x),
+        y: pxToIn(slide.title.y+ 0.25),
+        w: pxToIn(slide.title.w+20 || 500),
+        h: pxToIn(slide.title.h || 50),
+        fontSize: 18,
+        bold: true,
+        color: "000000",
+        backgroundColor: "transparent",
+        align: "left",
+      });
+    }
+
+
+    // Add all text blocks
+    if (slide.text && Array.isArray(slide.text)) {
+      for (const t of slide.text) {
+        if (!t.text) continue;
+        pptSlide.addText(t.text, {
+          x: pxToIn(t.x),
+          y: pxToIn(t.y),
+          w: pxToIn(t.w),
+          h: pxToIn(t.h),
+          fontSize: 14,
+          color: "000000",
+          lineSpacing: 20,
+          backgroundColor: "transparent",
+          align: "left",
+        });
       }
     }
 
-      if (slide.image && slide.style !== 'landscape' && positions.image) {
-        const imageSrc = Array.isArray(slide.image) ? slide.image[0] : slide.image;
-        try {
-          const imgBase64 = await convertImageToBase64(imageSrc);
-          const style = styles.image || {};
-          pptSlide.addImage({
-            data: imgBase64,
-            x: pxToIn(positions.image.x) - 0.25,
-            y: pxToIn(positions.image.y),
-            w: pxToIn(style.width || 600),
-            h: pxToIn(style.height || 600),
-            fill: { color: "transparent" }
-          });
-        } catch (e) {
-          console.warn('Image loading failed:', imageSrc, e);
-        }
-      }
+    // Add image if exists and style !== landscape
+
   }
 
-  await pptx.writeFile({ fileName: 'presentation.pptx' });
+  await pptx.writeFile({ fileName: "presentation.pptx" });
 }
 
 // === Load slides and handle UI ===
-async function loadSlidesAndGenerate() {
-  const downloadBtn = document.querySelector('.action.download');
-  if (downloadBtn) {
-    downloadBtn.disabled = true;
+
+export async function loadSlidesAndGenerate(slideData) {
+  const slideScalers = document.querySelectorAll("#main-slides .editor-slide-scaler");
+  if (slideScalers.length !== slideData.length) {
+    return;
   }
 
   try {
-    const response = await fetch('/Db/slides.json', {
-      method: 'GET',
-      headers: { 'Accept': 'application/json' },
-    });
-
-    if (!response.ok) throw new Error('Failed to load slides JSON');
-
-    const data = await response.json();
-    const slidesData = data.slides;
-
-    if (!Array.isArray(slidesData)) {
-      throw new Error('slides.json does not contain an array "slides"');
-    }
-
-    // Convert images to base64 beforehand (cache applies inside)
-    for (const slide of slidesData) {
-      if (slide.image) {
-        const images = Array.isArray(slide.image) ? slide.image : [slide.image];
-        const base64Images = [];
-
-        for (const img of images) {
+    // Convert background images to base64
+    await Promise.all(
+      [...slideScalers].map(async (div, i) => {
+        if (!slideData[i]) return;
+        const style = window.getComputedStyle(div);
+        const bgImage = style.backgroundImage;
+        const match = bgImage.match(/url\(["']?(.*?)["']?\)/);
+        if (match && match[1]) {
+          let url = match[1];
+          if (!url.startsWith("http") && !url.startsWith("data:")) {
+            url = `${window.location.origin}/${url.replace(/^\/+/, "")}`;
+          }
           try {
-            const b64 = img.startsWith('data:') ? img : await convertImageToBase64(img);
-            base64Images.push(b64);
+            slideData[i].background = await convertImageToBase64(url);
           } catch (err) {
-            console.warn(`Failed to load image: ${img}`, err);
+            console.warn(`Failed to convert background image: ${url}`, err);
+            slideData[i].background = url; // fallback
           }
         }
+      })
+    );
 
-        slide.image = Array.isArray(slide.image) ? base64Images : base64Images[0] || null;
+    // Convert slide images to base64
+    for (const slide of slideData) {
+      if (slide.image && slide.image.src) {
+        let url = slide.image.src;
+        if (!url.startsWith("data:") && !url.startsWith("http")) {
+          url = `${window.location.origin}/${url.replace(/^\/+/, "")}`;
+        }
+        try {
+          slide.image.src = await convertImageToBase64(url);
+        } catch (err) {
+          console.warn(`Failed to convert image: ${url}`, err);
+          slide.image.src = null;
+        }
       }
     }
-    await generatePptxFromSlides(slidesData);
+
+    // Generate the PPTX file
+    await generatePptxFromSlides(slideData);
   } catch (error) {
-    console.error('Error generating presentation:', error);
+    console.error("Error generating presentation:", error);
   } finally {
-    if (downloadBtn) {
-      downloadBtn.disabled = false;
-    }
   }
 }
-
-// Bind to button click
-document.querySelector('.action.download')?.addEventListener('click', loadSlidesAndGenerate);

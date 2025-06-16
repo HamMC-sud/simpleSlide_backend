@@ -1,3 +1,4 @@
+
 let cropper = null;
 let activeImage = null;
 
@@ -8,35 +9,33 @@ const cropperImg = document.querySelector("#cropper-image");
 const cropBtn = document.querySelector("#crop-confirm");
 const cropInner = document.querySelector("#cropper-modal-inner");
 
-export function CreateCropperImage(slidesData) {
+export function CreateCropperImage() {
   const contentImages = document.querySelectorAll(".content-image");
   if (contentImages.length === 0) {
     console.warn("No .content-image elements found");
     return;
   }
 
-  contentImages.forEach((img , index) => {
-    if (index == 13||index == 15||index == 17) {
-        return
-    }else{
+  contentImages.forEach((img, index) => {
+    if (index === 13 || index === 15 || index === 17) return;
 
-        img.addEventListener("mouseenter", () => {
-            activeImage = img;
+    img.addEventListener("mouseenter", () => {
+      activeImage = img;
       const rect = img.getBoundingClientRect();
       const dialogHeight = container.offsetHeight;
       const spaceAbove = rect.top;
+
       container.style.position = "fixed";
       container.style.left = `${rect.left + rect.width / 2}px`;
       container.style.transform = "translateX(-50%)";
       container.style.zIndex = 100;
 
-      if (spaceAbove > dialogHeight + 100) {
-        container.style.top = `${rect.top - dialogHeight - 30}px`;
-      } else {
-        container.style.top = `${rect.bottom}px`;
-      }
-      img.style.filter = "blur(10px)";
+      container.style.top =
+        spaceAbove > dialogHeight + 100
+          ? `${rect.top - dialogHeight - 30}px`
+          : `${rect.bottom}px`;
 
+      img.style.filter = "blur(10px)";
       container.style.display = "flex";
 
       container.addEventListener("mouseenter", () => {
@@ -53,10 +52,8 @@ export function CreateCropperImage(slidesData) {
         container.style.display = "none";
         img.style.filter = "blur(0px)";
       });
-    })
-}
-  })
-  
+    });
+  });
 
   buttons[1].addEventListener("click", () => {
     if (!activeImage) return;
@@ -70,24 +67,65 @@ export function CreateCropperImage(slidesData) {
 
   cropBtn.addEventListener("click", () => {
     if (!cropper || !activeImage) return;
-
-    // Save original src once
+  
     if (!activeImage.dataset.originalSrc) {
       activeImage.dataset.originalSrc = activeImage.src;
     }
-
-    const canvas = cropper.getCroppedCanvas();
-    const newSrc = canvas.toDataURL();
+    const rawCanvas = cropper.getCroppedCanvas({
+      maxWidth: 1000,
+      maxHeight: 1000,
+    });
+    
+    // 🧪 Create a new canvas with white background
+    const whiteCanvas = document.createElement("canvas");
+    whiteCanvas.width = rawCanvas.width;
+    whiteCanvas.height = rawCanvas.height;
+    
+    const ctx = whiteCanvas.getContext("2d");
+    ctx.fillStyle = "#ffffff"; // ✅ White background
+    ctx.fillRect(0, 0, whiteCanvas.width, whiteCanvas.height);
+    
+    // Draw the cropped image over the white background
+    ctx.drawImage(rawCanvas, 0, 0);
+    
+    // Generate compressed JPEG with white background
+    const newSrc = whiteCanvas.toDataURL("image/jpeg", 0.7);
+  
     activeImage.src = newSrc;
-
+  
+    const slideDataKey = "pptxSlidesData";
+    let slides = JSON.parse(localStorage.getItem(slideDataKey)) || [];
+  
+    slides = slides.filter(s => s.id !== (activeImage.dataset.id || activeImage.src));
+  
+    const cropData = cropper.getData();
+    const cropBox = cropper.getCropBoxData();
+    const canvasData = cropper.getCanvasData();
+  
+    slides.push({
+      id: activeImage.dataset.id || activeImage.src,
+      base64: newSrc,
+      cropData,
+      cropBox,
+      canvasData,
+    });
+  
+    try {
+      localStorage.setItem(slideDataKey, JSON.stringify(slides));
+    } catch (err) {
+      console.error("❌ localStorage full:", err.message);
+      alert("Storage full. Try cropping fewer or smaller images.");
+    }
+  
     destroyCropper();
   });
+  
 }
 
 function centerModal(x, y, width, height) {
   cropInner.style.position = "fixed";
   cropInner.style.left = `${x - 15}px`;
-  cropInner.style.top = `${y - 15}px`;
+  cropInner.style.top = `${y}px`;
   cropInner.style.width = `${width + 30}px`;
   cropInner.style.height = `${height + 30}px`;
 }
@@ -112,6 +150,7 @@ function showModal() {
         const faceBox = cropper.face;
         const cropperContainer = cropper.cropper;
         const img = viewBox.querySelector("img");
+
         cropBox.style.transform = "none";
         cropBox.style.width = "100%";
         cropBox.style.height = "100%";
@@ -122,17 +161,17 @@ function showModal() {
             height: "100%",
           });
         }
+
         if (img) {
           Object.assign(img.style, {
             transform: "none",
+            background:"#ffffff"
           });
         }
 
         const images = cropper.viewBox.querySelectorAll("img");
-
         images.forEach((img, index) => {
           if (index === 0) {
-            // Only keep the first image visible
             Object.assign(img.style, {
               display: "block",
               position: "absolute",
@@ -142,34 +181,31 @@ function showModal() {
               opacity: 0,
             });
 
-            // Prevent Cropper from resetting this
             const observer = new MutationObserver(() => {
               img.style.transform = "translate(-45px, -45px)";
             });
+
             observer.observe(img, {
               attributes: true,
               attributeFilter: ["style"],
             });
           } else {
-            img.style.display = "none"; // Hide duplicates
+            img.style.display = "none";
           }
         });
       },
     });
   };
 
-  // Always load the original image for cropping
   cropperImg.src = activeImage.dataset.originalSrc || activeImage.src;
   modal.style.display = "flex";
 }
-window.addEventListener("click", (e) => {
-    if(cropper){
 
-        if (!cropInner.contains(e.target)) {
-            destroyCropper();
-        }
-    }
-  });
+window.addEventListener("click", (e) => {
+  if (cropper && !cropInner.contains(e.target)) {
+    destroyCropper();
+  }
+});
 
 function destroyCropper() {
   if (cropper) cropper.destroy();

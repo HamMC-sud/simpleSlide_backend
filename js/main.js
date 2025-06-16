@@ -3,10 +3,11 @@ import './templates.js';
 import './draggable.js';
 import './utils.js';
 import { initThumbnailsDraggable } from "../js/draggable.js";
-import { updateScale, renderThumbnails, initDragAndDrop } from "./utils.js";
+import { updateScale, renderThumbnails, initDragAndDrop, saveSlidesToLocalStorage, extractSlideData } from "./utils.js";
 import { initTemplateOne } from "../js/templates.js";
 import { CreateCropperImage} from './cropper.js';
 var slidesData = [];
+var originalSlideData = []
 const loader = document.getElementById("loader");
 setTimeout(() => {
   loader.classList.add("hidden");
@@ -21,22 +22,24 @@ fetch("/Db/slides.json")
   })
   .then((data) => {
     slidesData = [...data.slides];
+    originalSlideData = [...data.slides]
     initThumbnails(slidesData);
     initTemplateOne(slidesData);
     initDragAndDrop(".draggable", ".editor-slide-inner");
     renderThumbnails();
-    CreateCropperImage(slidesData);    
+    CreateCropperImage();    
     updateScale()
-    const localData = JSON.parse(localStorage.getItem("slidesData"));
-    if (!localData) {
-      localStorage.setItem("slidesData", JSON.stringify(slidesData));
-    }
-    // initSlides(slidesData);
-    // renderEditor(data);
+    saveSlidesToLocalStorage()
+    // saveToLocalStorage(originalSlideData,originalSlideData)
   })
   .catch((error) => {
     console.error("Ошибка при загрузке слайдов:", error);
   });
+
+  // function saveToLocalStorage(key, value) {
+  //   localStorage.setItem(key, JSON.stringify(value));
+  // }
+  
 function initThumbnails(slidesData) {
   const slidesContainer = document.getElementById("slide-thumbnails");
 
