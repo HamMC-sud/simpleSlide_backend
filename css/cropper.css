@@ -52,6 +52,23 @@
   margin-bottom: 12px;
 }
 
+.croppingDetails{
+  width: 100%;
+  height: 50px;
+  position: absolute;
+  top: -40px;
+  display: flex;
+  align-items: center;
+  background-color: white;
+  box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.445);
+  border-radius: 10px ;
+  border: none;
+}
+.croppingDetails>input{
+  width: 70%;
+  border: 1px solid red !important;
+}
+
 #crop-confirm,
 #crop-cancel {
   cursor: pointer;
@@ -61,12 +78,12 @@
   border-radius: 4px;
   font-size: 14px;
   position: absolute;
-  top: -20px;
+  right: 0;
 }
 
 #crop-confirm {
   color: white;
-  background-color: green;
+  background-color: #60a5fa;
 }
 
 #crop-cancel {
@@ -88,13 +105,14 @@
 }
 #radix-cropper-dialog{
   display: none;
-  gap: 10px;
-  width: 600px;
+  gap: 5px;
+  width: 30vw;
   height: 50px;
   background-color: #ffffff;
-  padding: 5px;
+  padding: 3px;
   border-radius: 10px;
-  padding: 5px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
 }
 
 #radix-cropper-dialog button{
@@ -105,7 +123,7 @@
   justify-content: center;
   transition: 0.23s;
   border: none;
-  font-size: 20px;
+  font-size: 14px;
   gap: 5px;
 }
 #radix-cropper-dialog button:hover{
@@ -123,4 +141,16 @@
 .cropper-face.cropper-move{
   width: 100% !important;
   height: 100% !important;
+}
+
+
+
+@media screen and (max-width:768px){
+  #radix-cropper-dialog{
+    height: 30px;
+    width: 35vw;
+  }
+  #radix-cropper-dialog button{
+    font-size: 10px;
+  }
 }

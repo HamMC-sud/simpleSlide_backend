@@ -1,12 +1,8 @@
-import { templateOneParams } from '../js/utils.js';
 
-// === Utils ===
 function pxToIn(px) {
   return px / 110;
 }
 
-
-// === Image Caching & Conversion Helpers ===
 const imageCache = new Map();
 const successfulMethods = new Map();
 async function tryDirectImageLoad(imageUrl) {
@@ -29,8 +25,6 @@ async function tryDirectImageLoad(imageUrl) {
     
         ctx.fillStyle = 'white';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-    
-        // Draw image with different composite operations
         const operations = ['source-over', 'multiply', 'screen'];
         for (let op of operations) {
           try {
@@ -142,7 +136,7 @@ async function tryFetchMethods(imageUrl) {
         }
       }
     } catch {
-      // Ignore and try next strategy
+
     }
   }
 
@@ -164,7 +158,6 @@ async function convertImageToBase64(imageUrl) {
     { name: 'fetch', func: tryFetchMethods }
   ];
 
-  // Try previously successful method first
   if (successfulMethods.has(imageUrl)) {
     const successfulMethod = successfulMethods.get(imageUrl);
     const method = methods.find(m => m.name === successfulMethod);
@@ -179,7 +172,6 @@ async function convertImageToBase64(imageUrl) {
     }
   }
 
-  // Try all methods in order
   for (let method of methods) {
     try {
       const result = await method.func(imageUrl);
@@ -194,8 +186,6 @@ async function convertImageToBase64(imageUrl) {
   throw new Error('All image conversion methods failed');
 }
 
-// === PPTX Generation ===
-
 export async function generatePptxFromSlides(slidesData) {
   const pptx = new PptxGenJS();
   pptx.layout = "LAYOUT_WIDE";
@@ -203,7 +193,6 @@ export async function generatePptxFromSlides(slidesData) {
   for (const slide of slidesData) {
     const pptSlide = pptx.addSlide();
 
-    // Add background if available
     if (slide.background) {
       pptSlide.addImage({
         data: slide.background,
@@ -214,9 +203,6 @@ export async function generatePptxFromSlides(slidesData) {
       });
     }
 
-    // Add title
-
-    // Add author if present
     if (slide.author_slide && slide.author_slide.text) {
       pptSlide.addText(slide.author_slide.text, {
         x: pxToIn(slide.author_slide.x),
@@ -234,8 +220,6 @@ export async function generatePptxFromSlides(slidesData) {
         let imgBase64 = slide.image.src.startsWith("data:")
           ? slide.image.src
           : await convertImageToBase64(slide.image.src);
-    
-        // Apply opacity ONLY if landscape
 
         if(slide.style !== "landscape"){
           pptSlide.addImage({
@@ -248,9 +232,7 @@ export async function generatePptxFromSlides(slidesData) {
           });
         }else if (slide.style === "landscape") {
           imgBase64 = await applyImageOpacity(imgBase64, 0.8);
-          
-          // if(slide.image == ){} 
-          
+
           if(slide.id == 4){
             
             pptSlide.addImage({
@@ -323,8 +305,6 @@ export async function generatePptxFromSlides(slidesData) {
       });
     }
 
-
-    // Add all text blocks
     if (slide.text && Array.isArray(slide.text)) {
       for (const t of slide.text) {
         if (!t.text) continue;
@@ -341,15 +321,10 @@ export async function generatePptxFromSlides(slidesData) {
         });
       }
     }
-
-    // Add image if exists and style !== landscape
-
   }
 
   await pptx.writeFile({ fileName: "presentation.pptx" });
 }
-
-// === Load slides and handle UI ===
 
 export async function loadSlidesAndGenerate(slideData) {
   const slideScalers = document.querySelectorAll("#main-slides .editor-slide-scaler");
@@ -358,7 +333,6 @@ export async function loadSlidesAndGenerate(slideData) {
   }
 
   try {
-    // Convert background images to base64
     await Promise.all(
       [...slideScalers].map(async (div, i) => {
         if (!slideData[i]) return;
@@ -374,13 +348,13 @@ export async function loadSlidesAndGenerate(slideData) {
             slideData[i].background = await convertImageToBase64(url);
           } catch (err) {
             console.warn(`Failed to convert background image: ${url}`, err);
-            slideData[i].background = url; // fallback
+            slideData[i].background = url;
           }
         }
       })
     );
 
-    // Convert slide images to base64
+
     for (const slide of slideData) {
       if (slide.image && slide.image.src) {
         let url = slide.image.src;
@@ -396,10 +370,10 @@ export async function loadSlidesAndGenerate(slideData) {
       }
     }
 
-    // Generate the PPTX file
     await generatePptxFromSlides(slideData);
   } catch (error) {
     console.error("Error generating presentation:", error);
   } finally {
+    loader.classList.add("hidden")
   }
 }
