@@ -1,14 +1,14 @@
+import { CreateCropperImage } from './cropper.js';
+import { generatePptxFromSlides, loadSlidesAndGenerate } from './pptxgenjs.js';
 import { initTemplateOne, initTemplateTwo } from './templates.js';
 const baseWidth = 1510;
 const baseHeight = 849;
-let i = 0
+const getDownloadModalBtn = document.querySelector(".download")
 export function updateScale() {
   const slides = document.querySelectorAll('.editor-slide');
 
   slides.forEach(slide => {
     const scaler = slide?.querySelector('.editor-slide-scaler');
-    console.log(i++ ,slide );
-    
     const inner = slide?.querySelector('.editor-slide-inner');
     const availableWidth = scaler?.clientWidth;
     const availableHeight = scaler.clientHeight;
@@ -111,6 +111,7 @@ export function initDragAndDrop(elementsSelector, containerSelector) {
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseup", onMouseUp);
       e.preventDefault();
+      saveSlidesToLocalStorage()
     }
 
     container.addEventListener("mousedown", onMouseDown);
@@ -397,23 +398,87 @@ export function editText(holderId, blockData, tools = { paragraph: Paragraph }, 
   });
 
 }
+function normalizeTextArray(textField) {
+  if (Array.isArray(textField)) return textField;
+  if (typeof textField === 'object' && textField !== null) {
+    return Object.keys(textField)
+      .sort((a, b) => a - b)
+      .map(key => textField[key]);
+  }
+  return [];
+}
+
 export function extractSlideData(slide, index) {
+  const parent = slide.querySelector('.editor-slide-inner');
+  const parentRect = parent.getBoundingClientRect();
+  const scale = parseFloat(getComputedStyle(parent).getPropertyValue('--scale')) || 1;
   const titleEl = slide.querySelector('.slide-title');
+  const rect = titleEl.getBoundingClientRect();
+  let title = {
+    text: titleEl.textContent.trim(),
+    x: Math.round((rect.left - parentRect.left) / scale),
+    y: Math.round((rect.top - parentRect.top) / scale),
+    w: rect.width / scale,
+    h: rect.height / scale,
+  };
+
   const slideText = slide.querySelectorAll('.slide-text');
+  const text = Array.from(slideText)
+    .map(el => {
+      const rect = el.getBoundingClientRect();
+      const x = (rect.left - parentRect.left) / scale;
+      const y = (rect.top - parentRect.top) / scale;
+      const w = rect.width / scale;
+      const h = rect.height / scale;
+
+      return {
+        text: el.innerText.trim(),
+        x: Math.round(x),
+        y: Math.round(y),
+        w: Math.round(w),
+        h: Math.round(h),
+      };
+    })
+    .filter(t => t.text);
+
   const authorEl = slide.querySelector('.slide-text-author');
-  const imageEl = slide.querySelector('.content-image');
+  let author_slide = '';
+  if (authorEl) {
+    const authorRect = authorEl.getBoundingClientRect();
+    author_slide = {
+      text: authorEl.textContent.trim(),
+      x: Math.round((authorRect.left - parentRect.left) / scale),
+      y: Math.round((authorRect.top - parentRect.top) / scale),
+      w: rect.width / scale,
+      h: rect.height / scale,
+    };
+  }
+
   const innerSlide = slide.querySelector('.editor-slide-inner');
-  const text = Array.from(slideText).map(el => el.innerText.trim()).filter(t => t);
+
+  const imageEl = slide.querySelector('.content-image');
+  let image_slide = '';
+  if (imageEl) {
+    const imageRect = imageEl.getBoundingClientRect();
+    image_slide = {
+      src: imageEl.src || '',
+      x: Math.round((imageRect.left - parentRect.left) / scale),
+      y: Math.round((imageRect.top - parentRect.top) / scale),
+      w: Math.round(imageRect.width / scale),
+      h: Math.round(imageRect.height / scale),
+    };
+  }
+
   return {
     id: index,
-    title: titleEl?.innerText.trim() || '',
-    text,
-    author_slide: authorEl?.innerText.trim() || '',
-    image: imageEl?.src || '',
+    title,
+    text: normalizeTextArray(text),
+    author_slide: author_slide ? author_slide : '',
+    image: image_slide || '',
     style: innerSlide?.classList[1] || 'default',
   };
 }
-
+let slideDataArray = []
 export function saveSlidesToLocalStorage() {
   const updatedSlides = Array.from(document.querySelectorAll('#main-slides .editor-slide'));
 
@@ -422,9 +487,21 @@ export function saveSlidesToLocalStorage() {
     slide.id = `slide-${i}`;
   });
 
-  const slideDataArray = updatedSlides.map((slide, index) => extractSlideData(slide, index));
+   slideDataArray = updatedSlides.map((slide, index) => {
+    const slideData = extractSlideData(slide, index);
+
+    // Extra safeguard to normalize text on save
+    slideData.text = normalizeTextArray(slideData.text);
+
+    return slideData;
+  });
+
   localStorage.setItem('slidesData', JSON.stringify(slideDataArray));
 }
+getDownloadModalBtn.addEventListener("click", () => {
+  saveSlidesToLocalStorage()
+  loadSlidesAndGenerate(slideDataArray)
+})
 
 export function renderThumbnails() {
   const slideWrapper = document.getElementById('main-slides');
@@ -489,7 +566,6 @@ export function renderThumbnails() {
         if (!slideToRemove) return;
 
         slideToRemove.remove();
-        saveSlidesToLocalStorage();
         renderThumbnails();
         updateScale()
         btnsHolder.classList.add('hidden');
@@ -510,8 +586,9 @@ export function renderThumbnails() {
         newSlide.innerHTML = slideToDuplicate.innerHTML;
         slideToDuplicate.after(newSlide);
 
-        saveSlidesToLocalStorage();
+
         renderThumbnails();
+        CreateCropperImage()
         updateScale()
         btnsHolder.classList.add('hidden');
       };
@@ -533,54 +610,48 @@ export function renderThumbnails() {
 }
 // HAMO
 document.addEventListener("DOMContentLoaded",async () => {
-  window.addEventListener('resize', updateScale);
-  renderThumbnails(); 
-  updateScale()
+  const localData = JSON.parse(localStorage.getItem('slidesData') || '{}');
   const getDiscountModalBtn = document.getElementById('main-btn');
-  const getSpeechModalbtn = document.querySelector("#simple-btn");
-  const getDownloadModalBtn = document.querySelector(".download")
-  const localData = JSON.parse(localStorage.getItem("slidesData"))
-  getDiscountModalBtn.addEventListener("click", () => {
-    openDiscountModal()
-  })
-  getDownloadModalBtn.addEventListener("click", () => {
-    openDownlaodModal()
-  })
-  getSpeechModalbtn.addEventListener("click", () => {
-    openDownlaodModal()
-  })
-  const sliderTypes = document.querySelector(".design-body-types")
+  const getSpeechModalBtn = document.querySelector("#simple-btn");
+  const sliderTypes = document.querySelector(".design-body-types");
   const arrOfSlides = ['image/showSlide/FirstSlide.jpg', 'image/showSlide/SecondSlide.jpg'];
   const arrOfTemplate = [initTemplateOne, initTemplateTwo];
 
-  for (let i = 0; i < arrOfSlides.length; i++) {
+  arrOfSlides.forEach((src, i) => {
     const sliderItem = document.createElement("div");
     sliderItem.classList.add("design-img-holder");
-
-    sliderItem.addEventListener("click", (e) => {
+  
+    const sliderItemImage = document.createElement("img");
+    sliderItemImage.src = src;
+    sliderItemImage.alt = `Design Image ${i + 1}`;
+    sliderItem.appendChild(sliderItemImage);
+    sliderItem.addEventListener("click", () => {
+  
       arrOfTemplate[i](localData);
       designModalInner.classList.add("designhidden");
       setTimeout(() => {
         designModal.classList.add("hidden");
       }, 300);
+
       window.addEventListener('resize', updateScale);
-      renderThumbnails()      
-      updateScale()
+      renderThumbnails();
+      CreateCropperImage()
+      updateScale();
     });
-
-    const sliderItemImage = document.createElement("img");
-    sliderItemImage.setAttribute("src", arrOfSlides[i]);
-    sliderItemImage.setAttribute("alt", `Design Image ${i + 1}`);
-
-    sliderItem.appendChild(sliderItemImage);
+  
     sliderTypes.appendChild(sliderItem);
-  }
+  });
 
+  window.addEventListener('resize', updateScale);
+  renderThumbnails();
+  updateScale();
+  
+  
   const designBtn = document.querySelector(".action.design");
   const designModal = document.querySelector(".design-modal");
   const designModalInner = document.querySelector(".design-modal-content-holder");
   const closeDesignBtn = document.querySelector("#design-closing-btn");
-
+  
   designModal.addEventListener("click", (e) => {
     if (e.target == designModal) {
       designModalInner.classList.add("designhidden");
@@ -589,14 +660,14 @@ document.addEventListener("DOMContentLoaded",async () => {
       }, 300);
     }
   });
-
-
+  
+  
   designBtn?.addEventListener("click", () => {
     designModal.classList.remove("hidden");
     void designModalInner.offsetWidth;
     designModalInner.classList.remove("designhidden");
   });
-
+  
   closeDesignBtn?.addEventListener("click", () => {
     designModalInner.classList.add("designhidden");
     setTimeout(() => {
@@ -606,8 +677,8 @@ document.addEventListener("DOMContentLoaded",async () => {
   const closeDiscountBtn = document.querySelector("#discount-closing-btn");
   const discountModal = document.querySelector(".discount-modal");
   const discountModalInner = document.querySelector(".discount-modal-content-holder");
-
-
+  
+  
   discountModal.addEventListener("click", (e) => {
     if (e.target == discountModal) {
       discountModalInner.classList.add("discounthidden");
@@ -616,10 +687,10 @@ document.addEventListener("DOMContentLoaded",async () => {
       }, 300); // Match the CSS transition duration
     }
   });
-
-
+  
+  
   const openDiscountModal = () => {
-
+    
     discountModal.classList.remove("hidden");
     void discountModalInner.offsetWidth;
     discountModalInner.classList.remove("discounthidden");
@@ -630,17 +701,18 @@ document.addEventListener("DOMContentLoaded",async () => {
       }, 300); // Match the CSS transition duration
     });
   }
-
+  getDiscountModalBtn?.addEventListener("click", openDiscountModal);
+  
   const downloadModal = document.querySelector(".download-modal")
   const downloadModalInner = document.querySelector(".download-modal-holder")
   const vouchbtnlist = document.querySelector(".voucher-btn-list")
   const voucher = document.querySelector(".voucherCode-btn")
   const closeDownloadBtn = document.querySelector("#download-closing-btn")
-
+  
   voucher.addEventListener("click", () => {
     vouchbtnlist.classList.remove("hidePromocode")
   })
-
+  
   downloadModal.addEventListener("click", (e) => {
     if (e.target == downloadModal) {
       vouchbtnlist.classList.add("hidePromocode")
@@ -650,8 +722,8 @@ document.addEventListener("DOMContentLoaded",async () => {
       }, 300); // Match the CSS transition duration
     }
   });
-
-
+  
+  
   const openDownlaodModal = () => {
     downloadModal.classList.remove("hidden");
     void downloadModalInner.offsetWidth;
@@ -664,5 +736,7 @@ document.addEventListener("DOMContentLoaded",async () => {
       }, 300); // Match the CSS transition duration
     });
   }
+  getSpeechModalBtn?.addEventListener("click", openDownlaodModal);
+  
 
-  });
+});

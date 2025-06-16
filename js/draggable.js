@@ -28,7 +28,6 @@ export function initThumbnailsDraggable() {
         const idLabel = thumbnail.querySelector('.thumbnail-id');
         if (idLabel) idLabel.textContent = i + 1;
       });
-      saveSlidesToLocalStorage();
     },
   });
 }

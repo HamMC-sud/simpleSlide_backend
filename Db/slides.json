@@ -8,9 +8,8 @@
       ],
       "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40",
       "image": "https://avatars.dzeninfra.ru/get-zen-logos/5398874/pubsuite_a2f831d7-a969-4c5e-a1b8-3ae8eab5150a_64da17e1d3af84703bc5d837/orig",
-      "style": "title_slide",
-      "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "title_slide"
+        },
     {
       "title": "Основы синтаксиса JavaScript",
       "text": [
@@ -19,18 +18,16 @@
         "Правильное использование этих элементов позволяет разработчикам создавать функциональные и эффективные программы."
       ],
       "image": "https://files.slidepoint.online/images/1745401153_flux-13334622.png",
-      "style": "portrait",
-       "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "portrait"
+        },
     {
       "title": "Операторы и выражения",
       "text": [
         "В JavaScript есть различные операторы, которые позволяют выполнять арифметические, логические и другие операции. Операторы присваивания используются для сохранения результатов вычислений в переменные.",
         "Выражения представляют собой комбинации операторов и операндов, которые вычисляются в определённое значение. Правильное использование операторов и выражений является ключевым для создания функциональных программ."
       ],
-      "style": "only_text",
-      "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "only_text"
+        },
     {
       "title": "Условные операторы if и else",
       "text": [
@@ -38,9 +35,8 @@
         "Оператор if выполняет определённый код, если условие истинно. Оператор else позволяет задать альтернативный код, который выполняется, если условие ложно."
       ],
       "image": "https://files.slidepoint.online/images/1745401170_flux-13334648.png",
-      "style": "classic",
- "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "classic"
+        },
     {
       "title": "Переменные и типы данных",
       "text": [
@@ -49,27 +45,24 @@
         "Выбор типа данных зависит от задачи и требований к программе."
       ],
       "image": "https://files.slidepoint.online/images/1745401162_flux-13334631.png",
-      "style": "landscape",
-       "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "landscape"
+        },
     {
       "title": "Циклы for и while",
       "text": [
         "Циклы for и while в JavaScript позволяют многократно выполнять определённый блок кода. Цикл for задаёт количество повторений с помощью счётчика. Цикл while выполняется, пока условие истинно.",
         "Циклы для различных задач. Например, цикл for удобно использовать для итерации по массиву с известным количеством элементов. В то время как цикл while подходит для случаев, когда количество повторений зависит от условий, которые могут изменяться во время выполнения программы."
       ],
-      "style": "only_text",
-      "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "only_text"
+        },
     {
       "title": "Функции и их параметры",
       "text": [
         "Функции в JavaScript — это блоки кода, которые выполняют определённые действия. Они могут иметь параметры, которые задают входные данные для функции. Параметры позволяют настраивать поведение функции и делать код более гибким."
       ],
       "image": "https://files.slidepoint.online/images/1745401178_flux-13334655.png",
-      "style": "portrait",
-     "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "portrait"
+        },
     {
       "title": "Область видимости переменных",
       "text": [
@@ -77,18 +70,16 @@
         "Переменные, объявленные внутри функции, доступны только в этой функции. Глобальные переменные доступны во всём коде. Блок кода, ограниченный фигурными скобками, создаёт собственную область видимости.",
         "Понимание области видимости помогает избежать конфликтов и неожиданного поведения программы."
       ],
-      "style": "only_text",
-       "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "only_text"
+        },
     {
       "title": "Массивы и работа с ними",
       "text": [
         "Массивы в JavaScript — это упорядоченные коллекции элементов. Они позволяют хранить множество значений под одним именем. Доступ к элементам массива осуществляется по индексу."
       ],
       "image": "https://files.slidepoint.online/images/1745401186_flux-13334672.png",
-      "style": "landscape",
-       "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "landscape"
+        },
     {
       "title": "Объекты и свойства",
       "text": [
@@ -96,9 +87,8 @@
         "Свойства объектов могут быть различными типами данных: строками, числами, булевыми значениями, другими объектами или функциями.",
         "Понимание объектов и их свойств является ключевым для эффективного программирования на JavaScript."
       ],
-      "style": "only_text",
-       "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "only_text"
+        },
     {
       "title": "Методы объектов",
       "text": [
@@ -106,34 +96,30 @@
         "Методы могут быть как встроенными, так и определёнными самим разработчиком."
       ],
       "image": "https://files.slidepoint.online/images/1745401198_flux-13334685.png",
-      "style": "portrait",
-       "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "portrait"
+        },
     {
       "title": "Работа с DOM в JavaScript",
       "text": [
         "DOM (Document Object Model) в JavaScript позволяет программно управлять структурой и содержимым HTML-документа. С помощью DOM можно изменять стили, добавлять и удалять элементы, обрабатывать события. Это основа для создания интерактивных веб-приложений. Работа с DOM осуществляется через иерархию объектов, представляющих различные элементы документа."
       ],
-      "style": "only_text",
-       "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "only_text"
+        },
     {
       "title": "Обработка событий",
       "text": [
         "Обработка событий в JavaScript позволяет реагировать на действия пользователя и изменения в документе. С помощью событий можно выполнять различные действия, такие как изменение стилей, отправка запросов и многое другое. Основные типы событий включают клики, наведение курсора, загрузку и изменение элементов."
       ],
       "image": "https://files.slidepoint.online/images/1745401205_flux-13334695.png",
-      "style": "landscape",
-       "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "landscape"
+        },
     {
       "title": "AJAX и взаимодействие с сервером",
       "text": [
         "AJAX — это технология, позволяющая обмениваться данными с сервером без перезагрузки страницы. Она обеспечивает быстрое и динамичное взаимодействие с пользователем, улучшая пользовательский опыт. С помощью AJAX можно отправлять запросы на сервер, получать данные и обновлять части страницы без её полной перезагрузки. Это делает веб-приложения более отзывчивыми и удобными."
       ],
-      "style": "only_text",
-       "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "only_text"
+        },
     {
       "title": "ES6 и новые возможности JavaScript",
       "text": [
@@ -141,9 +127,8 @@
         "Эти нововведения делают JavaScript более мощным и удобным для создания современных веб-приложений."
       ],
       "image": "https://files.slidepoint.online/images/1745401216_flux-13334708.png",
-      "style": "classic",
-       "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "classic"
+        },
     {
       "title": "Стрелочные функции и классы",
       "text": [
@@ -151,33 +136,29 @@
         "Классы в JavaScript позволяют создавать объекты с прототипами и методами.",
         "Стрелочные функции могут быть использованы в классах для определения методов, что делает код более лаконичным и читаемым."
       ],
-      "style": "only_text",
-      "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "only_text"
+        },
     {
       "title": "Модульность и использование библиотек",
       "text": [
         "Модульность в JavaScript позволяет разбивать код на независимые блоки. Использование библиотек упрощает разработку, предоставляя готовые решения. Это повышает эффективность и ускоряет процесс создания приложений."
       ],
       "image": "https://files.slidepoint.online/images/1745401224_flux-13334721.png",
-      "style": "portrait",
-      "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "portrait"
+        },
     {
       "title": "Оптимизация и производительность кода",
       "text": [
         "Оптимизация кода — ключевой аспект программирования на JavaScript. Эффективное использование ресурсов и минимизация избыточности улучшают производительность приложений. Применение современных практик, таких как минимизация и сжатие кода, а также оптимизация алгоритмов, помогает достичь быстрой и стабильной работы программ. Регулярный анализ и рефакторинг кода способствуют поддержанию высокого уровня производительности."
       ],
-      "style": "only_text",
-       "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    },
+      "style": "only_text"
+        },
     {
       "title": "Спасибо за внимание",
       "text": [
         "В данной презентации мы рассмотрели JavaScript. JavaScript сохраняет свою значимость в разработке. Изучение его основ и современных инструментов станет важным шагом для успешной карьеры в технологии."
       ],
-      "style": "thanks_slide",
-      "background": "/backgrounds/backgroundsTwo/only-text/one-text-center.png"
-    }
+      "style": "thanks_slide"
+        }
   ]
 }
