@@ -72,6 +72,13 @@ export function initTemplateOne(slidesData) {
                   font-size: ${styles.oneTextBottom.styles.text.font_size}px; 
                   width: ${styles.oneTextBottom.styles.text.width}px">
                   ${( slide.text[0].text || slide.text[0])} </div>
+                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.oneTextBottom.styles.author_slide.width}px; 
+                    font-size: ${styles.oneTextBottom.styles.author_slide.font_size}px; 
+                    left: ${positions.oneTextBottom.positions.author_slide.x}px; 
+                    top: ${positions.oneTextBottom.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
                 </div>
               </div>
             `;
@@ -103,6 +110,13 @@ export function initTemplateOne(slidesData) {
                   font-size: ${styles.threeTexts.styles.text.font_size}px; 
                   width: ${styles.threeTexts.styles.text.width}px">
                   ${(slide.text[2].text || slide.text[2])} </div>
+                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.threeTexts.styles.author_slide.width}px; 
+                    font-size: ${styles.threeTexts.styles.author_slide.font_size}px; 
+                    left: ${positions.threeTexts.positions.author_slide.x}px; 
+                    top: ${positions.threeTexts.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
                 </div>
               </div>
             `;
@@ -123,6 +137,13 @@ export function initTemplateOne(slidesData) {
                   font-size: ${styles.oneTextLeft.styles.text.font_size}px; 
                   width: ${styles.oneTextLeft.styles.text.width}px">
                   ${( slide.text[0].text || slide.text[0])} </div>
+                                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.oneTextLeft.styles.author_slide.width}px; 
+                    font-size: ${styles.oneTextLeft.styles.author_slide.font_size}px; 
+                    left: ${positions.oneTextLeft.positions.author_slide.x}px; 
+                    top: ${positions.oneTextLeft.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
                 </div>
               </div>
             `;
@@ -132,7 +153,7 @@ export function initTemplateOne(slidesData) {
         // Здесь рендерится 9 на 16
         let portraitRandom = Math.random() < 0.5 ? 'left' : 'right';
         portraitRandom = 'left';
-        if (slide.text.length === 3) {
+        if (slide.text.length === 3) {         
           slideHTML = `
             <div class="editor-slide-scaler" style="z-index: 1;background-image: url('/backgrounds/backgroundOne/portrait/three-text.png');">
                 <div class="editor-slide-inner ${slide.style}">
@@ -165,6 +186,13 @@ export function initTemplateOne(slidesData) {
                   font-size: ${styles.threeTexts.styles.text.font_size}px; 
                   width: ${styles.threeTexts.styles.text.width}px">
                   ${slide.text[2].text || slide.text[2]} </div>
+              <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.threeTexts.styles.author_slide.width}px; 
+                    font-size: ${styles.threeTexts.styles.author_slide.font_size}px; 
+                    left: ${positions.threeTexts.positions.author_slide.x}px; 
+                    top: ${positions.threeTexts.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
                 </div>
               </div>
             `;
@@ -195,6 +223,13 @@ export function initTemplateOne(slidesData) {
                   font-size: ${styles.twoTexts.styles.text.font_size}px; 
                   width: ${styles.twoTexts.styles.text.width}px">
                   ${slide.text[1].text || slide.text[1]} </div>
+                                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.twoTexts.styles.author_slide.width}px; 
+                    font-size: ${styles.twoTexts.styles.author_slide.font_size}px; 
+                    left: ${positions.twoTexts.positions.author_slide.x}px; 
+                    top: ${positions.twoTexts.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
                 </div>
               </div>
             `;
@@ -220,6 +255,13 @@ export function initTemplateOne(slidesData) {
                   font-size: ${styles.twoTexts.styles.text.font_size}px; 
                   width: ${styles.twoTexts.styles.text.width}px">
                   ${slide.text[0].text || slide.text[0]} </div>
+                                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.twoTexts.styles.author_slide.width}px; 
+                    font-size: ${styles.twoTexts.styles.author_slide.font_size}px; 
+                    left: ${positions.twoTexts.positions.author_slide.x}px; 
+                    top: ${positions.twoTexts.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
                 </div>
               </div>
             `;
@@ -244,6 +286,13 @@ export function initTemplateOne(slidesData) {
                   font-size: ${styles.threeTexts.styles.text.font_size}px; 
                   width: ${styles.threeTexts.styles.text.width}px">
                   ${slide.text[0].text || slide.text[0]} </div>
+                                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.threeTexts.styles.author_slide.width}px; 
+                    font-size: ${styles.threeTexts.styles.author_slide.font_size}px; 
+                    left: ${positions.threeTexts.positions.author_slide.x}px; 
+                    top: ${positions.threeTexts.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
               </div>
             `;
         }
@@ -279,6 +328,13 @@ export function initTemplateOne(slidesData) {
                   font-size: ${styles.twoTextsLeft.styles.text.font_size}px; 
                   width: ${styles.twoTextsLeft.styles.text.width}px">
                   ${slide.text[1].text || slide.text[1]} </div>
+                                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.twoTextsLeft.styles.author_slide.width}px; 
+                    font-size: ${styles.twoTextsLeft.styles.author_slide.font_size}px; 
+                    left: ${positions.twoTextsLeft.positions.author_slide.x}px; 
+                    top: ${positions.twoTextsLeft.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
               </div>
             `;
         } else if (classicRandom === 'right') {
@@ -308,6 +364,13 @@ export function initTemplateOne(slidesData) {
                   font-size: ${styles.twoTextsRight.styles.text.font_size}px; 
                   width: ${styles.twoTextsRight.styles.text.width}px">
                   ${slide.text[1].text || slide.text[1]} </div>
+                                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.twoTextsRight.styles.author_slide.width}px; 
+                    font-size: ${styles.twoTextsRight.styles.author_slide.font_size}px; 
+                    left: ${positions.twoTextsRight.positions.author_slide.x}px; 
+                    top: ${positions.twoTextsRight.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
               </div>
             `;
         }
@@ -686,6 +749,13 @@ export function initTemplateTwo(slidesData) {
                   <img class="content-image" style="height: ${styles.default.styles.image.height}px; 
                   width: ${styles.default.styles.image.width}px;" src="${slide.image.src}" alt="Slide image">
                 </div>
+                                <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.default.styles.author_slide.width}px; 
+                    font-size: ${styles.default.styles.author_slide.font_size}px; 
+                    left: ${positions.default.positions.author_slide.x}px; 
+                    top: ${positions.default.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
               </div>
             </div>
           </div>
@@ -712,6 +782,13 @@ export function initTemplateTwo(slidesData) {
                   font-size: ${styles.oneTextBottom.styles.text.font_size}px; 
                   width: ${styles.oneTextBottom.styles.text.width}px">
                   ${slide.text[0].text} </div>
+                </div>
+                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.oneTextBottom.styles.author_slide.width}px; 
+                    font-size: ${styles.oneTextBottom.styles.author_slide.font_size}px; 
+                    left: ${positions.oneTextBottom.positions.author_slide.x}px; 
+                    top: ${positions.oneTextBottom.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
                 </div>
               </div>
             `;
@@ -744,6 +821,13 @@ export function initTemplateTwo(slidesData) {
                   width: ${styles.threeTexts.styles.text.width}px">
                   ${slide.text[2].text} </div>
                 </div>
+                                <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.threeTexts.styles.author_slide.width}px; 
+                    font-size: ${styles.threeTexts.styles.author_slide.font_size}px; 
+                    left: ${positions.threeTexts.positions.author_slide.x}px; 
+                    top: ${positions.threeTexts.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
               </div>
             `;
         } else if (landscapeRandom === 'left' && slide.text.length !== 3) {
@@ -763,6 +847,13 @@ export function initTemplateTwo(slidesData) {
                   font-size: ${styles.oneTextLeft.styles.text.font_size}px; 
                   width: ${styles.oneTextLeft.styles.text.width}px">
                   ${slide.text[0].text} </div>
+                </div>
+                                <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.oneTextLeft.styles.author_slide.width}px; 
+                    font-size: ${styles.oneTextLeft.styles.author_slide.font_size}px; 
+                    left: ${positions.oneTextLeft.positions.author_slide.x}px; 
+                    top: ${positions.oneTextLeft.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
                 </div>
               </div>
             `;
@@ -805,6 +896,13 @@ export function initTemplateTwo(slidesData) {
                   font-size: ${styles.threeTexts.styles.text.font_size}px; 
                   width: ${styles.threeTexts.styles.text.width}px">
                   ${slide.text[2].text} </div>
+                <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.threeTexts.styles.author_slide.width}px; 
+                    font-size: ${styles.threeTexts.styles.author_slide.font_size}px; 
+                    left: ${positions.threeTexts.positions.author_slide.x}px; 
+                    top: ${positions.threeTexts.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
                 </div>
               </div>
             `;
@@ -836,6 +934,13 @@ export function initTemplateTwo(slidesData) {
                   font-size: ${styles.twoTexts.styles.text.font_size}px; 
                   width: ${styles.twoTexts.styles.text.width}px">
                   ${slide.text[1].text} </div>
+                                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.twoTexts.styles.author_slide.width}px; 
+                    font-size: ${styles.twoTexts.styles.author_slide.font_size}px; 
+                    left: ${positions.twoTexts.positions.author_slide.x}px; 
+                    top: ${positions.twoTexts.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
                 </div>
               </div>
               
@@ -862,6 +967,13 @@ export function initTemplateTwo(slidesData) {
                   font-size: ${styles.twoTexts.styles.text.font_size}px; 
                   width: ${styles.twoTexts.styles.text.width}px">
                   ${slide.text[0].text} </div>
+                                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.twoTexts.styles.author_slide.width}px; 
+                    font-size: ${styles.twoTexts.styles.author_slide.font_size}px; 
+                    left: ${positions.twoTexts.positions.author_slide.x}px; 
+                    top: ${positions.twoTexts.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
                 </div>
               </div>
             `;
@@ -886,6 +998,13 @@ export function initTemplateTwo(slidesData) {
                   font-size: ${styles.threeTexts.styles.text.font_size}px; 
                   width: ${styles.threeTexts.styles.text.width}px">
                   ${slide.text[0].text} </div>
+                                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.threeTexts.styles.author_slide.width}px; 
+                    font-size: ${styles.threeTexts.styles.author_slide.font_size}px; 
+                    left: ${positions.threeTexts.positions.author_slide.x}px; 
+                    top: ${positions.threeTexts.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
               </div>
             `;
         }
@@ -921,6 +1040,13 @@ export function initTemplateTwo(slidesData) {
                   font-size: ${styles.twoTextsLeft.styles.text.font_size}px; 
                   width: ${styles.twoTextsLeft.styles.text.width}px">
                   ${slide.text[1].text} </div>
+                                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.twoTextsLeft.styles.author_slide.width}px; 
+                    font-size: ${styles.twoTextsLeft.styles.author_slide.font_size}px; 
+                    left: ${positions.twoTextsLeft.positions.author_slide.x}px; 
+                    top: ${positions.twoTextsLeft.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
               </div>
             `;
         } else if (classicRandom === 'right') {
@@ -950,6 +1076,13 @@ export function initTemplateTwo(slidesData) {
                   font-size: ${styles.twoTextsRight.styles.text.font_size}px; 
                   width: ${styles.twoTextsRight.styles.text.width}px">
                   ${slide.text[1].text} </div>
+                                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    style="width: ${styles.twoTextsRight.styles.author_slide.width}px; 
+                    font-size: ${styles.twoTextsRight.styles.author_slide.font_size}px; 
+                    left: ${positions.twoTextsRight.positions.author_slide.x}px; 
+                    top: ${positions.twoTextsRight.positions.author_slide.y}px;">
+                    ${(slide.author_slide.text || slide.author_slide)}
+                </div>
               </div>
             `;
         }

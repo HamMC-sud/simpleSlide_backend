@@ -151,23 +151,27 @@ export const templateOneParams = {
         textTwo: { x: 560, y: 170 },
         textThree: { x: 1060, y: 170 },
         image: { x: 850, y: 60 },
+        author_slide: { x: 100, y: 500 },
       },
       styles: {
         title: { width: 500, font_size: 28 },
         text: { width: 300, font_size: 20 },
-        image: { height: 600, width: 600 }
-      }
+        image: { height: 600, width: 600 },
+        author_slide: { width: 700, font_size: 20 },
+      },
     },
     oneTextLeft: {
       positions: {
         title: { x: 100, y: 100 },
         textOne: { x: 100, y: 250 },
         image: { x: 850, y: 60 },
+        author_slide: { x: 100, y: 700 },
       },
       styles: {
         title: { width: 500, font_size: 28 },
         text: { width: 700, font_size: 20 },
-        image: { height: 600, width: 600 }
+        image: { height: 600, width: 600 },
+        author_slide: { width: 700, font_size: 20 },
       }
     },
     oneTextBottom: {
@@ -175,11 +179,13 @@ export const templateOneParams = {
         title: { x: 100, y: 450 },
         textOne: { x: 100, y: 550 },
         image: { x: 850, y: 60 },
+        author_slide: { x: 100, y: 700 },
       },
       styles: {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
-        image: { height: 600, width: 600 }
+        image: { height: 600, width: 600 },
+        author_slide: { width: 700, font_size: 20 },
       }
     }
   },
@@ -192,12 +198,14 @@ export const templateOneParams = {
         textTwo: { x: 100, y: 350 },
         textThree: { x: 100, y: 450 },
         image: { x: 1060, y: 50 },
+        author_slide: { x: 100, y: 700 },
       },
       styles: {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
-        image: { width: 420, height: 747 }
-      }
+        image: { width: 420, height: 747 },
+        author_slide: { width: 700, font_size: 20 },
+      },
     },
     twoTexts: {
       positions: {
@@ -205,13 +213,15 @@ export const templateOneParams = {
         textOne: { x: 565, y: 250 },
         textTwo: { x: 565, y: 450 },
         image: { x: 60, y: 50 },
+        author_slide: { x: 565, y: 700 },
       },
       styles: {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
-        image: { width: 420, height: 750 }
-      }
-    }
+        image: { width: 420, height: 750 },
+        author_slide: { width: 700, font_size: 20 },
+      },
+    },
   },
   classic: {
     twoTextsLeft: {
@@ -220,11 +230,13 @@ export const templateOneParams = {
         textOne: { x: 100, y: 250 },
         textTwo: { x: 100, y: 450 },
         image: { x: 869, y: 63 },
+        author_slide: { x: 100, y: 700 },
       },
       styles: {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
-        image: { width: 585, height: 750 }
+        image: { width: 585, height: 750 },
+        author_slide: { x: 100, y: 700 },
       }
     },
     twoTextsRight: {
@@ -233,13 +245,15 @@ export const templateOneParams = {
         textOne: { x: 700, y: 250 },
         textTwo: { x: 700, y: 450 },
         image: { x: 55, y: 63 },
+        author_slide: { x: 700, y: 700 },
       },
       styles: {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
-        image: { width: 585, height: 750 }
-      }
-    }
+        image: { width: 585, height: 750 },
+        author_slide: { width: 700, font_size: 20 },
+      },
+    },
   },
   only_text: {
     oneCenter: {
@@ -250,7 +264,7 @@ export const templateOneParams = {
       styles: {
         title: { width: 500, font_size: 32 },
         textOne: { width: 1200, font_size: 20 },
-      }
+      },
     },
     oneLeft: {
       positions: {
@@ -260,7 +274,7 @@ export const templateOneParams = {
       styles: {
         title: { width: 500, font_size: 32 },
         textOne: { width: 900, font_size: 20 },
-      }
+      },
     },
     oneRight: {
       positions: {
@@ -270,7 +284,7 @@ export const templateOneParams = {
       styles: {
         title: { width: 500, font_size: 32 },
         textOne: { width: 900, font_size: 20 },
-      }
+      },
     },
     twoColumns: {
       positions: {
@@ -283,8 +297,8 @@ export const templateOneParams = {
         title: { width: 500, font_size: 32 },
         textOne: { width: 1200, font_size: 20 },
         textTwo: { width: 1200, font_size: 20 },
-        image: { width: 585, height: 750 }
-      }
+        image: { width: 585, height: 750 },
+      },
     },
     twoFlex: {
       positions: {
@@ -297,8 +311,8 @@ export const templateOneParams = {
         title: { width: 500, font_size: 32 },
         textOne: { width: 500, font_size: 20 },
         textTwo: { width: 500, font_size: 20 },
-        image: { width: 585, height: 750 }
-      }
+        image: { width: 585, height: 750 },
+      },
     },
     threeColumns: {
       positions: {
@@ -312,7 +326,7 @@ export const templateOneParams = {
         textOne: { width: 800, font_size: 20 },
         textTwo: { width: 800, font_size: 20 },
         textThree: { width: 800, font_size: 20 },
-      }
+      },
     },
     threeChaotic: {
       positions: {
@@ -326,7 +340,7 @@ export const templateOneParams = {
         textOne: { width: 1100, font_size: 20 },
         textTwo: { width: 500, font_size: 20 },
         textThree: { width: 500, font_size: 20 },
-      }
+      },
     },
     threeFlex: {
       positions: {
@@ -340,8 +354,8 @@ export const templateOneParams = {
         textOne: { width: 400, font_size: 20 },
         textTwo: { width: 400, font_size: 20 },
         textThree: { width: 400, font_size: 20 },
-      }
-    }
+      },
+    },
   },
   thanks_slide: {
     thanksSlide: {
@@ -352,10 +366,11 @@ export const templateOneParams = {
       styles: {
         title: { width: 600, font_size: 48 },
         textOne: { width: 1100, font_size: 20 },
-      }
-    }
-  }
+      },
+    },
+  },
 };
+
 
 export function editText(holderId, blockData, tools = { paragraph: Paragraph }, inline = true) {
   const el = document.querySelector(`#${holderId}`);
@@ -630,6 +645,7 @@ document.addEventListener("DOMContentLoaded",async () => {
   const sliderTypes = document.querySelector(".design-body-types");
   const arrOfSlides = ['image/showSlide/FirstSlide.jpg', 'image/showSlide/SecondSlide.jpg'];
   const arrOfTemplate = [initTemplateOne, initTemplateTwo];
+  const loader = document.getElementById("loader");
 
   arrOfSlides.forEach((src, i) => {
     const sliderItem = document.createElement("div");
@@ -640,7 +656,7 @@ document.addEventListener("DOMContentLoaded",async () => {
     sliderItemImage.alt = `Design Image ${i + 1}`;
     sliderItem.appendChild(sliderItemImage);
     sliderItem.addEventListener("click", () => {
-  
+      loader.classList.remove("hidden")
       arrOfTemplate[i](localData);
       designModalInner.classList.add("designhidden");
       setTimeout(() => {
@@ -652,6 +668,9 @@ document.addEventListener("DOMContentLoaded",async () => {
       CreateCropperImage()
       initDragAndDrop(".draggable", ".editor-slide-inner")
       updateScale();
+      setTimeout(() => {
+        loader.classList.add("hidden")
+      }, 500);
     });
   
     sliderTypes.appendChild(sliderItem);

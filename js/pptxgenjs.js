@@ -322,8 +322,23 @@ export async function generatePptxFromSlides(slidesData) {
       }
     }
   }
-
-  await pptx.writeFile({ fileName: "presentation.pptx" });
+  if(window.innerWidth < 769){
+    const blob = await pptx.write("blob");
+    const url = URL.createObjectURL(blob);
+  
+    setTimeout(() => {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "presentation.pptx";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 100);
+  }else{
+    await pptx.writeFile({ fileName: "presentation.pptx" });
+  }
 }
 
 export async function loadSlidesAndGenerate(slideData) {
