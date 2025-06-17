@@ -203,18 +203,6 @@ export async function generatePptxFromSlides(slidesData) {
       });
     }
 
-    if (slide.author_slide && slide.author_slide.text) {
-      pptSlide.addText(slide.author_slide.text, {
-        x: pxToIn(slide.author_slide.x),
-        y: pxToIn(slide.author_slide.y) + 0.25,
-        w: pxToIn(slide.author_slide.w || 300),
-        h: pxToIn(slide.author_slide.h || 30),
-        fontSize: 10,
-        color: "#000000",
-        backgroundColor: "transparent",
-        align: "left",
-      });
-    }
     if (slide.image && slide.image.src) {
       try {
         let imgBase64 = slide.image.src.startsWith("data:")
@@ -234,7 +222,7 @@ export async function generatePptxFromSlides(slidesData) {
           imgBase64 = await applyImageOpacity(imgBase64, 0.8);
 
           if(slide.id == 4){
-            
+
             pptSlide.addImage({
               data: imgBase64,
               x: pxToIn(slide.image.x),
@@ -287,6 +275,18 @@ export async function generatePptxFromSlides(slidesData) {
         };
         img.onerror = reject;
         img.src = imgBase64;
+      });
+    }
+    if (slide.author_slide && slide.author_slide.text) {
+      pptSlide.addText(slide.author_slide.text, {
+        x: pxToIn(slide.author_slide.x),
+        y: pxToIn(slide.author_slide.y) + 0.25,
+        w: pxToIn(slide.author_slide.w || 300),
+        h: pxToIn(slide.author_slide.h || 30),
+        fontSize: 10,
+        color: "#000000",
+        backgroundColor: "transparent",
+        align: "left",
       });
     }
     
