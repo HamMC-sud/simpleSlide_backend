@@ -43,7 +43,7 @@ export function initTemplateOne(slidesData) {
                 <div class="title-slide image" 
                     style="left: ${positions.default.positions.image.x}px; 
                     top: ${positions.default.positions.image.y}px;">
-                  <img src="${slide.image.src || slide.image}" class="content-image  ${slide.index}" style="height: ${styles.default.styles.image.height}px; 
+                  <img src="${slide.image.src || slide.image}" class="content-image  ${slide.style}" style="height: ${styles.default.styles.image.height}px; 
                   width: ${styles.default.styles.image.width}px;" alt="Slide image">
                 </div>
               </div>
@@ -60,7 +60,7 @@ export function initTemplateOne(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${(slide.bgImage?.src || slide.image)}');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.index}" src="/backgrounds/backgroundOne/landscape/one-text-bottom.png">
+                <img class="content-image ${slide.style}" src="/backgrounds/backgroundOne/landscape/one-text-bottom.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.oneTextBottom.positions.title.x}px; 
@@ -86,7 +86,7 @@ export function initTemplateOne(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${(slide.bgImage?.src || slide.image)}');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.index}" src="/backgrounds/backgroundOne/landscape/three-text-background.png">
+                <img class="content-image ${slide.style}" src="/backgrounds/backgroundOne/landscape/three-text-background.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.threeTexts.positions.title.x}px; 
@@ -125,7 +125,7 @@ export function initTemplateOne(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler left" style="background-image: url('${(slide.bgImage?.src || slide.image)}');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.index}" src="/backgrounds/backgroundOne/landscape/one-text-left.png">
+                <img class="content-image ${slide.style}" src="/backgrounds/backgroundOne/landscape/one-text-left.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.oneTextLeft.positions.title.x}px; 
@@ -770,7 +770,7 @@ export function initTemplateTwo(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${slide.bgImage?.src }');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.index}" src="/backgrounds/backgroundsTwo/landscape/one-text-bottom.png">
+                <img class="content-image ${slide.style}" src="/backgrounds/backgroundsTwo/landscape/one-text-bottom.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.oneTextBottom.positions.title.x}px; 
@@ -796,7 +796,7 @@ export function initTemplateTwo(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${slide.bgImage?.src }');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.index}" src="/backgrounds/backgroundsTwo/landscape/three-text-flex.png">
+                <img class="content-image ${slide.style}" src="/backgrounds/backgroundsTwo/landscape/three-text-flex.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.threeTexts.positions.title.x}px; 
@@ -835,7 +835,7 @@ export function initTemplateTwo(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${slide.bgImage?.src }');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.index}" src="/backgrounds/backgroundsTwo/landscape/one-text-left.png">
+                <img class="content-image ${slide.style}" src="/backgrounds/backgroundsTwo/landscape/one-text-left.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.oneTextLeft.positions.title.x}px; 

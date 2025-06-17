@@ -8,16 +8,17 @@ const cropperImg = document.querySelector("#cropper-image");
 const cropBtn = document.querySelector("#crop-confirm");
 const cropInner = document.querySelector("#cropper-modal-inner");
 const imgSizingRange = document.querySelector("#cropper-modal-inner input");
+imgSizingRange.value = 0;
 export function CreateCropperImage() {
   const contentImages = document.querySelectorAll(".content-image");
+  
   if (contentImages.length === 0) {
     console.warn("No .content-image elements found");
     return;
   }
-
-  contentImages.forEach((img, index) => {
-    if (index === 13 || index === 15 || index === 17) return;
-
+  
+  contentImages.forEach((img) => {
+    if (img.classList.contains("landscape")) return;
     img.addEventListener("mouseenter", () => {
       activeImage = img;
       const rect = img.getBoundingClientRect();
@@ -25,27 +26,28 @@ export function CreateCropperImage() {
       container.style.position = "fixed";
       container.style.left = `${rect.left + rect.width / 2}px`;
       container.style.transform = "translateX(-50%)";
+      container.style.top = `${rect.top + rect.height / 2}px`;
       container.style.zIndex = 100;
 
       container.style.top = `${rect.top - dialogHeight - 30}px`;
       img.style.filter = "blur(10px)";
       container.style.display = "flex";
 
-      container.addEventListener("mouseenter", () => {
-        container.style.display = "flex";
-        img.style.filter = "blur(10px)";
-      });
-
-      container.addEventListener("mouseleave", () => {
-        container.style.display = "none";
-        img.style.filter = "blur(0px)";
-      });
 
       img.addEventListener("mouseleave", () => {
         container.style.display = "none";
         img.style.filter = "blur(0px)";
       });
     });
+  });
+  container.addEventListener("mouseenter", () => {
+    container.style.display = "flex";
+    activeImage.style.filter = "blur(10px)";
+  });
+
+  container.addEventListener("mouseleave", () => {
+    container.style.display = "none";
+    activeImage.style.filter = "blur(0px)";
   });
 
   buttons[1].addEventListener("click", () => {
@@ -105,7 +107,7 @@ export function CreateCropperImage() {
     try {
       localStorage.setItem(slideDataKey, JSON.stringify(slides));
     } catch (err) {
-      console.error("❌ localStorage full:", err.message);
+      console.error(" localStorage full:", err.message);
       alert("Storage full. Try cropping fewer or smaller images.");
     }
 
@@ -125,16 +127,15 @@ function showModal() {
   cropperImg.onload = () => {
     if (cropper) cropper.destroy();
     cropper = new Cropper(cropperImg, {
-      aspectRatio: NaN,
-      viewMode: 0,
-      movable: true,
       cropBoxMovable: false,
       cropBoxResizable: false,
-      zoomable: true,
-      scalable: false,
       background: false,
       responsive: false,
+      autoCrop: true,
+      autoCropArea: 2,
       dragMode: "move",
+      zoomOnWheel: false,
+      zoomOnTouch: false,
       ready() {
         const cropBox = cropper.cropBox;
         const viewBox = cropper.viewBox;
@@ -142,14 +143,10 @@ function showModal() {
         const img = viewBox.querySelector("img");
 
         cropBox.style.transform = "none";
-        cropBox.style.width = "100%";
         cropBox.style.height = "100%";
         if (faceBox) {
-          Object.assign(faceBox.style, {
-            transform: "none",
-            width: "100%",
-            height: "100%",
-          });
+          console.log("Face box found, applying styles");
+
         }
 
         if (img) {
@@ -162,17 +159,14 @@ function showModal() {
         const images = cropper.viewBox.querySelectorAll("img");
         images.forEach((img, index) => {
           if (index === 0) {
+            console.log("First image found, applying styles", img);
+            
             Object.assign(img.style, {
-              display: "block",
-              position: "absolute",
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
               opacity: 0,
             });
 
             const observer = new MutationObserver(() => {
-              img.style.transform = "translate(-45px, -45px)";
+              img.style.transform = "translate(0px, 0px)";
             });
 
             observer.observe(img, {
@@ -182,14 +176,14 @@ function showModal() {
           } else {
             img.style.display = "none";
           }
-          imgSizingRange.value = 1
+          imgSizingRange.value = 5,5
           imgSizingRange.addEventListener("input", () => {
             if (!cropper) return;
             const zoomLevel = parseFloat(imgSizingRange.value);
             if(img.index == 0){
               cropper.zoomTo(0.5 + zoomLevel * 0.05);
             }else{
-              cropper.zoomTo(0.3 + zoomLevel * 0.05);
+              cropper.zoomTo(0.3 + (zoomLevel-3) * 0.05);
             }
           });
         });
