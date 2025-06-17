@@ -606,23 +606,30 @@ export function renderThumbnails() {
       duplicateBtn.onclick = () => {
         const thumbnail = btnsWrapper.closest('.slide-thumbnail');
         if (!thumbnail) return;
-
+      
         const indexToDuplicate = Number(thumbnail.dataset.index);
         const slides = Array.from(document.querySelectorAll('#main-slides .editor-slide'));
         const slideToDuplicate = slides[indexToDuplicate];
         if (!slideToDuplicate) return;
-
+      
         const newSlide = document.createElement('div');
         newSlide.className = 'editor-slide';
         newSlide.innerHTML = slideToDuplicate.innerHTML;
+      
         slideToDuplicate.after(newSlide);
-
-
+      
+        const updatedSlides = Array.from(document.querySelectorAll('#main-slides .editor-slide'));
+      
+        updatedSlides.forEach((slide, i) => {
+          slide.dataset.index = i;
+          slide.id = `slide-${i}`;
+        });
+      
         renderThumbnails();
-        CreateCropperImage()
-        updateScale()
+        updateScale();
         btnsHolder.classList.add('hidden');
-      };
+        CreateCropperImage();
+      };      
     });
   });
 
