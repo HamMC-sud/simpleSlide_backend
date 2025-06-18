@@ -144,10 +144,6 @@ function showModal() {
 
         cropBox.style.transform = "none";
         cropBox.style.height = "100%";
-        if (faceBox) {
-          console.log("Face box found, applying styles");
-
-        }
 
         if (img) {
           Object.assign(img.style, {

@@ -6,7 +6,26 @@
       "text": [
         "JavaScript — это язык программирования, который широко используется для создания интерактивных веб-приложений. Он позволяет добавлять динамические элементы на веб-страницы и обеспечивает взаимодействие с пользователем. Изучение JavaScript открывает возможности для разработки современных веб-сайтов и приложений."
       ],
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40",
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ],
       "image": "https://avatars.dzeninfra.ru/get-zen-logos/5398874/pubsuite_a2f831d7-a969-4c5e-a1b8-3ae8eab5150a_64da17e1d3af84703bc5d837/orig",
       "style": "title_slide"
     },
@@ -17,7 +36,26 @@
         "Основы синтаксиса JavaScript включают переменные, типы данных, операторы, условные конструкции и циклы.",
         "Правильное использование этих элементов позволяет разработчикам создавать функциональные и эффективные программы."
       ],
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40",
+      "author": [
+        {
+            "type": "text",
+            "value": "Автор фото:"
+        },
+        {
+            "type": "link",
+            "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+            "value": "Matheus Cenali"
+        },
+        {
+            "type": "text",
+            "value": "на"
+        },
+        {
+            "type": "link",
+            "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+            "value": "Unsplash"
+        }
+    ],
       "image": "https://files.slidepoint.online/images/1745401153_flux-13334622.png",
       "style": "portrait"
     },
@@ -28,8 +66,26 @@
         "Выражения представляют собой комбинации операторов и операндов, которые вычисляются в определённое значение. Правильное использование операторов и выражений является ключевым для создания функциональных программ."
       ],
       "style": "only_text",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Условные операторы if и else",
       "text": [
@@ -38,8 +94,26 @@
       ],
       "image": "https://files.slidepoint.online/images/1745401170_flux-13334648.png",
       "style": "classic",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Переменные и типы данных",
       "text": [
@@ -49,8 +123,26 @@
       ],
       "image": "https://files.slidepoint.online/images/1745401162_flux-13334631.png",
       "style": "landscape",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Циклы for и while",
       "text": [
@@ -58,8 +150,26 @@
         "Циклы для различных задач. Например, цикл for удобно использовать для итерации по массиву с известным количеством элементов. В то время как цикл while подходит для случаев, когда количество повторений зависит от условий, которые могут изменяться во время выполнения программы."
       ],
       "style": "only_text",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Функции и их параметры",
       "text": [
@@ -67,8 +177,26 @@
       ],
       "image": "https://files.slidepoint.online/images/1745401178_flux-13334655.png",
       "style": "portrait",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Область видимости переменных",
       "text": [
@@ -77,8 +205,26 @@
         "Понимание области видимости помогает избежать конфликтов и неожиданного поведения программы."
       ],
       "style": "only_text",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Массивы и работа с ними",
       "text": [
@@ -86,8 +232,26 @@
       ],
       "image": "https://files.slidepoint.online/images/1745401186_flux-13334672.png",
       "style": "landscape",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Объекты и свойства",
       "text": [
@@ -96,8 +260,26 @@
         "Понимание объектов и их свойств является ключевым для эффективного программирования на JavaScript."
       ],
       "style": "only_text",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Методы объектов",
       "text": [
@@ -106,16 +288,52 @@
       ],
       "image": "https://files.slidepoint.online/images/1745401198_flux-13334685.png",
       "style": "portrait",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Работа с DOM в JavaScript",
       "text": [
         "DOM (Document Object Model) в JavaScript позволяет программно управлять структурой и содержимым HTML-документа. С помощью DOM можно изменять стили, добавлять и удалять элементы, обрабатывать события. Это основа для создания интерактивных веб-приложений. Работа с DOM осуществляется через иерархию объектов, представляющих различные элементы документа."
       ],
       "style": "only_text",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Обработка событий",
       "text": [
@@ -123,16 +341,52 @@
       ],
       "image": "https://files.slidepoint.online/images/1745401205_flux-13334695.png",
       "style": "landscape",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "AJAX и взаимодействие с сервером",
       "text": [
         "AJAX — это технология, позволяющая обмениваться данными с сервером без перезагрузки страницы. Она обеспечивает быстрое и динамичное взаимодействие с пользователем, улучшая пользовательский опыт. С помощью AJAX можно отправлять запросы на сервер, получать данные и обновлять части страницы без её полной перезагрузки. Это делает веб-приложения более отзывчивыми и удобными."
       ],
       "style": "only_text",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "ES6 и новые возможности JavaScript",
       "text": [
@@ -141,8 +395,26 @@
       ],
       "image": "https://files.slidepoint.online/images/1745401216_flux-13334708.png",
       "style": "classic",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Стрелочные функции и классы",
       "text": [
@@ -151,8 +423,26 @@
         "Стрелочные функции могут быть использованы в классах для определения методов, что делает код более лаконичным и читаемым."
       ],
       "style": "only_text",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Модульность и использование библиотек",
       "text": [
@@ -160,23 +450,77 @@
       ],
       "image": "https://files.slidepoint.online/images/1745401224_flux-13334721.png",
       "style": "portrait",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Оптимизация и производительность кода",
       "text": [
         "Оптимизация кода — ключевой аспект программирования на JavaScript. Эффективное использование ресурсов и минимизация избыточности улучшают производительность приложений. Применение современных практик, таких как минимизация и сжатие кода, а также оптимизация алгоритмов, помогает достичь быстрой и стабильной работы программ. Регулярный анализ и рефакторинг кода способствуют поддержанию высокого уровня производительности."
       ],
       "style": "only_text",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    },
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    },
     {
       "title": "Спасибо за внимание",
       "text": [
         "В данной презентации мы рассмотрели JavaScript. JavaScript сохраняет свою значимость в разработке. Изучение его основ и современных инструментов станет важным шагом для успешной карьеры в технологии."
       ],
       "style": "thanks_slide",
-      "author_slide": "Иванов И.И. ученик 11 класса А, МБОУ СШ №40"
-    }
+      "author": [
+            {
+                "type": "text",
+                "value": "Автор фото:"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Matheus Cenali"
+            },
+            {
+                "type": "text",
+                "value": "на"
+            },
+            {
+                "type": "link",
+                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
+                "value": "Unsplash"
+            }
+        ]    }
   ]
 }

@@ -209,20 +209,40 @@ export async function generatePptxFromSlides(slidesData) {
           ? slide.image.src
           : await convertImageToBase64(slide.image.src);
 
-        if(slide.style !== "landscape"){
+        if(slide.style !== "landscape") {
+          // console.log(slide.image , 'slide img', slide.style);
           pptSlide.addImage({
             data: imgBase64,
-            x: pxToIn(slide.image.x),
+            x: pxToIn(slide.image.x < 800 ? slide.image.x : slide.image.x - 25),
             y: pxToIn(slide.image.y),
-            w: pxToIn(slide.image.w),
-            h: pxToIn(slide.image.h),
+            w: pxToIn(slide.image.w - 20),
+            h: pxToIn(slide.image.h - 20),
             fill: { color: "transparent" },
           });
         }else if (slide.style === "landscape") {
           imgBase64 = await applyImageOpacity(imgBase64, 0.8);
+        
+          const imageClassList = slide.imageClasses || [];
 
-          if(slide.id == 4){
-
+          if (imageClassList.includes("bottom")) {
+            pptSlide.addImage({
+              data: imgBase64,
+              x: pxToIn(slide.image.x),
+              y: pxToIn(slide.image.y + 400),
+              w: pxToIn(slide.image.w - 40),
+              h: "53%",
+              fill: { color: "transparent" },
+            });
+          } else if (imageClassList.includes("left")) {
+            pptSlide.addImage({
+              data: imgBase64,
+              x: pxToIn(slide.image.x),
+              y: pxToIn(slide.image.y),
+              w: "70%",
+              h: pxToIn(slide.image.h),
+              fill: { color: "transparent" },
+            });
+          } else if (imageClassList.includes("threetext")) {
             pptSlide.addImage({
               data: imgBase64,
               x: pxToIn(slide.image.x),
@@ -232,27 +252,9 @@ export async function generatePptxFromSlides(slidesData) {
               fill: { color: "transparent" },
             });
           }
-          if(slide.id == 8){
-            pptSlide.addImage({
-              data: imgBase64,
-              x: pxToIn(slide.image.x),
-              y: pxToIn(slide.image.y),
-              w: "70%",
-              h: pxToIn(slide.image.h),
-              fill: { color: "transparent" },
-            });
-          }
-          if(slide.id == 12){
-            pptSlide.addImage({
-              data: imgBase64,
-              x: pxToIn(slide.image.x),
-              y: pxToIn(slide.image.y + 400),
-              w: pxToIn(slide.image.w-40),
-              h: "53%",
-              fill: { color: "transparent" },
-            });
-          }
+          
         }
+        
       } catch (e) {
         console.warn("Failed to add slide image:", e);
       }
@@ -277,16 +279,37 @@ export async function generatePptxFromSlides(slidesData) {
         img.src = imgBase64;
       });
     }
-    if (slide.author_slide && slide.author_slide.text) {
-      pptSlide.addText(slide.author_slide.text, {
-        x: pxToIn(slide.author_slide.x),
-        y: pxToIn(slide.author_slide.y) + 0.25,
-        w: pxToIn(slide.author_slide.w || 300),
-        h: pxToIn(slide.author_slide.h || 30),
-        fontSize: 10,
-        color: "#000000",
-        backgroundColor: "transparent",
-        align: "left",
+    if (slide.author_slide.author) {
+      // console.log(slide.author_slide , slide.author_slide.author);
+      
+      const authorRichText = slide.author_slide.author.map(item => {
+        if (item.type === 'text') {
+          return {
+            text: item.value + ' ',
+            options: {
+              fontSize: 10,
+              color: '#000000',
+            }
+          };
+        } else if (item.type === 'link') {
+          return {
+            text: item.value + ' ',
+            options: {
+              fontSize: 10,
+              color: '0000EE',
+              underline: true,
+              hyperlink: { url: item.url },
+            }
+          };
+        }
+      });
+    
+      pptSlide.addText(authorRichText, {
+        x: pxToIn(slide.author_slide?.x || 50),
+        y: pxToIn(slide.author_slide?.y || 450),
+        w: pxToIn(slide.author_slide?.w + 200 || 300),
+        h: pxToIn(slide.author_slide?.h || 30),
+        align: 'left',
       });
     }
     
@@ -364,6 +387,10 @@ export async function loadSlidesAndGenerate(slideData) {
           } catch (err) {
             console.warn(`Failed to convert background image: ${url}`, err);
             slideData[i].background = url;
+          }
+          const contentImage = div.querySelector(".content-image");
+          if (contentImage) {
+            slideData[i].imageClasses = Array.from(contentImage.classList);
           }
         }
       })

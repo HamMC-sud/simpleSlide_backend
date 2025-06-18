@@ -19,6 +19,15 @@ export function updateScale() {
   });
 }
 
+export function renderAuthorHTML(authorArray) {
+  return (authorArray || []).map(item => {
+    if (item.type === "link") {
+      return `<a href="${item.url}" contenteditable="false" target="_target">${item.value}</a>`;
+    }
+    return item.value;
+  }).join(' ');
+}
+
 export function initDragAndDrop(elementsSelector, containerSelector) {
   const containers = document.querySelectorAll(containerSelector);
 
@@ -56,10 +65,10 @@ export function initDragAndDrop(elementsSelector, containerSelector) {
       if (!target || !isInBorderZone(e)) return;
 
       e.target.style.cursor = "grab";
-
+      
       if (target.isContentEditable) {
         target.setAttribute("data-was-editable", "true");
-        target.contentEditable = false;
+        target.contentEditable = true;
       }
 
       draggedEl = target;
@@ -83,7 +92,6 @@ export function initDragAndDrop(elementsSelector, containerSelector) {
 
       const scale = getScale(draggedEl);
       const containerRect = container.getBoundingClientRect();
-      const draggedRect = draggedEl.getBoundingClientRect();
 
       let newLeft = (e.clientX - containerRect.left) / scale - offsetX;
       let newTop = (e.clientY - containerRect.top) / scale - offsetY;
@@ -104,10 +112,9 @@ export function initDragAndDrop(elementsSelector, containerSelector) {
           draggedEl.contentEditable = true;
           draggedEl.removeAttribute("data-was-editable");
         }
-
+        draggedEl.style.cursor = "default"; 
         draggedEl = null;
       }
-
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseup", onMouseUp);
       e.preventDefault();
@@ -137,10 +144,10 @@ export const templateOneParams = {
       styles: {
         title: { width: 500, font_size: 28 },
         text: { width: 700, font_size: 20 },
-        author_slide: { width: 700, font_size: 20 },
-        image: { height: 600, width: 600 }
-      }
-    }
+        author_slide: { width: 400, font_size: 20 }, // updated
+        image: { height: 600, width: 600 },
+      },
+    },
   },
   landscape: {
     // Параметры для всех видов отоброжений 16 на 9
@@ -157,7 +164,7 @@ export const templateOneParams = {
         title: { width: 500, font_size: 28 },
         text: { width: 300, font_size: 20 },
         image: { height: 600, width: 600 },
-        author_slide: { width: 700, font_size: 20 },
+        author_slide: { width: 400, font_size: 20 }, // updated
       },
     },
     oneTextLeft: {
@@ -171,8 +178,8 @@ export const templateOneParams = {
         title: { width: 500, font_size: 28 },
         text: { width: 700, font_size: 20 },
         image: { height: 600, width: 600 },
-        author_slide: { width: 700, font_size: 20 },
-      }
+        author_slide: { width: 400, font_size: 20 }, // updated
+      },
     },
     oneTextBottom: {
       positions: {
@@ -185,9 +192,9 @@ export const templateOneParams = {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
         image: { height: 600, width: 600 },
-        author_slide: { width: 700, font_size: 20 },
-      }
-    }
+        author_slide: { width: 400, font_size: 20 },
+      },
+    },
   },
   portrait: {
     // Параметры для всех видов отоброжений 9 на 16
@@ -204,7 +211,7 @@ export const templateOneParams = {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
         image: { width: 420, height: 747 },
-        author_slide: { width: 700, font_size: 20 },
+        author_slide: { width: 400, font_size: 20 },
       },
     },
     twoTexts: {
@@ -213,13 +220,13 @@ export const templateOneParams = {
         textOne: { x: 565, y: 250 },
         textTwo: { x: 565, y: 450 },
         image: { x: 60, y: 50 },
-        author_slide: { x: 565, y: 700 },
+        author_slide: { x: 1065, y: 700 },
       },
       styles: {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
         image: { width: 420, height: 750 },
-        author_slide: { width: 700, font_size: 20 },
+        author_slide: { width: 400, font_size: 20 }, 
       },
     },
   },
@@ -236,8 +243,8 @@ export const templateOneParams = {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
         image: { width: 585, height: 750 },
-        author_slide: { x: 100, y: 700 },
-      }
+        author_slide: { width: 400, font_size: 20 },
+      },
     },
     twoTextsRight: {
       positions: {
@@ -245,13 +252,13 @@ export const templateOneParams = {
         textOne: { x: 700, y: 250 },
         textTwo: { x: 700, y: 450 },
         image: { x: 55, y: 63 },
-        author_slide: { x: 700, y: 700 },
+        author_slide: { x: 1060, y: 700 },
       },
       styles: {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
         image: { width: 585, height: 750 },
-        author_slide: { width: 700, font_size: 20 },
+        author_slide: { width: 400, font_size: 20 },
       },
     },
   },
@@ -372,6 +379,7 @@ export const templateOneParams = {
 };
 
 
+
 export function editText(holderId, blockData, tools = { paragraph: Paragraph }, inline = true) {
   const el = document.querySelector(`#${holderId}`);
   if (el.dataset.editorInitialized === 'true') return;
@@ -455,41 +463,59 @@ export function extractSlideData(slide, index) {
       };
     })
     .filter(t => t.text);
-
-  const authorEl = slide.querySelector('.slide-text-author');
-  let author_slide = '';
-  if (authorEl) {
-    const authorRect = authorEl.getBoundingClientRect();
-    author_slide = {
-      text: authorEl.textContent.trim(),
-      x: Math.round((authorRect.left - parentRect.left) / scale),
-      y: Math.round((authorRect.top - parentRect.top) / scale),
-      w: rect.width / scale,
-      h: rect.height / scale,
-    };
+    const authorEl = slide.querySelector('.slide-text-author');
+    let author_slide = '';
+    if (authorEl) {
+      const authorRect = authorEl.getBoundingClientRect();
+  
+      // 👇 Разбор на куски с типами
+      const children = Array.from(authorEl.childNodes);
+      const author_parts = children.map((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const value = node.textContent.trim();
+          return value ? { type: 'text', value } : null;
+        } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName.toLowerCase() === 'a') {
+          return {
+            type: 'link',
+            value: node.textContent.trim(),
+            url: node.getAttribute('href') || '',
+          };
+        }
+        return null;
+      }).filter(Boolean); // убрать null
+  
+      author_slide = {
+        x: Math.round((authorRect.left - parentRect.left) / scale),
+        y: Math.round((authorRect.top - parentRect.top) / scale),
+        w: Math.round(authorRect.width / scale),
+        h: Math.round(authorRect.height / scale),
+        author: author_parts,
+      };
   }
 
   const innerSlide = slide.querySelector('.editor-slide-inner');
   const scaler = slide.querySelector('.editor-slide-scaler');
   const imageEl = slide.querySelector('.content-image');
-  
   let image_slide = '';
-  let bg_slide = ''; 
-  
-  if ([4, 8, 12].includes(index) && scaler) {
-    const imageRect = scaler.getBoundingClientRect();
-    const bg = getComputedStyle(scaler).backgroundImage;
-    const match = bg.match(/url\(["']?(.*?)["']?\)/);
-    const src = match?.[1] || '';
-  
-    bg_slide = {
-      src,
-      x: Math.round((imageRect.left - parentRect.left) / scale),
-      y: Math.round((imageRect.top - parentRect.top) / scale),
-      w: Math.round(imageRect.width / scale),
-      h: Math.round(imageRect.height / scale),
-    };
-  } 
+  let bg_slide = '';
+
+  if (imageEl && scaler) {
+    const classList = Array.from(imageEl.classList);
+    if (["bottom", "left", "threetext"].some(cls => classList.includes(cls))) {
+      const imageRect = scaler.getBoundingClientRect();
+      const bg = getComputedStyle(scaler).backgroundImage;
+      const match = bg.match(/url\(["']?(.*?)["']?\)/);
+      const src = match?.[1] || '';
+
+      bg_slide = {
+        src,
+        x: Math.round((imageRect.left - parentRect.left) / scale),
+        y: Math.round((imageRect.top - parentRect.top) / scale),
+        w: Math.round(imageRect.width / scale),
+        h: Math.round(imageRect.height / scale),
+      };
+    }
+  }
   
   if (imageEl) {
     const imageRect = imageEl.getBoundingClientRect();
@@ -715,4 +741,12 @@ document.addEventListener("DOMContentLoaded",async () => {
       designModal.classList.add("hidden");
     }, 300);
   });
+  if (/iP(ad|hone|od)/.test(navigator.userAgent)) {
+    const editable = document.querySelector('[contenteditable]');
+    const actions = document.querySelector('.actions-holder');
+  
+    editable.addEventListener('focus', () => actions.classList.add('absolute-during-edit'));
+    editable.addEventListener('blur', () => actions.classList.remove('absolute-during-edit'));
+  }
+  
 });

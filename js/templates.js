@@ -1,10 +1,10 @@
-import {templateOneParams } from "../js/utils.js";
+import {templateOneParams, renderAuthorHTML } from "../js/utils.js";
 export function initTemplateOne(slidesData) {
 
   const slideWrapper = document.getElementById('main-slides');
   slideWrapper.innerHTML = '';
+  
   slidesData.forEach((slide, index) => {
-
     const positions = templateOneParams[slide.style];
     const styles = templateOneParams[slide.style];
 
@@ -38,7 +38,8 @@ export function initTemplateOne(slidesData) {
                     font-size: ${styles.default.styles.author_slide.font_size}px; 
                     left: ${positions.default.positions.author_slide.x}px; 
                     top: ${positions.default.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
+                                    ${renderAuthorHTML(slide.author || slide.author_slide.author)}
+
                 </div>
                 <div class="title-slide image" 
                     style="left: ${positions.default.positions.image.x}px; 
@@ -60,7 +61,7 @@ export function initTemplateOne(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${(slide.bgImage?.src || slide.image)}');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.style}" src="/backgrounds/backgroundOne/landscape/one-text-bottom.png">
+                <img class="content-image ${slide.style} bottom" src="/backgrounds/backgroundOne/landscape/one-text-bottom.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.oneTextBottom.positions.title.x}px; 
@@ -77,8 +78,9 @@ export function initTemplateOne(slidesData) {
                     font-size: ${styles.oneTextBottom.styles.author_slide.font_size}px; 
                     left: ${positions.oneTextBottom.positions.author_slide.x}px; 
                     top: ${positions.oneTextBottom.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author || slide.author_slide.author)}
+
+                 </div>
                 </div>
               </div>
             `;
@@ -86,7 +88,7 @@ export function initTemplateOne(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${(slide.bgImage?.src || slide.image)}');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.style}" src="/backgrounds/backgroundOne/landscape/three-text-background.png">
+                <img class="content-image ${slide.style} threetext" src="/backgrounds/backgroundOne/landscape/three-text-background.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.threeTexts.positions.title.x}px; 
@@ -115,8 +117,9 @@ export function initTemplateOne(slidesData) {
                     font-size: ${styles.threeTexts.styles.author_slide.font_size}px; 
                     left: ${positions.threeTexts.positions.author_slide.x}px; 
                     top: ${positions.threeTexts.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author || slide.author_slide.author)}
+
+                 </div>
                 </div>
               </div>
             `;
@@ -125,7 +128,7 @@ export function initTemplateOne(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler left" style="background-image: url('${(slide.bgImage?.src || slide.image)}');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.style}" src="/backgrounds/backgroundOne/landscape/one-text-left.png">
+                <img class="content-image ${slide.style} left" src="/backgrounds/backgroundOne/landscape/one-text-left.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.oneTextLeft.positions.title.x}px; 
@@ -142,8 +145,8 @@ export function initTemplateOne(slidesData) {
                     font-size: ${styles.oneTextLeft.styles.author_slide.font_size}px; 
                     left: ${positions.oneTextLeft.positions.author_slide.x}px; 
                     top: ${positions.oneTextLeft.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author || slide.author_slide.author)}
+                 </div>
                 </div>
               </div>
             `;
@@ -191,8 +194,9 @@ export function initTemplateOne(slidesData) {
                     font-size: ${styles.threeTexts.styles.author_slide.font_size}px; 
                     left: ${positions.threeTexts.positions.author_slide.x}px; 
                     top: ${positions.threeTexts.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author || slide.author_slide.author)}
+
+                 </div>
                 </div>
               </div>
             `;
@@ -228,8 +232,9 @@ export function initTemplateOne(slidesData) {
                     font-size: ${styles.twoTexts.styles.author_slide.font_size}px; 
                     left: ${positions.twoTexts.positions.author_slide.x}px; 
                     top: ${positions.twoTexts.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author || slide.author_slide.author)}
+
+                 </div>
                 </div>
               </div>
             `;
@@ -260,8 +265,9 @@ export function initTemplateOne(slidesData) {
                     font-size: ${styles.twoTexts.styles.author_slide.font_size}px; 
                     left: ${positions.twoTexts.positions.author_slide.x}px; 
                     top: ${positions.twoTexts.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author || slide.author_slide.author)}
+
+                 </div>
                 </div>
               </div>
             `;
@@ -286,13 +292,13 @@ export function initTemplateOne(slidesData) {
                   font-size: ${styles.threeTexts.styles.text.font_size}px; 
                   width: ${styles.threeTexts.styles.text.width}px">
                   ${slide.text[0].text || slide.text[0]} </div>
-                                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
                     style="width: ${styles.threeTexts.styles.author_slide.width}px; 
                     font-size: ${styles.threeTexts.styles.author_slide.font_size}px; 
-                    left: ${positions.threeTexts.positions.author_slide.x}px; 
+                    left: ${(positions.twoTexts.positions.author_slide.x)}px; 
                     top: ${positions.threeTexts.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author || slide.author_slide.author)}
+                 </div>
               </div>
             `;
         }
@@ -333,8 +339,9 @@ export function initTemplateOne(slidesData) {
                     font-size: ${styles.twoTextsLeft.styles.author_slide.font_size}px; 
                     left: ${positions.twoTextsLeft.positions.author_slide.x}px; 
                     top: ${positions.twoTextsLeft.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author || slide.author_slide.author)}
+
+                 </div>
               </div>
             `;
         } else if (classicRandom === 'right') {
@@ -369,8 +376,9 @@ export function initTemplateOne(slidesData) {
                     font-size: ${styles.twoTextsRight.styles.author_slide.font_size}px; 
                     left: ${positions.twoTextsRight.positions.author_slide.x}px; 
                     top: ${positions.twoTextsRight.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author || slide.author_slide.author)}
+
+                 </div>
               </div>
             `;
         }
@@ -736,26 +744,19 @@ export function initTemplateTwo(slidesData) {
                     top: ${positions.default.positions.text.y}px;">
                     ${slide.text[0].text}
                 </div>
-                <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable  " contenteditable="true"
-                    style="width: ${styles.default.styles.author_slide.width}px; 
-                    font-size: ${styles.default.styles.author_slide.font_size}px; 
-                    left: ${positions.default.positions.author_slide.x}px; 
-                    top: ${positions.default.positions.author_slide.y}px;">
-                    ${slide.author_slide.text}
-                </div>
                 <div class="title-slide image" 
                     style="left: ${positions.default.positions.image.x}px; 
                     top: ${positions.default.positions.image.y}px;">
                   <img class="content-image" style="height: ${styles.default.styles.image.height}px; 
                   width: ${styles.default.styles.image.width}px;" src="${slide.image.src}" alt="Slide image">
                 </div>
-                                <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                  <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
                     style="width: ${styles.default.styles.author_slide.width}px; 
                     font-size: ${styles.default.styles.author_slide.font_size}px; 
                     left: ${positions.default.positions.author_slide.x}px; 
                     top: ${positions.default.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                  ${renderAuthorHTML(slide.author_slide.author)}
+                 </div>
               </div>
             </div>
           </div>
@@ -788,8 +789,8 @@ export function initTemplateTwo(slidesData) {
                     font-size: ${styles.oneTextBottom.styles.author_slide.font_size}px; 
                     left: ${positions.oneTextBottom.positions.author_slide.x}px; 
                     top: ${positions.oneTextBottom.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author_slide.author)}
+                 </div>
               </div>
             `;
         } else if (slide.text.length === 3) {
@@ -826,8 +827,9 @@ export function initTemplateTwo(slidesData) {
                     font-size: ${styles.threeTexts.styles.author_slide.font_size}px; 
                     left: ${positions.threeTexts.positions.author_slide.x}px; 
                     top: ${positions.threeTexts.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author_slide.author)}
+
+                 </div>
               </div>
             `;
         } else if (landscapeRandom === 'left' && slide.text.length !== 3) {
@@ -853,8 +855,9 @@ export function initTemplateTwo(slidesData) {
                     font-size: ${styles.oneTextLeft.styles.author_slide.font_size}px; 
                     left: ${positions.oneTextLeft.positions.author_slide.x}px; 
                     top: ${positions.oneTextLeft.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author_slide.author)}
+
+                 </div>
               </div>
             `;
         }
@@ -901,8 +904,9 @@ export function initTemplateTwo(slidesData) {
                     font-size: ${styles.threeTexts.styles.author_slide.font_size}px; 
                     left: ${positions.threeTexts.positions.author_slide.x}px; 
                     top: ${positions.threeTexts.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author_slide.author)}
+
+                 </div>
                 </div>
               </div>
             `;
@@ -939,8 +943,9 @@ export function initTemplateTwo(slidesData) {
                     font-size: ${styles.twoTexts.styles.author_slide.font_size}px; 
                     left: ${positions.twoTexts.positions.author_slide.x}px; 
                     top: ${positions.twoTexts.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author_slide.author)}
+
+                 </div>
                 </div>
               </div>
               
@@ -972,8 +977,9 @@ export function initTemplateTwo(slidesData) {
                     font-size: ${styles.twoTexts.styles.author_slide.font_size}px; 
                     left: ${positions.twoTexts.positions.author_slide.x}px; 
                     top: ${positions.twoTexts.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author_slide.author)}
+
+                 </div>
                 </div>
               </div>
             `;
@@ -1003,8 +1009,9 @@ export function initTemplateTwo(slidesData) {
                     font-size: ${styles.threeTexts.styles.author_slide.font_size}px; 
                     left: ${positions.threeTexts.positions.author_slide.x}px; 
                     top: ${positions.threeTexts.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author_slide.author)}
+
+                 </div>
               </div>
             `;
         }
@@ -1045,15 +1052,15 @@ export function initTemplateTwo(slidesData) {
                     font-size: ${styles.twoTextsLeft.styles.author_slide.font_size}px; 
                     left: ${positions.twoTextsLeft.positions.author_slide.x}px; 
                     top: ${positions.twoTextsLeft.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                    ${renderAuthorHTML(slide.author || slide.author_slide.author)}
+                 </div>
               </div>
             `;
         } else if (classicRandom === 'right') {
           slideHTML = `
             <div class="editor-slide-scaler" style="z-index: 1;background-image: url('/backgrounds/backgroundsTwo/classic/two-text-right.png');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.style}" src="${slide.image.src}"
+                <img class="content-image ${slide.style} " src="${slide.image.src}"
                 style="left: ${positions.twoTextsRight.positions.image.x}px;
                 top: ${positions.twoTextsRight.positions.image.y}px;
                 width: ${styles.twoTextsRight.styles.image.width}px;
@@ -1081,8 +1088,9 @@ export function initTemplateTwo(slidesData) {
                     font-size: ${styles.twoTextsRight.styles.author_slide.font_size}px; 
                     left: ${positions.twoTextsRight.positions.author_slide.x}px; 
                     top: ${positions.twoTextsRight.positions.author_slide.y}px;">
-                    ${(slide.author_slide.text || slide.author_slide)}
-                </div>
+                      ${renderAuthorHTML(slide.author || slide.author_slide.author)}
+
+                 </div>
               </div>
             `;
         }
