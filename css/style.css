@@ -1073,6 +1073,9 @@
     left: 0;
     right: 0;
   }
+  .Mobile{
+    display: none;
+  }
   
   @keyframes spin {
     to {
@@ -1107,10 +1110,10 @@
     .slide-actions svg {
       color: black;
     }
-    .last-change-controls {
+    .Mobile {
       display: none;
     }
-    .slide-actions + .last-change-controls {
+    .Mobile {
       display: flex;
     }
     .actions-holder {

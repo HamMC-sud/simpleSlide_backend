@@ -6,26 +6,10 @@
       "text": [
         "JavaScript — это язык программирования, который широко используется для создания интерактивных веб-приложений. Он позволяет добавлять динамические элементы на веб-страницы и обеспечивает взаимодействие с пользователем. Изучение JavaScript открывает возможности для разработки современных веб-сайтов и приложений."
       ],
-      "author": [
-            {
-                "type": "text",
-                "value": "Автор фото:"
-            },
-            {
-                "type": "link",
-                "url": "https://unsplash.com/@cenali?utm_source=Slidepoint&utm_medium=referral",
-                "value": "Matheus Cenali"
-            },
-            {
-                "type": "text",
-                "value": "на"
-            },
-            {
-                "type": "link",
-                "url": "https://unsplash.com/?utm_source=Slidepoint&utm_medium=referral",
-                "value": "Unsplash"
-            }
-        ],
+	  "author": [{
+        "type": "text",
+        "value": "Автор презентации: Иванов И.И. ученик 11 класса А"
+    }],
       "image": "https://avatars.dzeninfra.ru/get-zen-logos/5398874/pubsuite_a2f831d7-a969-4c5e-a1b8-3ae8eab5150a_64da17e1d3af84703bc5d837/orig",
       "style": "title_slide"
     },
