@@ -851,7 +851,7 @@ export function initTemplateTwo(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${slide.bgImage?.src }');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.style}" src="/backgrounds/backgroundsTwo/landscape/one-text-left.png">
+                <img class="content-image ${slide.style} left" src="/backgrounds/backgroundsTwo/landscape/one-text-left.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.oneTextLeft.positions.title.x}px; 
@@ -864,7 +864,7 @@ export function initTemplateTwo(slidesData) {
                   width: ${styles.oneTextLeft.styles.text.width}px">
                   ${slide.text[0].text} </div>
                 </div>
-                                <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
+                    <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
                     style="width: ${styles.oneTextLeft.styles.author_slide.width}px; 
                     font-size: ${styles.oneTextLeft.styles.author_slide.font_size}px; 
                     left: ${positions.oneTextLeft.positions.author_slide.x}px; 
