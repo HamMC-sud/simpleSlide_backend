@@ -35,7 +35,7 @@ export function initTemplateOne(slidesData) {
                     ${(slide.text[0].text || slide.text)}
                 </div>
                 <div id="editable-author-${index}" class="slide-text-pres_author editable outFocus draggable " contenteditable="true"
-                    style="width: ${styles.default.styles.author_slide.width}px; 
+                    style="width: ${styles.default.styles.author_slide.width + 300}px; 
                     font-size: ${styles.default.styles.author_slide.font_size}px; 
                     left: ${positions.default.positions.author_slide.x}px; 
                     top: ${positions.default.positions.author_slide.y - 50}px;">
@@ -758,7 +758,7 @@ export function initTemplateTwo(slidesData) {
                   width: ${styles.default.styles.image.width}px;" src="${slide.image.src}" alt="Slide image">
                 </div>
                 <div id="editable-author-${index}" class="slide-text-pres_author editable outFocus draggable " contenteditable="true"
-                    style="width: ${styles.default.styles.author_slide.width}px; 
+                    style="width: ${styles.default.styles.author_slide.width + 300}px; 
                     font-size: ${styles.default.styles.author_slide.font_size}px; 
                     left: ${positions.default.positions.author_slide.x}px; 
                     top: ${positions.default.positions.author_slide.y - 50}px;">
