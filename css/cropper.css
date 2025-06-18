@@ -143,6 +143,10 @@
   height: 100% !important;
 }
 
+.left{
+  width: unset !important;
+}
+
 
 
 @media screen and (max-width:768px){

@@ -155,8 +155,6 @@ function showModal() {
         const images = cropper.viewBox.querySelectorAll("img");
         images.forEach((img, index) => {
           if (index === 0) {
-            console.log("First image found, applying styles", img);
-            
             Object.assign(img.style, {
               opacity: 0,
             });
