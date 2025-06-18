@@ -14,6 +14,8 @@ export function initTemplateOne(slidesData) {
 
     switch (slide.style) {
       case 'title_slide':
+        console.log(slide.author);
+        
         // Здесь рендерится титульный слайд
         slideHTML = `
           <div data-attr="${slide.id}" class="editor-slide-scaler" 
@@ -34,12 +36,11 @@ export function initTemplateOne(slidesData) {
                     ${(slide.text[0].text || slide.text)}
                 </div>
                 <div id="editable-author-${index}" class="slide-text-author editable outFocus draggable " contenteditable="true"
-                    style="width: ${styles.default.styles.author_slide.width}px; 
+                    style="width: ${styles.default.styles.author_slide.width + 400}px; 
                     font-size: ${styles.default.styles.author_slide.font_size}px; 
                     left: ${positions.default.positions.author_slide.x}px; 
                     top: ${positions.default.positions.author_slide.y}px;">
-                                    ${renderAuthorHTML(slide.author || slide.author_slide.author)}
-
+                    ${renderAuthorHTML(slide.author || slide.author_slide.author)}
                 </div>
                 <div class="title-slide image" 
                     style="left: ${positions.default.positions.image.x}px; 
@@ -713,7 +714,8 @@ export function initTemplateTwo(slidesData) {
 
   const slideWrapper = document.getElementById('main-slides');
   slideWrapper.innerHTML = '';
-
+  console.log(slidesData);
+  
   slidesData.forEach((slide, index) => {
 
     const positions = templateOneParams[slide.style];
@@ -769,9 +771,9 @@ export function initTemplateTwo(slidesData) {
         const landscapeRandom = Math.random() < 0.5 ? 'bottom' : 'left';
         if (landscapeRandom === 'bottom' && slide.text.length !== 3) {
           slideHTML = `
-            <div class="editor-slide-scaler" style="background-image: url('${slide.bgImage?.src }');">
+            <div class="editor-slide-scaler" style="background-image: url('${slide.bgImage?.src}');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.style}" src="/backgrounds/backgroundsTwo/landscape/one-text-bottom.png">
+                <img class="content-image ${slide.style} bottom" src="/backgrounds/backgroundsTwo/landscape/one-text-bottom.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.oneTextBottom.positions.title.x}px; 
@@ -797,7 +799,7 @@ export function initTemplateTwo(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${slide.bgImage?.src }');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.style}" src="/backgrounds/backgroundsTwo/landscape/three-text-flex.png">
+                <img class="content-image ${slide.style} threetext" src="/backgrounds/backgroundsTwo/landscape/three-text-flex.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.threeTexts.positions.title.x}px; 
@@ -837,7 +839,7 @@ export function initTemplateTwo(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${slide.bgImage?.src }');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.style}" src="/backgrounds/backgroundsTwo/landscape/one-text-left.png">
+                <img class="content-image ${slide.style} left" src="/backgrounds/backgroundsTwo/landscape/one-text-left.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.oneTextLeft.positions.title.x}px; 

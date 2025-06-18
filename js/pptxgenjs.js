@@ -306,7 +306,7 @@ export async function generatePptxFromSlides(slidesData) {
     
       pptSlide.addText(authorRichText, {
         x: pxToIn(slide.author_slide?.x || 50),
-        y: pxToIn(slide.author_slide?.y || 450),
+        y: pxToIn(slide.author_slide?.y + 30 || 450),
         w: pxToIn(slide.author_slide?.w + 200 || 300),
         h: pxToIn(slide.author_slide?.h || 30),
         align: 'left',

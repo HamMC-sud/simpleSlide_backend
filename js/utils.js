@@ -20,6 +20,8 @@ export function updateScale() {
 }
 
 export function renderAuthorHTML(authorArray) {
+  console.log(authorArray);
+  
   return (authorArray || []).map(item => {
     if (item.type === "link") {
       return `<a href="${item.url}" contenteditable="false" target="_target">${item.value}</a>`;
@@ -164,7 +166,7 @@ export const templateOneParams = {
         title: { width: 500, font_size: 28 },
         text: { width: 300, font_size: 20 },
         image: { height: 600, width: 600 },
-        author_slide: { width: 400, font_size: 20 }, // updated
+        author_slide: { width: 420, font_size: 20 }, // updated
       },
     },
     oneTextLeft: {
@@ -178,7 +180,7 @@ export const templateOneParams = {
         title: { width: 500, font_size: 28 },
         text: { width: 700, font_size: 20 },
         image: { height: 600, width: 600 },
-        author_slide: { width: 400, font_size: 20 }, // updated
+        author_slide: { width: 420, font_size: 20 }, // updated
       },
     },
     oneTextBottom: {
@@ -192,7 +194,7 @@ export const templateOneParams = {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
         image: { height: 600, width: 600 },
-        author_slide: { width: 400, font_size: 20 },
+        author_slide: { width: 420, font_size: 20 },
       },
     },
   },
@@ -211,7 +213,7 @@ export const templateOneParams = {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
         image: { width: 420, height: 747 },
-        author_slide: { width: 400, font_size: 20 },
+        author_slide: { width: 420, font_size: 20 },
       },
     },
     twoTexts: {
@@ -226,7 +228,7 @@ export const templateOneParams = {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
         image: { width: 420, height: 750 },
-        author_slide: { width: 400, font_size: 20 }, 
+        author_slide: { width: 420, font_size: 20 }, 
       },
     },
   },
@@ -243,7 +245,7 @@ export const templateOneParams = {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
         image: { width: 585, height: 750 },
-        author_slide: { width: 400, font_size: 20 },
+        author_slide: { width: 420, font_size: 20 },
       },
     },
     twoTextsRight: {
@@ -258,7 +260,7 @@ export const templateOneParams = {
         title: { width: 500, font_size: 32 },
         text: { width: 700, font_size: 20 },
         image: { width: 585, height: 750 },
-        author_slide: { width: 400, font_size: 20 },
+        author_slide: { width: 420, font_size: 20 },
       },
     },
   },
@@ -673,6 +675,7 @@ export function renderThumbnails() {
 }
 
 document.addEventListener("DOMContentLoaded",async () => {
+  setTimeout(() => {
   const localData = JSON.parse(localStorage.getItem('slidesData') || '{}');
   const getSpeechModalBtn = document.querySelector("#simple-btn");
   const sliderTypes = document.querySelector(".design-body-types");
@@ -750,3 +753,4 @@ document.addEventListener("DOMContentLoaded",async () => {
   }
   
 });
+}, 500);
