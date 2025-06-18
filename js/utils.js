@@ -19,9 +19,16 @@ export function updateScale() {
   });
 }
 
+export function getPresAuthorText(slide) {
+  if (Array.isArray(slide.author_pres)) {
+    return slide.author_pres?.[0]?.value || '';
+  } else if (slide.author_pres?.author) {
+    return slide.author_pres.author?.[0]?.value || '';
+  }
+  return '';
+}
+
 export function renderAuthorHTML(authorArray) {
-  console.log(authorArray);
-  
   return (authorArray || []).map(item => {
     if (item.type === "link") {
       return `<a href="${item.url}" contenteditable="false" target="_target">${item.value}</a>`;
@@ -166,7 +173,7 @@ export const templateOneParams = {
         title: { width: 500, font_size: 28 },
         text: { width: 300, font_size: 20 },
         image: { height: 600, width: 600 },
-        author_slide: { width: 420, font_size: 20 }, // updated
+        author_slide: { width: 420, font_size: 20 }, 
       },
     },
     oneTextLeft: {
@@ -180,7 +187,7 @@ export const templateOneParams = {
         title: { width: 500, font_size: 28 },
         text: { width: 700, font_size: 20 },
         image: { height: 600, width: 600 },
-        author_slide: { width: 420, font_size: 20 }, // updated
+        author_slide: { width: 420, font_size: 20 },
       },
     },
     oneTextBottom: {
@@ -494,6 +501,35 @@ export function extractSlideData(slide, index) {
         author: author_parts,
       };
   }
+  const authorpres_author = slide.querySelector('.slide-text-pres_author');
+  let author_pres= '';
+  if (authorpres_author) {
+    const authorRect = authorpres_author.getBoundingClientRect();
+
+    // 👇 Разбор на куски с типами
+    const children = Array.from(authorpres_author.childNodes);
+    const author_parts = children.map((node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const value = node.textContent.trim();
+        return value ? { type: 'text', value } : null;
+      } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName.toLowerCase() === 'a') {
+        return {
+          type: 'link',
+          value: node.textContent.trim(),
+          url: node.getAttribute('href') || '',
+        };
+      }
+      return null;
+    }).filter(Boolean); // убрать null
+
+    author_pres = {
+      x: Math.round((authorRect.left - parentRect.left) / scale),
+      y: Math.round((authorRect.top - parentRect.top) / scale),
+      w: Math.round(authorRect.width / scale),
+      h: Math.round(authorRect.height / scale),
+      author: author_parts,
+    };
+}
 
   const innerSlide = slide.querySelector('.editor-slide-inner');
   const scaler = slide.querySelector('.editor-slide-scaler');
@@ -534,6 +570,7 @@ export function extractSlideData(slide, index) {
     title,
     text: normalizeTextArray(text),
     author_slide: author_slide ? author_slide : '',
+    author_pres: author_pres ? author_pres : '',
     image: image_slide || '',
     bgImage:bg_slide  || '',
     style: innerSlide?.classList[1] || 'default',
@@ -753,4 +790,4 @@ document.addEventListener("DOMContentLoaded",async () => {
   }
   
 });
-}, 500);
+}, 1000);

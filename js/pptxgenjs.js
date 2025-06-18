@@ -233,12 +233,12 @@ export async function generatePptxFromSlides(slidesData) {
               h: "53%",
               fill: { color: "transparent" },
             });
-          } else if (imageClassList.includes("left")) {
+          } else if (imageClassList.includes("left")) { 
             pptSlide.addImage({
               data: imgBase64,
               x: pxToIn(slide.image.x),
               y: pxToIn(slide.image.y),
-              w: "70%",
+              w: "60%",
               h: pxToIn(slide.image.h),
               fill: { color: "transparent" },
             });
@@ -307,6 +307,39 @@ export async function generatePptxFromSlides(slidesData) {
       pptSlide.addText(authorRichText, {
         x: pxToIn(slide.author_slide?.x || 50),
         y: pxToIn(slide.author_slide?.y + 30 || 450),
+        w: pxToIn(slide.author_slide?.w + 200 || 300),
+        h: pxToIn(slide.author_slide?.h || 30),
+        align: 'left',
+      });
+    }
+    if (slide.author_pres) {
+      // console.log(slide.author_slide , slide.author_slide.author);
+      
+      const authorPresRichText = slide.author_pres.author.map(item => {
+        if (item.type === 'text') {
+          return {
+            text: item.value + ' ',
+            options: {
+              fontSize: 10,
+              color: '#000000',
+            }
+          };
+        } else if (item.type === 'link') {
+          return {
+            text: item.value + ' ',
+            options: {
+              fontSize: 10,
+              color: '0000EE',
+              underline: true,
+              hyperlink: { url: item.url },
+            }
+          };
+        }
+      });
+    
+      pptSlide.addText(authorPresRichText, {
+        x: pxToIn(slide.author_slide?.x || 50),
+        y: pxToIn(slide.author_slide?.y || 450),
         w: pxToIn(slide.author_slide?.w + 200 || 300),
         h: pxToIn(slide.author_slide?.h || 30),
         align: 'left',
