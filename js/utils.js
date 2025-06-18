@@ -790,4 +790,4 @@ document.addEventListener("DOMContentLoaded",async () => {
   }
   
 });
-}, 1000);
+}, 2000);
