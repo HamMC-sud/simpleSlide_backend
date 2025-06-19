@@ -225,6 +225,8 @@ export async function generatePptxFromSlides(slidesData) {
           const imageClassList = slide.imageClasses || [];
 
           if (imageClassList.includes("bottom")) {
+            console.log("bottom");
+            
             pptSlide.addImage({
               data: imgBase64,
               x: pxToIn(slide.image.x),
@@ -234,6 +236,7 @@ export async function generatePptxFromSlides(slidesData) {
               fill: { color: "transparent" },
             });
           } else if (imageClassList.includes("left")) { 
+            console.log("left");
             pptSlide.addImage({
               data: imgBase64,
               x: pxToIn(slide.image.x),
@@ -243,6 +246,7 @@ export async function generatePptxFromSlides(slidesData) {
               fill: { color: "transparent" },
             });
           } else if (imageClassList.includes("threetext")) {
+            console.log("threetext");
             pptSlide.addImage({
               data: imgBase64,
               x: pxToIn(slide.image.x),
