@@ -781,12 +781,21 @@ document.addEventListener("DOMContentLoaded",async () => {
       designModal.classList.add("hidden");
     }, 300);
   });
-  if (/iP(ad|hone|od)/.test(navigator.userAgent)) {
-    const editable = document.querySelector('[contenteditable]');
-    const actions = document.querySelector('.actions-holder');
-  
-    editable.addEventListener('focus', () => actions.classList.add('absolute-during-edit'));
-    editable.addEventListener('blur', () => actions.classList.remove('absolute-during-edit'));
+  if (/iP(ad|hone|od)/.test(navigator.userAgent) && window.visualViewport) {
+    const fixIosKeyboard = () => {
+      const heightDiff = window.innerHeight - window.visualViewport.height;
+      if (heightDiff > 150) {
+        // Keyboard is likely open
+        const offset = heightDiff + window.visualViewport.offsetTop;
+        actions.style.transform = `translateY(-${offset}px)`;
+      } else {
+        // Keyboard closed
+        actions.style.transform = 'translateY(0)';
+      }
+    };
+
+    window.visualViewport.addEventListener('resize', fixIosKeyboard);
+    window.visualViewport.addEventListener('scroll', fixIosKeyboard); // in case of zoom/pinch
   }
   
 });
