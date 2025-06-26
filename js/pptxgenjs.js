@@ -408,9 +408,6 @@ export async function loadSlidesAndGenerate(slideData) {
         const match = bgImage.match(/url\(["']?(.*?)["']?\)/);
         if (match && match[1]) {
           let url = match[1];
-          if (!url.startsWith("http") && !url.startsWith("data:")) {
-            url = `${window.location.origin}/${url.replace(/^\/+/, "")}`;
-          }
           try {
             slideData[i].background = await convertImageToBase64(url);
           } catch (err) {
@@ -429,9 +426,6 @@ export async function loadSlidesAndGenerate(slideData) {
     for (const slide of slideData) {
       if (slide.image && slide.image.src) {
         let url = slide.image.src;
-        if (!url.startsWith("data:") && !url.startsWith("http")) {
-          url = `${window.location.origin}/${url.replace(/^\/+/, "")}`;
-        }
         try {
           slide.image.src = await convertImageToBase64(url);
         } catch (err) {
