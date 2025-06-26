@@ -1,36 +1,16 @@
 import { initThumbnailsDraggable } from "../js/draggable.js";
-import { updateScale, renderThumbnails, initDragAndDrop, saveSlidesToLocalStorage } from "./utils.js";
-import { initTemplateOne } from "../js/templates.js";
-import { CreateCropperImage} from './cropper.js';
-var slidesData = [];
-var originalSlideData = []
+import { updateScale, getPresentation } from "./utils.js";
 const loader = document.getElementById("loader");
 setTimeout(() => {
   loader.classList.add("hidden");
 }, 1000);
 
-fetch("/Db/slides.json")
-  .then((response) => {
-    if (!response.ok) {
-      throw new Error("Ошибка загрузки файла JSON");
-    }
-    return response.json();
-  })
-  .then((data) => {
-    slidesData = [...data.slides];
-    originalSlideData = [...data.slides]
-    initThumbnails(slidesData);
-    initTemplateOne(slidesData);
-    initDragAndDrop(".draggable", ".editor-slide-inner");
-    renderThumbnails();
-    CreateCropperImage();    
-    updateScale()
-    saveSlidesToLocalStorage()
-  })
-  .catch((error) => {
-    console.error("Ошибка при загрузке слайдов:", error);
-  });
-function initThumbnails(slidesData) {
+const urlParams = new URLSearchParams(window.location.search);
+const token = urlParams.get('token');
+
+
+getPresentation(token)
+export function initThumbnails(slidesData) {
   const slidesContainer = document.getElementById("slide-thumbnails");
 
   slidesContainer.innerHTML = "";

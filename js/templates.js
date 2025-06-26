@@ -1,9 +1,138 @@
 import {templateOneParams, renderAuthorHTML, getPresAuthorText } from "../js/utils.js";
-export function initTemplateOne(slidesData) {
 
-  const slideWrapper = document.getElementById('main-slides');
-  slideWrapper.innerHTML = '';
+export function initJson(slidesData, type = "saved") {
+  const container = document.querySelector('#main-slides');
+  container.innerHTML = '';
+
+  slidesData.forEach((slide, index) => {    
+    const slideHTML = document.createElement('div');
+    slideHTML.classList.add('editor-slide-scaler');
+    slideHTML.setAttribute("data-attr",slide.id)
+
+    const inner = document.createElement('div');
+    inner.className = `editor-slide-inner ${slide.style}`;
+    inner.style.position = "relative"
+
+    // Image
+    if (slide.image && (slide.image.src || typeof slide.image === 'string')) {
+      const img = document.createElement('img');
+      img.className = `content-image ${slide.style} ${slide.image.attr}`;
+      img.src = slide.image.src || slide.image;
+      if (type === 'saved') {
+        applyStyles(img, slide.image);
+      }
+      inner.appendChild(img);
+    }
+
+    //background
   
+    if (slide.bg_Image) {      
+      const bgSrc = typeof slide.bg_Image === 'string' ? slide.bg_Image : slide.bg_Image.src;
+      if (bgSrc) {
+        slideHTML.style.backgroundImage = `url('${bgSrc}')`;
+        slideHTML.style.backgroundSize = 'cover';
+        slideHTML.style.backgroundPosition = 'center';
+        slideHTML.style.backgroundRepeat = 'no-repeat';
+      }
+    } else if (slide.background) {
+      slideHTML.style.backgroundImage = `url('${slide.background}')`;
+      slideHTML.style.backgroundSize = 'cover';
+      slideHTML.style.backgroundPosition = 'center';
+      slideHTML.style.backgroundRepeat = 'no-repeat';
+    }
+
+    // Slide Data Container
+    const slideData = document.createElement('div');
+    slideData.className = `slide-data ${slide.style}`;
+    slideData.style.height = '500px';
+
+    // Title
+    if (slide.title) {
+      const title = document.createElement('div');
+      title.innerText = slide.title.text;
+      title.className = `slide-title ${slide.style || ''} editable outFocus draggable`;
+      title.contentEditable = 'true';
+      if (type === 'saved') {
+        applyStyles(title, slide.title);
+      }
+      slideData.appendChild(title);
+    }
+
+    // Text blocks
+    if (Array.isArray(slide.text)) {
+      slide.text.forEach((textBlock) => {
+        const textDiv = document.createElement('div');
+        textDiv.innerText = textBlock.text;
+        textDiv.className = `slide-text ${slide.style || ''} editable outFocus draggable`;
+        textDiv.contentEditable = 'true';
+        if (type === 'saved') {
+          applyStyles(textDiv, textBlock);
+        }
+        
+        slideData.appendChild(textDiv);
+      });
+    }
+    //Author - press    
+    if( typeof slide.author_pres == "object"){
+      const authorBlock = document.createElement('div')
+      authorBlock.className = 'slide-text-pres_author editable outFocus draggable ';
+      authorBlock.contentEditable = 'true';
+      authorBlock.textContent = slide.author_pres.author[0].value
+      applyStyles(authorBlock, slide.author_pres);
+      slideData.appendChild(authorBlock)
+    }
+    // Author (slide/image)
+    if (slide.author_slide && slide.author_slide.author?.length) {
+      const authorBlock = document.createElement('div');
+      authorBlock.id = `editable-author-${index}`;
+      authorBlock.className = 'slide-text-author editable outFocus draggable';
+      authorBlock.contentEditable = 'true';
+      
+      slide.author_slide.author.forEach(author => {
+        if (author.type == 'text') {
+          const span = document.createElement('span');
+          span.innerText = author.value;
+          authorBlock.appendChild(span);
+        } else if (author.type === 'link') {
+          const a = document.createElement('a');
+          a.href = author.url;
+          a.innerText = author.value;
+          a.target = '_blank';
+          authorBlock.appendChild(a);
+        }
+        if (type === 'saved') {
+          applyStyles(authorBlock, slide.author_slide);
+        }
+      });
+      
+      slideData.appendChild(authorBlock);
+    }
+    
+    const slideElement = document.createElement('div');
+    slideElement.className = 'editor-slide';
+    slideElement.id = (`slide-${index}`);
+    slideElement.dataset.index = index;
+    
+    inner.appendChild(slideData);
+    slideHTML.appendChild(inner);
+    slideElement.appendChild(slideHTML)
+    container.appendChild(slideElement);
+  });
+
+  // ✅ Move applyStyles outside the loop
+  function applyStyles(el, obj) {
+    el.style.position = 'absolute';
+    if ('x' in obj) el.style.left = obj.x + 'px';
+    if ('y' in obj) el.style.top = obj.y + 'px';
+    if ('w' in obj) el.style.width = obj.w + 'px';
+    if ('h' in obj) el.style.height = obj.h + 'px';
+    if('font_size' in obj) el.style.fontSize = obj.font_size
+  }
+}
+export function initTemplateOne(slidesData) {
+  const slideWrapper = document.getElementById('main-slides');
+  slideWrapper.innerHTML = '';  
+
   slidesData.forEach((slide, index) => {
     const positions = templateOneParams[slide.style];
     const styles = templateOneParams[slide.style];
@@ -65,10 +194,9 @@ export function initTemplateOne(slidesData) {
         // В примере для слайда с текстом внизу был автор, но в Json он не приходил, поэтому его нет
         const landscapeRandom = Math.random() < 0.5 ? 'bottom' : 'left';
         if (landscapeRandom === 'bottom' && slide.text.length !== 3) {
-          console.log("bottom");
           
           slideHTML = `
-            <div class="editor-slide-scaler" style="background-image: url('${(slide.bgImage?.src || slide.image)}');">
+            <div class="editor-slide-scaler" style="background-image: url('${(slide.bg_Image?.src || slide.image)}');">
                 <div class="editor-slide-inner ${slide.style}">
                 <img class="content-image ${slide.style} bottom" src="/backgrounds/backgroundOne/landscape/one-text-bottom.png">
                 <div class="slide-data">
@@ -88,15 +216,13 @@ export function initTemplateOne(slidesData) {
                     left: ${positions.oneTextBottom.positions.author_slide.x}px; 
                     top: ${positions.oneTextBottom.positions.author_slide.y}px;">
                       ${renderAuthorHTML(slide.author || slide.author_slide.author)}
-
                  </div>
                 </div>
               </div>
             `;
         } else if (slide.text.length === 3) {
-          console.log("three texts");
           slideHTML = `
-            <div class="editor-slide-scaler" style="background-image: url('${(slide.bgImage?.src || slide.image)}');">
+            <div class="editor-slide-scaler" style="background-image: url('${(slide.bg_Image?.src || slide.image)}');">
                 <div class="editor-slide-inner ${slide.style}">
                 <img class="content-image ${slide.style} threetext" src="/backgrounds/backgroundOne/landscape/three-text-background.png">
                 <div class="slide-data">
@@ -128,15 +254,13 @@ export function initTemplateOne(slidesData) {
                     left: ${positions.threeTexts.positions.author_slide.x}px; 
                     top: ${positions.threeTexts.positions.author_slide.y}px;">
                       ${renderAuthorHTML(slide.author || slide.author_slide.author)}
-
                  </div>
                 </div>
               </div>
             `;
         } else if (landscapeRandom === 'left' && slide.text.length !== 3) {
-          console.log("left");
           slideHTML = `
-            <div class="editor-slide-scaler left" style="background-image: url('${(slide.bgImage?.src || slide.image)}');">
+            <div class="editor-slide-scaler left" style="background-image: url('${(slide.bg_Image?.src || slide.image)}');">
                 <div class="editor-slide-inner ${slide.style}">
                 <img class="content-image ${slide.style} left" src="/backgrounds/backgroundOne/landscape/one-text-left.png">
                 <div class="slide-data">
@@ -786,7 +910,7 @@ export function initTemplateTwo(slidesData) {
         const landscapeRandom = Math.random() < 0.5 ? 'bottom' : 'left';
         if (landscapeRandom === 'bottom' && slide.text.length !== 3) {
           slideHTML = `
-            <div class="editor-slide-scaler" style="background-image: url('${slide.bgImage?.src }');">
+            <div class="editor-slide-scaler" style="background-image: url('${slide.bg_Image?.src }');">
                 <div class="editor-slide-inner ${slide.style}">
                 <img class="content-image ${slide.style} bottom" src="/backgrounds/backgroundsTwo/landscape/one-text-bottom.png">
                 <div class="slide-data">
@@ -812,7 +936,7 @@ export function initTemplateTwo(slidesData) {
             `;
         } else if (slide.text.length === 3) {
           slideHTML = `
-            <div class="editor-slide-scaler" style="background-image: url('${slide.bgImage?.src }');">
+            <div class="editor-slide-scaler" style="background-image: url('${slide.bg_Image?.src }');">
                 <div class="editor-slide-inner ${slide.style}">
                 <img class="content-image ${slide.style} threetext" src="/backgrounds/backgroundsTwo/landscape/three-text-flex.png">
                 <div class="slide-data">
@@ -852,7 +976,7 @@ export function initTemplateTwo(slidesData) {
         } else if (landscapeRandom === 'left' && slide.text.length !== 3) {
 
           slideHTML = `
-            <div class="editor-slide-scaler" style="background-image: url('${slide.bgImage?.src }');">
+            <div class="editor-slide-scaler" style="background-image: url('${slide.bg_Image?.src }');">
                 <div class="editor-slide-inner ${slide.style}">
                 <img class="content-image ${slide.style} left" src="/backgrounds/backgroundsTwo/landscape/one-text-left.png">
                 <div class="slide-data">

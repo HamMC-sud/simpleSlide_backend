@@ -1,9 +1,71 @@
 import { CreateCropperImage } from './cropper.js';
+import { initThumbnails } from './main.js';
 import { generatePptxFromSlides, loadSlidesAndGenerate } from './pptxgenjs.js';
-import { initTemplateOne, initTemplateTwo } from './templates.js';
+import { initTemplateOne, initTemplateTwo, initJson } from './templates.js';
 const baseWidth = 1510;
 const baseHeight = 849;
 const getDownloadModalBtn = document.querySelector(".download")
+let slidesData = []
+export async function getPresentation(token) {
+  try {
+    const response = await fetch(`https://testslide.ru/redactor/presentation.php?action=getPresentation&token=${token}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`request error: ${response.status}`);
+    }
+    const data = await response.json();
+    
+    slidesData = [...data.slides];
+    
+    initThumbnails(slidesData);
+    const presentationTitle = document.querySelector(".current-slide")
+    presentationTitle.textContent = data.title
+
+    if (data.type === 'saved') {
+      initJson(slidesData , data.type);
+    } else {
+      initTemplateOne(slidesData);
+    }
+    updateScale()
+    initDragAndDrop(".draggable", ".editor-slide-inner");
+    renderThumbnails();
+    CreateCropperImage();    
+
+    saveSlidesToLocalStorage()
+    return data;
+  } catch (error) {
+    console.error('error on getting slides:', error);
+    return null;
+  }
+}
+export function savePresentation(slidesData , token) {
+  
+  fetch('https://testslide.ru/redactor/presentation.php', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      action: 'savePresentation',
+      token: `${token}`,
+      slides: slidesData
+    })
+  })
+  .then(response => response.json())
+  .then(data => {
+    
+  })
+  .catch(error => {
+    console.error('Ошибка при отправке:', error);
+  });
+}
+
+
 export function updateScale() {
   const slides = document.querySelectorAll('.editor-slide');
 
@@ -434,8 +496,8 @@ function normalizeTextArray(textField) {
   if (Array.isArray(textField)) return textField;
   if (typeof textField === 'object' && textField !== null) {
     return Object.keys(textField)
-      .sort((a, b) => a - b)
-      .map(key => textField[key]);
+    .sort((a, b) => a - b)
+    .map(key => textField[key]);
   }
   return [];
 }
@@ -446,12 +508,15 @@ export function extractSlideData(slide, index) {
   const scale = parseFloat(getComputedStyle(parent).getPropertyValue('--scale')) || 1;
   const titleEl = slide.querySelector('.slide-title');
   const rect = titleEl.getBoundingClientRect();
+  const scaler = slide.querySelector('.editor-slide-scaler');
+  let font_size = window.getComputedStyle(titleEl).fontSize
   let title = {
     text: titleEl.textContent.trim(),
     x: Math.round((rect.left - parentRect.left) / scale),
     y: Math.round((rect.top - parentRect.top) / scale),
     w: rect.width / scale,
     h: rect.height / scale,
+    font_size
   };
 
   const slideText = slide.querySelectorAll('.slide-text');
@@ -462,6 +527,7 @@ export function extractSlideData(slide, index) {
       const y = (rect.top - parentRect.top) / scale;
       const w = rect.width / scale;
       const h = rect.height / scale;
+      const font_size = window.getComputedStyle(el).fontSize  
 
       return {
         text: el.innerText.trim(),
@@ -469,44 +535,54 @@ export function extractSlideData(slide, index) {
         y: Math.round(y),
         w: Math.round(w),
         h: Math.round(h),
+        font_size
       };
     })
     .filter(t => t.text);
+    const imageEl = slide.querySelector('.content-image');
     const authorEl = slide.querySelector('.slide-text-author');
     let author_slide = '';
     if (authorEl) {
       const authorRect = authorEl.getBoundingClientRect();
-  
-      // 👇 Разбор на куски с типами
+      const font_size = window.getComputedStyle(authorEl).fontSize;
+    
+      const author_parts = [];
       const children = Array.from(authorEl.childNodes);
-      const author_parts = children.map((node) => {
-        if (node.nodeType === Node.TEXT_NODE) {
-          const value = node.textContent.trim();
-          return value ? { type: 'text', value } : null;
-        } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName.toLowerCase() === 'a') {
-          return {
+    
+      children.forEach(node => {
+        const value = node.textContent.trim();
+        if (!value) return;
+    
+        if (node.tagName && node.tagName.toLowerCase() === 'a') {
+          author_parts.push({
             type: 'link',
-            value: node.textContent.trim(),
-            url: node.getAttribute('href') || '',
-          };
+            value,
+            url: node.getAttribute('href') || ''
+          });
+        } else {
+          author_parts.push({
+            type: 'text',
+            value
+          });
         }
-        return null;
-      }).filter(Boolean); // убрать null
-  
+      });
+    
       author_slide = {
         x: Math.round((authorRect.left - parentRect.left) / scale),
         y: Math.round((authorRect.top - parentRect.top) / scale),
         w: Math.round(authorRect.width / scale),
         h: Math.round(authorRect.height / scale),
         author: author_parts,
+        font_size
       };
-  }
+    }
+    
   const authorpres_author = slide.querySelector('.slide-text-pres_author');
   let author_pres= '';
   if (authorpres_author) {
     const authorRect = authorpres_author.getBoundingClientRect();
+    const font_size = window.getComputedStyle(authorpres_author).fontSize;
 
-    // 👇 Разбор на куски с типами
     const children = Array.from(authorpres_author.childNodes);
     const author_parts = children.map((node) => {
       if (node.nodeType === Node.TEXT_NODE) {
@@ -520,7 +596,7 @@ export function extractSlideData(slide, index) {
         };
       }
       return null;
-    }).filter(Boolean); // убрать null
+    }).filter(Boolean);
 
     author_pres = {
       x: Math.round((authorRect.left - parentRect.left) / scale),
@@ -528,22 +604,22 @@ export function extractSlideData(slide, index) {
       w: Math.round(authorRect.width / scale),
       h: Math.round(authorRect.height / scale),
       author: author_parts,
+      font_size
     };
 }
 
   const innerSlide = slide.querySelector('.editor-slide-inner');
-  const scaler = slide.querySelector('.editor-slide-scaler');
-  const imageEl = slide.querySelector('.content-image');
   let image_slide = '';
   let bg_slide = '';
+  const imageRect = scaler.getBoundingClientRect();
 
   if (imageEl && scaler) {
     const classList = Array.from(imageEl.classList);
-    if (["bottom", "left", "threetext"].some(cls => classList.includes(cls))) {
+    if(imageEl.classList.contains("landscape")){
       const imageRect = scaler.getBoundingClientRect();
       const bg = getComputedStyle(scaler).backgroundImage;
       const match = bg.match(/url\(["']?(.*?)["']?\)/);
-      const src = match?.[1] || '';
+      const src = match?.[1] || '';  
 
       bg_slide = {
         src,
@@ -552,17 +628,62 @@ export function extractSlideData(slide, index) {
         w: Math.round(imageRect.width / scale),
         h: Math.round(imageRect.height / scale),
       };
+  }else{
+      const scaler = slide.querySelector('.editor-slide-scaler');
+      const bgImage = getComputedStyle(scaler).backgroundImage;
+      const match = bgImage.match(/url\(["']?(.*?)["']?\)/);
+      
+        if (match && match[1]) {
+          
+          let src = match[1];
+          if (!src.startsWith("http") && !src.startsWith("data:")) {
+            src = `${window.location.origin}/${src.replace(/^\/+/, "")}`;
+          }
+          bg_slide = {
+            src,
+            x: Math.round((imageRect.left - parentRect.left) / scale),
+            y: Math.round((imageRect.top - parentRect.top) / scale),
+            w: Math.round(imageRect.width / scale),
+            h: Math.round(imageRect.height / scale),
+          };
+        }   
     }
+  }else{
+    
+    const scaler = slide.querySelector('.editor-slide-scaler');
+    const bgImage = getComputedStyle(scaler).backgroundImage;
+    const match = bgImage.match(/url\(["']?(.*?)["']?\)/);
+    
+      if (match && match[1]) {
+        
+        let src = match[1];
+        if (!src.startsWith("http") && !src.startsWith("data:")) {
+          src = `${window.location.origin}/`+ src;
+        }
+        bg_slide = {
+          src,
+          x: Math.round((imageRect.left - parentRect.left) / scale),
+          y: Math.round((imageRect.top - parentRect.top) / scale),
+          w: Math.round(imageRect.width / scale),
+          h: Math.round(imageRect.height / scale),
+        };
+      } 
+    
   }
-  
+
   if (imageEl) {
+    let newClassName = ''
     const imageRect = imageEl.getBoundingClientRect();
+    if(parent.classList.contains("landscape")){
+      newClassName =  imageEl.classList[2]
+    }
     image_slide = {
       src: imageEl.src || '',
       x: Math.round((imageRect.left - parentRect.left) / scale),
       y: Math.round((imageRect.top - parentRect.top) / scale),
       w: Math.round(imageRect.width / scale),
       h: Math.round(imageRect.height / scale),
+      attr:newClassName || ''
     };
   }
   return {
@@ -572,7 +693,7 @@ export function extractSlideData(slide, index) {
     author_slide: author_slide ? author_slide : '',
     author_pres: author_pres ? author_pres : '',
     image: image_slide || '',
-    bgImage:bg_slide  || '',
+    bg_Image:bg_slide  || '',
     style: innerSlide?.classList[1] || 'default',
   };
 }
@@ -586,9 +707,9 @@ export function saveSlidesToLocalStorage() {
   });
 
    slideDataArray = updatedSlides.map((slide, index) => {
-    const slideData = extractSlideData(slide, index);
+     const slideData = extractSlideData(slide, index);
+     slideData.text = normalizeTextArray(slideData.text);
 
-    slideData.text = normalizeTextArray(slideData.text);
 
     return slideData;
   });
@@ -696,6 +817,7 @@ export function renderThumbnails() {
         CreateCropperImage();
       };      
     });
+    updateScale();
   });
 
   thumbnailWrapper.querySelectorAll('.slide-thumbnail').forEach(thumbnail => {
@@ -712,24 +834,22 @@ export function renderThumbnails() {
 }
 
 document.addEventListener("DOMContentLoaded",async () => {
-  setTimeout(() => {
-  const localData = JSON.parse(localStorage.getItem('slidesData') || '{}');
-  const getSpeechModalBtn = document.querySelector("#simple-btn");
-  const sliderTypes = document.querySelector(".design-body-types");
-  const arrOfSlides = ['image/showSlide/FirstSlide.jpg', 'image/showSlide/SecondSlide.jpg'];
-  const arrOfTemplate = [initTemplateOne, initTemplateTwo];
-  const loader = document.getElementById("loader");
-
-  arrOfSlides.forEach((src, i) => {
-    const sliderItem = document.createElement("div");
-    sliderItem.classList.add("design-img-holder");
-  
-    const sliderItemImage = document.createElement("img");
-    sliderItemImage.src = src;
-    sliderItemImage.alt = `Design Image ${i + 1}`;
-    sliderItem.appendChild(sliderItemImage);
-    sliderItem.addEventListener("click", () => {
+    const sliderTypes = document.querySelector(".design-body-types");
+    const arrOfSlides = ['image/showSlide/FirstSlide.jpg', 'image/showSlide/SecondSlide.jpg'];
+    const arrOfTemplate = [initTemplateOne, initTemplateTwo];
+    const loader = document.getElementById("loader");
+    
+    arrOfSlides.forEach((src, i) => {
+      const sliderItem = document.createElement("div");
+      sliderItem.classList.add("design-img-holder");
+      
+      const sliderItemImage = document.createElement("img");
+      sliderItemImage.src = src;
+      sliderItemImage.alt = `Design Image ${i + 1}`;
+      sliderItem.appendChild(sliderItemImage);
+      sliderItem.addEventListener("click", () => {
       loader.classList.remove("hidden")
+      const localData = JSON.parse(localStorage.getItem('slidesData') || '{}');
       arrOfTemplate[i](localData);
       designModalInner.classList.add("designhidden");
       setTimeout(() => {
@@ -796,5 +916,11 @@ document.addEventListener("DOMContentLoaded",async () => {
     window.visualViewport.addEventListener('resize', fixIosKeyboard);
     window.visualViewport.addEventListener('scroll', fixIosKeyboard);
   }
+    const saveSlide = document.querySelector(".action.save")
+    saveSlide.addEventListener('click' , ()=>{
+      saveSlidesToLocalStorage()
+      const currentData = JSON.parse(localStorage.getItem('slidesData')) 
+      savePresentation(currentData , '28ab8fffe57af3cb0286f66111b7fa33')
+    })
+    updateScale()
 });
-}, 2000);
