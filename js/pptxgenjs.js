@@ -210,7 +210,6 @@ export async function generatePptxFromSlides(slidesData) {
           : await convertImageToBase64(slide.image.src);
 
         if(slide.style !== "landscape") {
-          // console.log(slide.image , 'slide img', slide.style);
           pptSlide.addImage({
             data: imgBase64,
             x: pxToIn(slide.image.x < 800 ? slide.image.x : slide.image.x - 25),
@@ -222,10 +221,9 @@ export async function generatePptxFromSlides(slidesData) {
         }else if (slide.style === "landscape") {
           imgBase64 = await applyImageOpacity(imgBase64, 0.8);
         
-          const imageClassList = slide.imageClasses || [];
+          const imageClassList = slide.imageClasses || []; 
 
           if (imageClassList.includes("bottom")) {
-            console.log("bottom");
             
             pptSlide.addImage({
               data: imgBase64,
@@ -236,7 +234,6 @@ export async function generatePptxFromSlides(slidesData) {
               fill: { color: "transparent" },
             });
           } else if (imageClassList.includes("left")) { 
-            console.log("left");
             pptSlide.addImage({
               data: imgBase64,
               x: pxToIn(slide.image.x),
@@ -246,7 +243,6 @@ export async function generatePptxFromSlides(slidesData) {
               fill: { color: "transparent" },
             });
           } else if (imageClassList.includes("threetext")) {
-            console.log("threetext");
             pptSlide.addImage({
               data: imgBase64,
               x: pxToIn(slide.image.x),
@@ -284,8 +280,6 @@ export async function generatePptxFromSlides(slidesData) {
       });
     }
     if (slide.author_slide.author) {
-      // console.log(slide.author_slide , slide.author_slide.author);
-      
       const authorRichText = slide.author_slide.author.map(item => {
         if (item.type === 'text') {
           return {
@@ -317,8 +311,6 @@ export async function generatePptxFromSlides(slidesData) {
       });
     }
     if (slide.author_pres) {
-      // console.log(slide.author_slide , slide.author_slide.author);
-      
       const authorPresRichText = slide.author_pres.author.map(item => {
         if (item.type === 'text') {
           return {

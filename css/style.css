@@ -1076,6 +1076,9 @@
   .Mobile{
     display: none;
   }
+  .save{
+    display: flex;
+  }
   
   @keyframes spin {
     to {
