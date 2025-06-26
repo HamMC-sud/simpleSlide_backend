@@ -636,9 +636,6 @@ export function extractSlideData(slide, index) {
         if (match && match[1]) {
           
           let src = match[1];
-          if (!src.startsWith("http") && !src.startsWith("data:")) {
-            src = `${window.location.origin}/${src.replace(/^\/+/, "")}`;
-          }
           bg_slide = {
             src,
             x: Math.round((imageRect.left - parentRect.left) / scale),
@@ -657,9 +654,6 @@ export function extractSlideData(slide, index) {
       if (match && match[1]) {
         
         let src = match[1];
-        if (!src.startsWith("http") && !src.startsWith("data:")) {
-          src = `${window.location.origin}/`+ src;
-        }
         bg_slide = {
           src,
           x: Math.round((imageRect.left - parentRect.left) / scale),
