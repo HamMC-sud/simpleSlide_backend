@@ -910,11 +910,13 @@ document.addEventListener("DOMContentLoaded",async () => {
     window.visualViewport.addEventListener('resize', fixIosKeyboard);
     window.visualViewport.addEventListener('scroll', fixIosKeyboard);
   }
+  const urlParams = new URLSearchParams(window.location.search);
+  const token = urlParams.get('token');
     const saveSlide = document.querySelector(".action.save")
     saveSlide.addEventListener('click' , ()=>{
       saveSlidesToLocalStorage()
       const currentData = JSON.parse(localStorage.getItem('slidesData')) 
-      savePresentation(currentData , '28ab8fffe57af3cb0286f66111b7fa33')
+      savePresentation(currentData , token)
     })
     updateScale()
 });
