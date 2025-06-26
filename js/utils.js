@@ -902,23 +902,20 @@ document.addEventListener("DOMContentLoaded",async () => {
     }, 300);
   });
   if (/iP(ad|hone|od)/.test(navigator.userAgent) && window.visualViewport) {
+    const actions = document.querySelector('.actions-holder');
     const fixIosKeyboard = () => {
-      const heightDiff = window.innerHeight - window.visualViewport.height;
-      if (heightDiff > 150) {
-        // Keyboard is likely open
-        const offset = heightDiff + window.visualViewport.offsetTop;
-        actions.style.transform = `translateY(-${offset}px)`;
+      const bottomOffset = window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop;
+      if (bottomOffset > 150) {
+        actions.style.position = 'absolute';
+        actions.style.bottom = `${bottomOffset}px`;
       } else {
-        // Keyboard closed
-        actions.style.transform = 'translateY(0)';
+        actions.style.position = 'fixed';
+        actions.style.bottom = '0';
       }
     };
-
     window.visualViewport.addEventListener('resize', fixIosKeyboard);
-    window.visualViewport.addEventListener('scroll', fixIosKeyboard); // in case of zoom/pinch
+    window.visualViewport.addEventListener('scroll', fixIosKeyboard);
   }
-
-
     const saveSlide = document.querySelector(".action.save")
     saveSlide.addEventListener('click' , ()=>{
       saveSlidesToLocalStorage()
