@@ -35,8 +35,14 @@ export async function getPresentation(token) {
     initDragAndDrop(".draggable", ".editor-slide-inner");
     renderThumbnails();
     CreateCropperImage();    
-
+    
     saveSlidesToLocalStorage()
+    const present = JSON.parse(localStorage.getItem('slidesData'));
+    localStorage.setItem('steps', JSON.stringify({
+      past: [],
+      present: present,
+      future: []
+    }));
     return data;
   } catch (error) {
     console.error('error on getting slides:', error);
