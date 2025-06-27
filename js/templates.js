@@ -862,7 +862,7 @@ export function initTemplateTwo(slidesData) {
         // Здесь рендерится титульный слайд
         slideHTML = `
           <div data-attr="${slide.id}" class="editor-slide-scaler" 
-          style="background-image: url('backgroundsbackgroundsTwo/title-slide/title-slide.png');">
+          style="background-image: url('backgrounds/backgroundsTwo/title-slide/title-slide.png');">
             <div class="editor-slide-inner ${slide.style}">
               <div class="slide-data ${slide.style}">
                 <div id="editable-title-${index}" class="slide-title editable outFocus draggable  " contenteditable="true"
@@ -912,7 +912,7 @@ export function initTemplateTwo(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${slide.bg_Image?.src }');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.style} bottom" src="backgroundsbackgroundsTwo/landscape/one-text-bottom.png">
+                <img class="content-image ${slide.style} bottom" src="backgrounds/backgroundsTwo/landscape/one-text-bottom.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.oneTextBottom.positions.title.x}px; 
@@ -938,7 +938,7 @@ export function initTemplateTwo(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${slide.bg_Image?.src }');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.style} threetext" src="backgroundsbackgroundsTwo/landscape/three-text-flex.png">
+                <img class="content-image ${slide.style} threetext" src="backgrounds/backgroundsTwo/landscape/three-text-flex.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.threeTexts.positions.title.x}px; 
@@ -978,7 +978,7 @@ export function initTemplateTwo(slidesData) {
           slideHTML = `
             <div class="editor-slide-scaler" style="background-image: url('${slide.bg_Image?.src }');">
                 <div class="editor-slide-inner ${slide.style}">
-                <img class="content-image ${slide.style} left" src="backgroundsbackgroundsTwo/landscape/one-text-left.png">
+                <img class="content-image ${slide.style} left" src="backgrounds/backgroundsTwo/landscape/one-text-left.png">
                 <div class="slide-data">
                   <div class="slide-title ${slide.style} editable outFocus draggable " 
                   contenteditable="true" style="left: ${positions.oneTextLeft.positions.title.x}px; 
@@ -1009,7 +1009,7 @@ export function initTemplateTwo(slidesData) {
         portraitRandom = 'left';
         if (slide.text.length === 3) {
           slideHTML = `
-            <div class="editor-slide-scaler" style="z-index: 1;background-image: url('backgroundsbackgroundsTwo/portrait/three-text.png');">
+            <div class="editor-slide-scaler" style="z-index: 1;background-image: url('backgrounds/backgroundsTwo/portrait/three-text.png');">
                 <div class="editor-slide-inner ${slide.style}">
                 <img class="content-image ${slide.style}" src="${slide.image.src}"
                 style="left: ${positions.threeTexts.positions.image.x}px;
@@ -1053,7 +1053,7 @@ export function initTemplateTwo(slidesData) {
             `;
         } else if (slide.text.length === 2) {
           slideHTML = `
-            <div class="editor-slide-scaler" style="z-index: 1;background-image: url('backgroundsbackgroundsTwo/portrait/two-text.png');">
+            <div class="editor-slide-scaler" style="z-index: 1;background-image: url('backgrounds/backgroundsTwo/portrait/two-text.png');">
                 <div class="editor-slide-inner ${slide.style}">
                 <img class="content-image ${slide.style}" src="${slide.image.src}"
                 style="
@@ -1094,7 +1094,7 @@ export function initTemplateTwo(slidesData) {
 
         } else if (portraitRandom === 'left') {
           slideHTML = `
-            <div class="editor-slide-scaler" style="z-index: 1;background-image: url('backgroundsbackgroundsTwo/portrait/one-text-right.png');">
+            <div class="editor-slide-scaler" style="z-index: 1;background-image: url('backgrounds/backgroundsTwo/portrait/one-text-right.png');">
                 <div class="editor-slide-inner ${slide.style}">
                 <img class="content-image ${slide.style}" src="${slide.image.src}"
                 style="left: ${positions.twoTexts.positions.image.x}px;
@@ -1126,7 +1126,7 @@ export function initTemplateTwo(slidesData) {
             `;
         } else if (portraitRandom === 'right') {
           slideHTML = `
-            <div class="editor-slide-scaler" style="z-index: 1;background-image: url('backgroundsbackgroundsTwo/portrait/one-text-left.png');">
+            <div class="editor-slide-scaler" style="z-index: 1;background-image: url('backgrounds/backgroundsTwo/portrait/one-text-left.png');">
                 <div class="editor-slide-inner ${slide.style}">
                 <img class="content-image ${slide.style}" src="${slide.image.src}"
                 style="left: ${positions.threeTexts.positions.image.x}px;
@@ -1163,7 +1163,7 @@ export function initTemplateTwo(slidesData) {
         // classicRandom = 'left';
         if (classicRandom === 'left') {
           slideHTML = `
-            <div class="editor-slide-scaler" style="z-index: 1;background-image: url('backgroundsbackgroundsTwo/classic/two-text-left.png');">
+            <div class="editor-slide-scaler" style="z-index: 1;background-image: url('backgrounds/backgroundsTwo/classic/two-text-left.png');">
                 <div class="editor-slide-inner ${slide.style}">
                 <img class="content-image ${slide.style}" src="${slide.image.src}"
                 style="left: ${positions.twoTextsLeft.positions.image.x}px;
@@ -1199,7 +1199,7 @@ export function initTemplateTwo(slidesData) {
             `;
         } else if (classicRandom === 'right') {
           slideHTML = `
-            <div class="editor-slide-scaler" style="z-index: 1;background-image: url('backgroundsbackgroundsTwo/classic/two-text-right.png');">
+            <div class="editor-slide-scaler" style="z-index: 1;background-image: url('backgrounds/backgroundsTwo/classic/two-text-right.png');">
                 <div class="editor-slide-inner ${slide.style}">
                 <img class="content-image ${slide.style} " src="${slide.image.src}"
                 style="left: ${positions.twoTextsRight.positions.image.x}px;
@@ -1245,7 +1245,7 @@ export function initTemplateTwo(slidesData) {
           const onlyOneTextRandom = onlyeOneTextOptions[Math.floor(Math.random() * onlyeOneTextOptions.length)];
           if (onlyOneTextRandom === 'center') {
             slideHTML = `
-            <div class="editor-slide-scaler" style="background-image: url('backgroundsbackgroundsTwo/only-text/one-text-center.png');">
+            <div class="editor-slide-scaler" style="background-image: url('backgrounds/backgroundsTwo/only-text/one-text-center.png');">
               <div class="editor-slide-inner ${slide.style}">
                 <div class="slide-data">
                   <div  class="slide-title editable outFocus draggable " contenteditable="true"
@@ -1267,7 +1267,7 @@ export function initTemplateTwo(slidesData) {
           `;
           } else if (onlyOneTextRandom === 'left') {
             slideHTML = `
-              <div class="editor-slide-scaler" style="background-image: url('backgroundsbackgroundsTwo/only-text/one-text-center.png');">
+              <div class="editor-slide-scaler" style="background-image: url('backgrounds/backgroundsTwo/only-text/one-text-center.png');">
                 <div class="editor-slide-inner ${slide.style}">
                   <div class="slide-data">
                     <div  class="slide-title editable outFocus draggable " contenteditable="true"
@@ -1289,7 +1289,7 @@ export function initTemplateTwo(slidesData) {
             `;
           } else if (onlyOneTextRandom === 'right') {
             slideHTML = `
-              <div class="editor-slide-scaler" style="background-image: url('backgroundsbackgroundsTwo/only-text/one-text-right.png');">
+              <div class="editor-slide-scaler" style="background-image: url('backgrounds/backgroundsTwo/only-text/one-text-right.png');">
                 <div class="editor-slide-inner ${slide.style}">
                   <div class="slide-data">
                     <div  class="slide-title editable outFocus draggable " contenteditable="true"
@@ -1325,7 +1325,7 @@ export function initTemplateTwo(slidesData) {
           // twoTextsRandom = 'flex';
           if (twoTextsRandom === 'column') {
             slideHTML = `
-            <div class="editor-slide-scaler" style="background-image: url('backgroundsbackgroundsTwo/only-text/two-text-column.png');">
+            <div class="editor-slide-scaler" style="background-image: url('backgrounds/backgroundsTwo/only-text/two-text-column.png');">
               <div class="editor-slide-inner ${slide.style}">
                 <div class="slide-data">
                   <div  class="slide-title editable outFocus draggable " contenteditable="true"
@@ -1354,7 +1354,7 @@ export function initTemplateTwo(slidesData) {
           `;
           } else if (twoTextsRandom === 'flex') {
             slideHTML = `
-              <div class="editor-slide-scaler" style="background-image: url('backgroundsbackgroundsTwo/only-text/two-text-flex.png');">
+              <div class="editor-slide-scaler" style="background-image: url('backgrounds/backgroundsTwo/only-text/two-text-flex.png');">
                 <div class="editor-slide-inner ${slide.style}">
                   <div class="slide-data">
                     <div  class="slide-title editable outFocus draggable " contenteditable="true"
@@ -1399,7 +1399,7 @@ export function initTemplateTwo(slidesData) {
           // onlyThreeTextRandom = 'flex';
           if (onlyThreeTextRandom === 'column') {
             slideHTML = `
-              <div class="editor-slide-scaler" style="background-image: url('backgroundsbackgroundsTwo/only-text/three-text-column.png');">
+              <div class="editor-slide-scaler" style="background-image: url('backgrounds/backgroundsTwo/only-text/three-text-column.png');">
                 <div class="editor-slide-inner ${slide.style}">
                   <div class="slide-data">
                     <div  class="slide-title editable outFocus draggable " contenteditable="true"
@@ -1436,7 +1436,7 @@ export function initTemplateTwo(slidesData) {
           }
           else if (onlyThreeTextRandom === 'chaotic') {
             slideHTML = `
-              <div class="editor-slide-scaler" style="background-image: url('backgroundsbackgroundsTwo/only-text/three-text-chaotic.png');">
+              <div class="editor-slide-scaler" style="background-image: url('backgrounds/backgroundsTwo/only-text/three-text-chaotic.png');">
                 <div class="editor-slide-inner ${slide.style}">
                   <div class="slide-data">
                     <div  class="slide-title editable outFocus draggable " contenteditable="true"
@@ -1473,7 +1473,7 @@ export function initTemplateTwo(slidesData) {
           }
           else if (onlyThreeTextRandom === 'flex') {
             slideHTML = `
-              <div class="editor-slide-scaler" style="background-image: url('backgroundsbackgroundsTwo/only-text/three-text-flex.png');">
+              <div class="editor-slide-scaler" style="background-image: url('backgrounds/backgroundsTwo/only-text/three-text-flex.png');">
                 <div class="editor-slide-inner ${slide.style}">
                   <div class="slide-data">
                     <div  class="slide-title editable outFocus draggable " contenteditable="true"
@@ -1521,7 +1521,7 @@ export function initTemplateTwo(slidesData) {
         break;
       case 'thanks_slide':
         slideHTML = `
-              <div class="editor-slide-scaler" style="background-image: url('backgroundsbackgroundsTwo/thanks-slide/thanks-slide.png');">
+              <div class="editor-slide-scaler" style="background-image: url('backgrounds/backgroundsTwo/thanks-slide/thanks-slide.png');">
                 <div class="editor-slide-inner ${slide.style}">
                   <div class="slide-data">
                     <div  class="slide-title editable outFocus draggable " contenteditable="true"
