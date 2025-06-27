@@ -100,6 +100,7 @@ export function initJson(slidesData, type = "saved") {
           a.target = '_blank';
           authorBlock.appendChild(a);
         }
+        authorBlock.appendChild(document.createTextNode(' '));
         if (type === 'saved') {
           applyStyles(authorBlock, slide.author_slide);
         }

@@ -50,3 +50,4 @@ export function initThumbnails(slidesData) {
   updateScale();
   initThumbnailsDraggable();
 }
+
