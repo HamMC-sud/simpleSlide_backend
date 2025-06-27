@@ -1,3 +1,4 @@
+import { renderThumbnails, updateScale } from "./utils.js";
 let cropper = null;
 let activeImage = null;
 
@@ -31,6 +32,7 @@ export function CreateCropperImage() {
 
       container.style.top = `${rect.top - dialogHeight - 30}px`;
       img.style.filter = "blur(10px)";
+      img.style.zIndex = 150;
       container.style.display = "flex";
 
 
@@ -110,7 +112,8 @@ export function CreateCropperImage() {
       console.error(" localStorage full:", err.message);
       alert("Storage full. Try cropping fewer or smaller images.");
     }
-
+    renderThumbnails();
+    updateScale();
     destroyCropper();
   });
 }

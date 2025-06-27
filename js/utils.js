@@ -79,6 +79,7 @@ export function updateScale() {
     const scale = Math.min(scaleX, scaleY);
     inner.style.setProperty('--scale', scale);
   });
+  attachEditableListeners();
 }
 
 export function getPresAuthorText(slide) {
@@ -152,6 +153,7 @@ export function initDragAndDrop(elementsSelector, containerSelector) {
 
       document.addEventListener("mousemove", onMouseMove);
       document.addEventListener("mouseup", onMouseUp);
+
       const isDesktop = window.innerWidth > 768;
       if (isDesktop) {
         e.preventDefault();
@@ -186,10 +188,13 @@ export function initDragAndDrop(elementsSelector, containerSelector) {
         draggedEl.style.cursor = "default"; 
         draggedEl = null;
       }
+      e.target.style.cursor = "text";
+
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseup", onMouseUp);
       e.preventDefault();
       saveSlidesToLocalStorage()
+      saveStep();
     }
 
     container.addEventListener("mousedown", onMouseDown);
@@ -722,7 +727,7 @@ export function renderThumbnails() {
   const thumbnailWrapper = document.getElementById('slide-thumbnails');
 
   if (!slides.length) return;
-
+  
   thumbnailWrapper.innerHTML = '';
 
   slides.forEach((slide, index) => {
@@ -815,15 +820,92 @@ export function renderThumbnails() {
   });
 
   thumbnailWrapper.querySelectorAll('.slide-thumbnail').forEach(thumbnail => {
-    thumbnail.addEventListener('click', () => {
-      const targetIndex = thumbnail.dataset.index;
-      const targetSlide = document.querySelector(`.editor-slide[data-index="${targetIndex}"]:not(.slide-thumbnail .editor-slide)`);
-      if (targetSlide) {
-        targetSlide.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        console.warn(`Слайд с id slide-${targetIndex} не найден`);
-      }
+      thumbnail.addEventListener('click', () => {
+        const targetIndex = thumbnail.dataset.index;
+        const targetSlide = document.querySelector(`.editor-slide[data-index="${targetIndex}"]:not(.slide-thumbnail .editor-slide)`);
+        if (targetSlide) {
+          targetSlide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          console.warn(`Слайд с id slide-${targetIndex} не найден`);
+        }
+      });
     });
+}
+
+export function saveStep() {
+  const currentState = JSON.parse(localStorage.getItem('slidesData'));
+  if (!currentState) return;
+  const steps = JSON.parse(localStorage.getItem('steps')) || {
+    past: [],
+    present: null,
+    future: []
+  };
+
+  if (steps.present) {
+    steps.past.push(steps.present);
+    if (steps.past.length > 5) {
+      steps.past.shift(); // храним только 2 шага
+    }
+  }
+
+  steps.present = currentState;
+  steps.future = [];
+
+  localStorage.setItem('steps', JSON.stringify(steps));
+}
+
+export function undoStep() {
+  console.log('clicked');
+  
+  const steps = JSON.parse(localStorage.getItem('steps'));
+  if (!steps || steps.past.length === 0) return;
+
+  steps.future.unshift(steps.present); // можно делать redo
+  if (steps.future.length > 5) steps.future.pop();
+
+  steps.present = steps.past.pop();
+
+  localStorage.setItem('steps', JSON.stringify(steps));
+  initJson(steps.present);
+  updateScale();
+  renderThumbnails();
+  CreateCropperImage();
+  saveSlidesToLocalStorage();
+  initDragAndDrop(".draggable", ".editor-slide-inner");
+  return steps.present;
+
+}
+
+export function redoStep() {
+  const steps = JSON.parse(localStorage.getItem('steps'));
+  if (!steps || steps.future.length === 0) return;
+
+  steps.past.push(steps.present);
+  if (steps.past.length > 5) steps.past.shift();
+
+  steps.present = steps.future.shift();
+
+  localStorage.setItem('steps', JSON.stringify(steps));
+  initJson(steps.present);
+  updateScale();
+  renderThumbnails();
+  initDragAndDrop(".draggable", ".editor-slide-inner");
+  saveSlidesToLocalStorage();
+  CreateCropperImage();
+  return steps.present;
+}
+
+export function attachEditableListeners() {
+  const editableElements = document.querySelectorAll('.editable');
+
+  editableElements.forEach(el => {
+    if (el.dataset.listenerAttached !== 'true') {
+      el.addEventListener('blur', () => {
+        console.log('blur -> saveStep');
+        saveStep();
+      });
+      el.dataset.listenerAttached = 'true';
+    }
   });
 }
 
@@ -912,11 +994,27 @@ document.addEventListener("DOMContentLoaded",async () => {
   }
   const urlParams = new URLSearchParams(window.location.search);
   const token = urlParams.get('token');
-    const saveSlide = document.querySelector(".action.save")
-    saveSlide.addEventListener('click' , ()=>{
-      saveSlidesToLocalStorage()
-      const currentData = JSON.parse(localStorage.getItem('slidesData')) 
-      savePresentation(currentData , token)
-    })
-    updateScale()
+  const saveSlide = document.querySelector(".action.save")
+  const undoBtn = document.querySelector(".step-back");
+  const undoFwd = document.querySelector(".step-forward");
+  undoBtn.addEventListener("click", () => {
+    undoStep();
+  });
+  undoFwd.addEventListener("click", () => {
+    redoStep();
+  });
+
+  document.addEventListener('mouseup', function (e) {
+    if (e.target.closest('.slide-thumbnail')) {
+      return;
+    }
+    renderThumbnails();
+    updateScale();
+  });
+  saveSlide.addEventListener('click' , ()=>{
+    saveSlidesToLocalStorage()
+    const currentData = JSON.parse(localStorage.getItem('slidesData')) 
+    savePresentation(currentData , token)
+  })
+  updateScale()
 });

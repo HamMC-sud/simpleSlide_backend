@@ -172,12 +172,12 @@
 
   .step-back {
     height: 17px;
-
+    cursor: pointer;
   }
 
   .step-forward {
     height: 17px;
-
+    cursor: pointer;
   }
 
   .header-actions {

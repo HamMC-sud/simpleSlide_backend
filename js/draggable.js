@@ -1,3 +1,4 @@
+import { saveStep } from "./utils.js";
 
 export function initThumbnailsDraggable() {
   const thumbnails = document.getElementById('slide-thumbnails');
@@ -28,6 +29,7 @@ export function initThumbnailsDraggable() {
         const idLabel = thumbnail.querySelector('.thumbnail-id');
         if (idLabel) idLabel.textContent = i + 1;
       });
+      saveStep();
     },
   });
 }
