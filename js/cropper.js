@@ -9,57 +9,99 @@ const cropperImg = document.querySelector("#cropper-image");
 const cropBtn = document.querySelector("#crop-confirm");
 const cropInner = document.querySelector("#cropper-modal-inner");
 const imgSizingRange = document.querySelector("#cropper-modal-inner input");
-imgSizingRange.value = 0;
+let initialZoomRange = getInitialZoom();
+imgSizingRange.value = initialZoomRange;
+
+imgSizingRange.addEventListener("input", () => {
+  if (!cropper || !activeImage) return;
+  const zoomLevel = initialZoomRange + parseFloat(imgSizingRange.value) / 20;
+  activeImage.dataset.zoom = zoomLevel;
+  cropper.zoomTo(zoomLevel);
+});
+
+function getInitialZoom() {
+  const w = window.innerWidth;
+  if (w >= 1920) return 0.7;
+  if (w >= 1366) return 0.5;
+  return 0.37;
+}
+
 export function CreateCropperImage() {
   const contentImages = document.querySelectorAll(".content-image");
-  
+
   if (contentImages.length === 0) {
     console.warn("No .content-image elements found");
     return;
   }
-  
+
   contentImages.forEach((img) => {
     if (img.classList.contains("landscape")) return;
-    img.addEventListener("mouseenter", () => {
+    img.addEventListener("mouseenter", (e) => {
       activeImage = img;
+      activeImage.style.transition = "filter 0.05s ease";
+      activeImage.style.filter = "blur(8px)";
+
+
+      const existing = document.querySelector('#radix-cropper-dialog');
+      if (existing) existing.remove();
+
       const rect = img.getBoundingClientRect();
-      const dialogHeight = container.offsetHeight;
-      container.style.position = "fixed";
-      container.style.left = `${rect.left + rect.width / 2}px`;
-      container.style.transform = "translateX(-50%)";
-      container.style.top = `${rect.top + rect.height / 2}px`;
-      container.style.zIndex = 100;
 
-      container.style.top = `${rect.top - dialogHeight - 30}px`;
-      img.style.filter = "blur(10px)";
-      img.style.zIndex = 150;
-      container.style.display = "flex";
+      const dialog = document.createElement('div');
+      dialog.id = 'radix-cropper-dialog';
+      dialog.display = 'flex';
+      dialog.style.position = 'absolute';
+      dialog.style.left = `${rect.left - 20}px`;
+      dialog.style.top = `${rect.top - 20}px`;
+      dialog.style.width = `${rect.width + 40}px`;
+      dialog.style.height = `40px`;
+      dialog.style.zIndex = 1000;
+      dialog.innerHTML = `
+      <button>Заменить</button>
+      <button>Обрезать</button>
+      `;
 
+      document.body.appendChild(dialog);
 
-      img.addEventListener("mouseleave", () => {
-        container.style.display = "none";
-        img.style.filter = "blur(0px)";
+      const crop = dialog.querySelector("button:nth-child(2)");
+      img.addEventListener("mouseleave", (e) => {
+        const related = e.relatedTarget;
+      activeImage.style.transition = "filter 0.05s ease";
+
+        activeImage.style.filter = "none";
+        if (!dialog.contains(related)) {
+          if (dialog.parentNode) dialog.remove();
+          window.removeEventListener('scroll', removeDialog);
+          document.removeEventListener('click', clickOutside);
+        }
+      });
+
+      const removeDialog = () => {
+        if (dialog.parentNode) dialog.remove();
+        window.removeEventListener('scroll', removeDialog);
+        document.removeEventListener('click', clickOutside);
+      };
+      const clickOutside = (e) => {
+        if (e.target !== img && !dialog.contains(e.target)) {
+          removeDialog();
+        }
+      };
+      const mainCont = document.getElementById("main-slides");
+      mainCont.addEventListener('scroll', removeDialog, { passive: true });
+      document.addEventListener('click', clickOutside);
+
+      crop.addEventListener("click", () => {
+        if (!activeImage) return;
+        activeImage.style.opacity = 0;
+        const rect = activeImage.getBoundingClientRect();
+        const { x, y, width, height } = rect;
+        centerModal(x, y, width, height);
+        showModal();
+        removeDialog()
       });
     });
   });
-  container.addEventListener("mouseenter", () => {
-    container.style.display = "flex";
-    activeImage.style.filter = "blur(10px)";
-  });
 
-  container.addEventListener("mouseleave", () => {
-    container.style.display = "none";
-    activeImage.style.filter = "blur(0px)";
-  });
-
-  buttons[1].addEventListener("click", () => {
-    if (!activeImage) return;
-    activeImage.style.opacity = 0;
-    const rect = activeImage.getBoundingClientRect();
-    const { x, y, width, height } = rect;
-    centerModal(x, y, width, height);
-    showModal();
-  });
   cropBtn.addEventListener("click", () => {
     if (!cropper || !activeImage) return;
 
@@ -72,18 +114,17 @@ export function CreateCropperImage() {
       maxHeight: 1000,
       transform:"scale(0.95)"
     });
+
     const whiteCanvas = document.createElement("canvas");
     whiteCanvas.width = rawCanvas.width;
     whiteCanvas.height = rawCanvas.height;
-    whiteCanvas.transform = rawCanvas.transform;
 
     const ctx = whiteCanvas.getContext("2d");
-    ctx.fillStyle = "#ffffff"; 
-    ctx.fillRect(0, 0, whiteCanvas.width, whiteCanvas.height ,whiteCanvas.transform);
-
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, whiteCanvas.width, whiteCanvas.height);
     ctx.drawImage(rawCanvas, 0, 0);
 
-    const newSrc = whiteCanvas.toDataURL("image/jpeg", 0.7);
+    const newSrc = whiteCanvas.toDataURL("image/jpeg", initialZoomRange);
 
     activeImage.src = newSrc;
 
@@ -127,66 +168,31 @@ function centerModal(x, y, width, height) {
 }
 
 function showModal() {
+  let zoom = parseFloat(activeImage.dataset.zoom || initialZoomRange);
+  if (zoom <= 0) zoom = initialZoomRange;
+
   cropperImg.onload = () => {
     if (cropper) cropper.destroy();
+
     cropper = new Cropper(cropperImg, {
       cropBoxMovable: false,
       cropBoxResizable: false,
       background: false,
       responsive: false,
       autoCrop: true,
-      autoCropArea: 2,
+      autoCropArea: 1,
       dragMode: "move",
       zoomOnWheel: false,
       zoomOnTouch: false,
       ready() {
-        const cropBox = cropper.cropBox;
-        const viewBox = cropper.viewBox;
-        const faceBox = cropper.face;
-        const img = viewBox.querySelector("img");
-
-        cropBox.style.transform = "none";
-        cropBox.style.height = "100%";
-
-        if (img) {
-          Object.assign(img.style, {
-            transform: "none",
-            background: "#ffffff",
-          });
-        }
-
-        const images = cropper.viewBox.querySelectorAll("img");
-        images.forEach((img, index) => {
-          if (index === 0) {
-            Object.assign(img.style, {
-              opacity: 0,
-            });
-
-            const observer = new MutationObserver(() => {
-              img.style.transform = "translate(0px, 0px)";
-            });
-
-            observer.observe(img, {
-              attributes: true,
-              attributeFilter: ["style"],
-            });
-          } else {
-            img.style.display = "none";
-          }
-          imgSizingRange.value = 5,5
-          imgSizingRange.addEventListener("input", () => {
-            if (!cropper) return;
-            const zoomLevel = parseFloat(imgSizingRange.value);
-            if(img.index == 0){
-              cropper.zoomTo(0.5 + zoomLevel * 0.05);
-            }else{
-              cropper.zoomTo(0.3 + (zoomLevel-3) * 0.05);
-            }
-          });
-        });
+        cropper.zoomTo(initialZoomRange);
+        setTimeout(() => {
+          cropper.zoomTo(zoom);
+          imgSizingRange.value = (zoom - 0.7) * 20;
+        }, 0);
+        // imgSizingRange.value = (zoom - 0.7) * 20;
       },
     });
-
   };
 
   cropperImg.src = activeImage.dataset.originalSrc || activeImage.src;
