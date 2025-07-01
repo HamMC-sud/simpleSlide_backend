@@ -446,8 +446,6 @@ export async function loadSlidesAndGenerate(slideData) {
 
 
 export async function takeFirstSlideScreenshot() {
-  console.log("Taking screenshot of the first slide...");
-
   const firstSlide = document.querySelector("#main-slides .editor-slide-scaler");
   if (!firstSlide) {
     console.warn("First slide not found");

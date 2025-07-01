@@ -1,9 +1,8 @@
-import { renderThumbnails, updateScale } from "./utils.js";
+import { renderThumbnails, updateScale, uploadPhoto } from "./utils.js";
 let cropper = null;
 let activeImage = null;
+let maxHeight = 0
 
-const container = document.querySelector("#radix-cropper-dialog");
-const buttons = document.querySelectorAll("#radix-cropper-dialog button");
 const modal = document.querySelector("#cropper-modal");
 const cropperImg = document.querySelector("#cropper-image");
 const cropBtn = document.querySelector("#crop-confirm");
@@ -11,6 +10,8 @@ const cropInner = document.querySelector("#cropper-modal-inner");
 const imgSizingRange = document.querySelector("#cropper-modal-inner input");
 let initialZoomRange = getInitialZoom();
 imgSizingRange.value = initialZoomRange;
+const urlParams = new URLSearchParams(window.location.search);
+const token = urlParams.get('token');
 
 imgSizingRange.addEventListener("input", () => {
   if (!cropper || !activeImage) return;
@@ -40,8 +41,8 @@ export function CreateCropperImage() {
       activeImage = img;
       activeImage.style.transition = "filter 0.05s ease";
       activeImage.style.filter = "blur(8px)";
-
-
+      maxHeight = img.offsetHeight;
+      
       const existing = document.querySelector('#radix-cropper-dialog');
       if (existing) existing.remove();
 
@@ -75,6 +76,51 @@ export function CreateCropperImage() {
           document.removeEventListener('click', clickOutside);
         }
       });
+
+      const replace = dialog.querySelector("button:nth-child(1)");
+      replace.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = "image/*";
+        input.style.display = "none";
+      
+        input.addEventListener("change", async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+      
+          // Update active image immediately for preview using local URL:
+          activeImage.style.opacity = 1;
+          activeImage.dataset.originalSrc = activeImage.src;
+          activeImage.dataset.zoom = initialZoomRange;
+          const slideElement = activeImage.closest('.editor-slide');
+          const yourSlideId = slideElement ? slideElement.dataset.index : null;
+          // activeImage.onload = () => {
+          //   URL.revokeObjectURL(activeImage.src);  
+          // };
+          try {
+
+            const newUrl = await uploadPhoto(file, token, yourSlideId, activeImage.src);
+            if (newUrl) {
+              activeImage.src = newUrl;
+              activeImage.dataset.originalSrc = newUrl;
+              activeImage.style.height = `${ maxHeight }px`;
+              activeImage.style.width = `auto`;
+              activeImage.style.overflow= "hidden";
+            }else{
+              console.warn("none newUrl returned from uploadPhoto");
+            }
+
+          } catch (err) {
+            console.error('Upload failed', err);
+          }
+        });
+      
+        document.body.appendChild(input);
+        input.click();
+        removeDialog();
+      });
+
 
       const removeDialog = () => {
         if (dialog.parentNode) dialog.remove();
