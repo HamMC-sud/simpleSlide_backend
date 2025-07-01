@@ -395,9 +395,11 @@ export async function generatePptxFromSlides(slidesData) {
 
 export async function loadSlidesAndGenerate(slideData) {
   const slideScalers = document.querySelectorAll("#main-slides .editor-slide-scaler");
-  if (slideScalers.length !== slideData.length) {
+  if (!slideData || !Array.isArray(slideData)) {
+    console.warn("slideData is missing or not an array");
     return;
   }
+  if (slideScalers.length !== slideData.length) return;
 
   try {
     await Promise.all(
@@ -411,7 +413,7 @@ export async function loadSlidesAndGenerate(slideData) {
           try {
             slideData[i].background = await convertImageToBase64(url);
           } catch (err) {
-            console.warn(`Failed to convert background image: ${url}`, err);
+            console.warn(`Background conversion failed: ${url}`, err);
             slideData[i].background = url;
           }
           const contentImage = div.querySelector(".content-image");
@@ -421,15 +423,14 @@ export async function loadSlidesAndGenerate(slideData) {
         }
       })
     );
-
+    
 
     for (const slide of slideData) {
-      if (slide.image && slide.image.src) {
-        let url = slide.image.src;
+      if (slide.image?.src) {
         try {
-          slide.image.src = await convertImageToBase64(url);
+          slide.image.src = await convertImageToBase64(slide.image.src);
         } catch (err) {
-          console.warn(`Failed to convert image: ${url}`, err);
+          console.warn(`Image conversion failed: ${slide.image.src}`, err);
           slide.image.src = null;
         }
       }
@@ -437,8 +438,31 @@ export async function loadSlidesAndGenerate(slideData) {
 
     await generatePptxFromSlides(slideData);
   } catch (error) {
-    console.error("Error generating presentation:", error);
+    console.error("Error generating PPTX:", error);
   } finally {
-    loader.classList.add("hidden")
+    loader.classList.add("hidden");
   }
+}
+
+
+export async function takeFirstSlideScreenshot() {
+  console.log("Taking screenshot of the first slide...");
+
+  const firstSlide = document.querySelector("#main-slides .editor-slide-scaler");
+  if (!firstSlide) {
+    console.warn("First slide not found");
+    return null;
+  }
+
+  const canvas = await html2canvas(firstSlide, {
+    backgroundColor: true,
+    useCORS: true,
+    scale: 2,
+  });
+
+  return new Promise((resolve) => {
+    canvas.toBlob((blob) => {
+      resolve(blob);
+    }, "image/png", 0.95);
+  });
 }
