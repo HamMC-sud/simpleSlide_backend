@@ -1,10 +1,12 @@
 import { CreateCropperImage } from './cropper.js';
 import { initThumbnails } from './main.js';
-import { generatePptxFromSlides, loadSlidesAndGenerate } from './pptxgenjs.js';
+import { loadSlidesAndGenerate, takeFirstSlideScreenshot } from './pptxgenjs.js';
 import { initTemplateOne, initTemplateTwo, initJson } from './templates.js';
 const baseWidth = 1510;
 const baseHeight = 849;
 const getDownloadModalBtn = document.querySelector(".download")
+const urlParams = new URLSearchParams(window.location.search);
+const token = urlParams.get('token');
 let slidesData = []
 export async function getPresentation(token) {
   try {
@@ -49,28 +51,35 @@ export async function getPresentation(token) {
     return null;
   }
 }
-export function savePresentation(slidesData , token) {
-  
-  fetch('https://testslide.ru/redactor/presentation.php', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      action: 'savePresentation',
-      token: `${token}`,
-      slides: slidesData
-    })
-  })
-  .then(response => response.json())
-  .then(data => {
-    
-  })
-  .catch(error => {
-    console.error('Ошибка при отправке:', error);
-  });
-}
 
+export async function savePresentation(slidesData, token) {  
+  const screenshotBlob = await takeFirstSlideScreenshot();
+  
+  if (!screenshotBlob) {
+    console.warn("Screenshot is missing, aborting save.");
+    return;
+  }
+  
+  const formData = new FormData();
+  console.log(slidesData, "Slides data to save");
+  
+  formData.append("action", "savePresentation");
+  formData.append("token", token);
+  formData.append("data", JSON.stringify(slidesData));
+  formData.append("file", screenshotBlob, token + ".png");
+
+  try {
+    const response = await fetch("https://testslide.ru/redactor/presentation.php", {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await response.json();
+    console.log("Server response:", data);
+  } catch (error) {
+    console.error("Ошибка при отправке:", error);
+  }
+}
 
 export function updateScale() {
   const slides = document.querySelectorAll('.editor-slide');
@@ -998,8 +1007,6 @@ document.addEventListener("DOMContentLoaded",async () => {
     window.visualViewport.addEventListener('resize', fixIosKeyboard);
     window.visualViewport.addEventListener('scroll', fixIosKeyboard);
   }
-  const urlParams = new URLSearchParams(window.location.search);
-  const token = urlParams.get('token');
   const saveSlide = document.querySelector(".action.save")
   const undoBtn = document.querySelector(".step-back");
   const undoFwd = document.querySelector(".step-forward");
@@ -1018,8 +1025,10 @@ document.addEventListener("DOMContentLoaded",async () => {
     updateScale();
   });
   saveSlide.addEventListener('click' , ()=>{
+    console.log("currentData");
     saveSlidesToLocalStorage()
     const currentData = JSON.parse(localStorage.getItem('slidesData')) 
+    
     savePresentation(currentData , token)
   })
   updateScale()
