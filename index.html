@@ -347,17 +347,29 @@
           </div>
         </div>
       </div>
-       <div id="cropper-modal">
-       <div id="cropper-modal-inner">
-         <img id="cropper-image" src="" alt="Cropper Image" />
-         <div class="croppingDetails">
-           <input type="range" min="0" max="100">
-           <button id="crop-confirm">Сохранить</button>  
-         </div>
-       </div>
-     </div>
-    </div>
-  </div>
+      <div class="cropper-wrapper"> 
+        <div class="cropper-box">
+          <div class="cropper-grid">
+            <div class="horizontal-line"></div>
+            <div class="horizontal-line"></div>
+            <div class="vertical-line"></div>
+            <div class="vertical-line"></div>
+          </div>
+        </div>       
+        <div class="cropper-controls">
+        <div class="slider-container">
+          <div class="slider-track">
+                <div class="slider-fill"></div>
+          </div>
+              <div class="slider-thumb" role="slider" aria-valuemin="0.5" aria-valuemax="2" aria-valuenow="1"></div>
+            </div>
+            <button class="save-button">
+              Сохранить
+            </button>
+          </div>
+          </div> 
+        </div>
+      </div>
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>

@@ -168,16 +168,17 @@
     display: flex;
     gap: 10px;
     align-items: center;
+    color: grey;
   }
 
   .step-back {
     height: 17px;
-    cursor: pointer;
+    cursor: not-allowed;
   }
 
   .step-forward {
     height: 17px;
-    cursor: pointer;
+    cursor: not-allowed;
   }
 
   .header-actions {
@@ -331,7 +332,6 @@
   .editor-slide-scaler {
     aspect-ratio: 1510 / 849;
     position: relative;
-    overflow: hidden;
     width: 100%;
     height: 100%;
     background-size: contain;
@@ -346,10 +346,6 @@
     transform: scale(var(--scale, 1));
     position: relative;
   }
-
-  /* .editor-slide-inner * {
-    position: absolute;
-  } */
 
   .slide-actions {
     padding: 15px;
@@ -389,6 +385,57 @@
     overflow: hidden;
     border-radius: 20px;
   }
+  .image-wrapper {
+    box-sizing: border-box;
+    position: absolute;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    z-index: 2;
+    align-items: center;
+  }
+  
+  .image-wrapper.portrait {
+    width: 420px;
+    height: 750px;
+    top: 50px;
+  }
+  
+  .image-wrapper.portrait.left {
+    left: 1065px;
+  }
+  
+  .image-wrapper.portrait.right {
+    left: 60px;
+  }
+  
+  .image-wrapper.classic {
+    width: 585px;
+    height: 750px;
+  }
+  
+  .image-wrapper.classic.left {
+    top: 63px;
+    left: 55px;
+  }
+  
+  .image-wrapper.classic.right {
+    top: 60px;
+    left: 869px;
+  }
+  
+  .image-wrapper.title_slide {
+    width: 600px;
+    height: 600px;
+    top: 60px;
+    left: 850px;
+  }
+  
+  .image-wrapper.landscape {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
 
   .content-image {
     position: absolute;
@@ -399,7 +446,15 @@
   .landscape .content-image{
     width: 100%;
     height: 100%;
-    z-index: 0;
+    z-index: -1;
+  }
+  .landscape.left{
+    position: absolute;
+    left: 0px !important;
+    top: 0px !important;
+    width: 900px;
+    z-index: -1;
+    height: 849px;
   }
 
   .slide-text {
@@ -412,8 +467,9 @@
     width: 100%;
   }
 
-  .slide-data {
+  .landscape .slide-data {
     position: relative;
+    z-index: 2;
   }
 
   .draggable {
@@ -442,10 +498,6 @@
   }
   [contenteditable="true"]:focus {
     outline: 2px solid  #60a5fa;
-  }
-
-  .image {
-    position: absolute;
   }
 
   .for-slides{
