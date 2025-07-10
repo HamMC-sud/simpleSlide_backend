@@ -1096,9 +1096,13 @@ document.addEventListener("DOMContentLoaded",async () => {
   });
   if (/iP(ad|hone|od)/.test(navigator.userAgent) && window.visualViewport) {
     const actions = document.querySelector('.actions-holder');
+    let keyboardOpen = false;
+  
     const fixIosKeyboard = () => {
       const bottomOffset = window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop;
+  
       if (bottomOffset > 150) {
+        keyboardOpen = true;
         actions.style.position = 'absolute';
         actions.style.bottom = `${bottomOffset}px`;
       } else {
@@ -1106,9 +1110,24 @@ document.addEventListener("DOMContentLoaded",async () => {
         actions.style.bottom = '0';
       }
     };
+    const resetLayout = () => {
+      if (keyboardOpen) {
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          actions.style.position = 'fixed';
+          actions.style.bottom = '0';
+          keyboardOpen = false;
+        }, 300); 
+      }
+    };
+  
     window.visualViewport.addEventListener('resize', fixIosKeyboard);
     window.visualViewport.addEventListener('scroll', fixIosKeyboard);
+  
+    // Listen for input blur
+    document.addEventListener('focusout', resetLayout);
   }
+  
   const undoBtn = document.querySelector(".step-back");
   const undoFwd = document.querySelector(".step-forward");
   undoBtn.addEventListener("click", () => {
