@@ -1118,26 +1118,39 @@ document.addEventListener("DOMContentLoaded",async () => {
         }
       }, 50);
     };
+  
     const resetLayout = () => {
       if (keyboardOpen) {
         setTimeout(() => {
-          window.scrollTo(0, scrollYBeforeKeyboard);
-          actions.style.position = 'fixed';
-          actions.style.bottom = '0';
-          keyboardOpen = false;
+          // ✅ Safari fix: force repaint so scrollTo works
+          document.body.style.transform = 'translateY(0px)';
+          setTimeout(() => {
+            window.scrollTo(0, scrollYBeforeKeyboard);
+            actions.style.position = 'fixed';
+            actions.style.bottom = '0';
+            keyboardOpen = false;
+            document.body.style.transform = ''; // clean up
+          }, 0);
         }, 300);
       }
     };
-
+  
     window.visualViewport.addEventListener('resize', fixIosKeyboard);
     window.visualViewport.addEventListener('scroll', fixIosKeyboard);
+  
+    document.addEventListener('focusin', () => {
+      scrollYBeforeKeyboard = window.scrollY;
+    });
+  
     document.addEventListener('focusout', resetLayout);
+  
     document.addEventListener('touchstart', () => {
       if (keyboardOpen) {
         resetLayout();
       }
     });
   }
+  
   
   const undoBtn = document.querySelector(".step-back");
   const undoFwd = document.querySelector(".step-forward");
