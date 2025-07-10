@@ -8,6 +8,8 @@ const getDownloadModalBtn = document.querySelector(".download")
 const urlParams = new URLSearchParams(window.location.search);
 const token = urlParams.get('token');
 let slidesData = []
+const succesAllert = document.querySelector(".saved-alert")
+const saveSlide = document.querySelector(".action.save")
 export async function getPresentation(token) {
   try {
     const response = await fetch(`https://testslide.ru/redactor/presentation.php?action=getPresentation&token=${token}`, {
@@ -947,6 +949,7 @@ export function saveStep() {
 
   if (steps.present) {
     steps.past.push(steps.present);
+    saveSlide.style.display = "flex"
     if (steps.past.length > 5) {
       steps.past.shift(); // храним только 2 шага
     }
@@ -1038,6 +1041,9 @@ document.addEventListener("DOMContentLoaded",async () => {
       loader.classList.remove("hidden")
       const localData = JSON.parse(localStorage.getItem('slidesData') || '{}');
       arrOfTemplate[i](localData);
+      saveSlidesToLocalStorage()
+      let newlocal = JSON.parse(localStorage.getItem("slidesData"))
+      initJson(newlocal)
       designModalInner.classList.add("designhidden");
       setTimeout(() => {
         designModal.classList.add("hidden");
@@ -1103,7 +1109,6 @@ document.addEventListener("DOMContentLoaded",async () => {
     window.visualViewport.addEventListener('resize', fixIosKeyboard);
     window.visualViewport.addEventListener('scroll', fixIosKeyboard);
   }
-  const saveSlide = document.querySelector(".action.save")
   const undoBtn = document.querySelector(".step-back");
   const undoFwd = document.querySelector(".step-forward");
   undoBtn.addEventListener("click", () => {
@@ -1121,9 +1126,16 @@ document.addEventListener("DOMContentLoaded",async () => {
     updateScale();
   });
   saveSlide.addEventListener('click' , ()=>{
+    loader.classList.remove("hidden");
     saveSlidesToLocalStorage()
     const currentData = JSON.parse(localStorage.getItem('slidesData')) 
     savePresentation(currentData , token)
+    saveSlide.style.display = "none"
+    loader.classList.add("hidden");
+      succesAllert.classList.remove("hidden")
+    setTimeout(() => {
+      succesAllert.classList.add("hidden")
+    }, 2000);
   })
   updateScale()
 });

@@ -127,8 +127,7 @@ export function initJson(slidesData, type = "saved") {
 
   function applyStyles(el, obj , typeEl , image) {        
     if(typeEl == 'image'){      
-      if(image.w > image.h){
-        
+      if(image.w >= image.h){
         if ('h' in obj) el.style.height = obj.h + 'px' ;
         el.style.width = "auto"
       }else{
@@ -137,7 +136,6 @@ export function initJson(slidesData, type = "saved") {
       }
       if ('scaleofImage' in image) {
         el.style.transformOrigin = 'top left';
-        console.log('scale= ' ,image.scaleofImage);
         el.style.transform = `scale(${image.scaleofImage})`;
       }
       if ('x' in obj) el.style.left = image.x + 'px';

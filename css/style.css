@@ -622,21 +622,6 @@
     font-size: 1rem;
   }
 
-
-  .loader-container {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    pointer-events: none;
-    opacity: 0; /* visible during loading */
-  }
-
-  .loader-icon {
-    animation: spin 1s linear infinite;
-    stroke: #f8fafc;
-  }
-
   .action-draggable{
     padding: 10px;
     display: none;
@@ -1110,12 +1095,28 @@
     display: grid;
     place-items: center;
     pointer-events: none;
-    opacity: 0; /* visible during loading */
+    opacity: 0;
   }
 
   .loader-icon {
     animation: spin 1s linear infinite;
     stroke: #f8fafc;
+  }
+
+  .saved-alert {
+    position: absolute;
+    right: 30px;
+    width: 200px;
+    height: 50px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+  }
+  .saved-alert svg{
+    width: 15px;
+    height: 15px;
   }
 
 
@@ -1134,7 +1135,7 @@
     display: none;
   }
   .save{
-    display: flex;
+    display: none;
   }
   
   @keyframes spin {
