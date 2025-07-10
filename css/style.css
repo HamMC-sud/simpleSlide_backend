@@ -1087,6 +1087,9 @@
     line-height: 1;
     font-size: 1rem;
   }
+  .save{
+    display: none;
+  }
 
 
   .loader-container {
@@ -1113,6 +1116,7 @@
     justify-content: center;
     align-items: center;
     gap: 5px;
+    background-color: white;
   }
   .saved-alert svg{
     width: 15px;
@@ -1132,9 +1136,6 @@
     right: 0;
   }
   .Mobile{
-    display: none;
-  }
-  .save{
     display: none;
   }
   
