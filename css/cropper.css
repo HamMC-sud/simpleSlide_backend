@@ -1,101 +1,152 @@
-#cropper-modal {
-  display: none; /* hidden by default */
-  position: fixed;
-  top: 0;
-  left: 0;
+.cropper-wrapper {
+  position: absolute;
   width: 100vw;
   height: 100vh;
-  background: rgba(255, 255, 255, 0.055);
-  z-index: 1000;
-}
-
-#cropper-modal > div {
-  background: #ffffff00;
-  padding: 16px;
-  border-radius: 8px; 
-  display: flex;
-  flex-direction: column-reverse;
-}
-
-#cropper-modal-inner{
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-}
-.cropper-container {
-  overflow: visible !important; /* allow image to overflow outside crop box */
-}
-
-.cropper-canvas {
-  overflow: visible !important;
-}
-
-.cropper-crop-box{
-  resize: none;
-  width: 100% !important;
-  display: flex;
+  transform: scale(1);
+  background-color: #00000050;
+  z-index: 1111;
+  display: none;
   justify-content: center;
   align-items: center;
+  clip-path: polygon(0% 0%, 0% 100%, 938.734px 100%, 938.734px 168.656px, 1456.05px 168.656px, 1456.05px 776.938px, 938.734px 776.938px, 938.734px 100%, 100% 100%, 100% 0%);
 }
 
-.cropper-drag-box{
-  border: 10px solid rgb(0, 0, 0);
-}
-
-#cropper-image {
-  max-width: 100%;
-  max-height: 70vh;
-  display: block;
-  border-radius: 4px;
-  margin-bottom: 12px;
-}
-
-.croppingDetails{
-  width: 100%;
-  height: 50px;
+.cropper-box {
+  width: 394px;
+  height: 463px;
+  border: 2px solid black;
+  z-index: 20;
   position: absolute;
-  top: -40px;
+}
+
+.cropper-grid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.horizontal-line,
+.vertical-line {
+  background-color: rgb(255, 255, 255);
+  opacity: 0.2;
+}
+
+.horizontal-line {
+  height: 1px;
+  width: 100%;
+  margin: 33% 0;
+}
+
+.vertical-line {
+  width: 1px;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 33%;
+}
+
+.vertical-line:last-child {
+  left: 66%;
+}
+
+.cropper-controls {
+  position: absolute;
+  left: 709px;
+  top: 96px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  min-width: 450px ;
+}
+
+.slider-container {
   display: flex;
   align-items: center;
-  background-color: white;
-  box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.445);
-  border-radius: 10px ;
-  border: none;
-}
-.croppingDetails>input{
-  width: 70%;
-  border: 1px solid red !important;
+  width: 240px;
+  min-width: 200px;
+  position: relative;
 }
 
-#crop-confirm,
-#crop-cancel {
-  cursor: pointer;
-  padding: 8px 16px;
-  margin: 0 8px;
-  border: none;
-  border-radius: 4px;
-  font-size: 14px;
+.slider-track {
+  flex-grow: 1;
+  height: 6px;
+  background-color: #eee;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.slider-fill {
+  height: 100%;
+  width: 0%;
+  background-color: #1e88e5;
   position: absolute;
-  right: 0;
+  left: 0;
 }
 
-#crop-confirm {
+.slider-thumb {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: white;
+  border: 2px solid #1e88e5;
+  cursor: pointer;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background-color: #ccc;
+}
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-button:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  stroke: #000;
+  fill: none;
+  stroke-width: 2;
+}
+
+.save-button {
+  background-color: #1e88e5;
   color: white;
-  background-color: #60a5fa;
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-#crop-cancel {
-  background-color: #f44336;
-  color: white;
+.save-button:hover {
+  background-color: #1565c0;
 }
-
-/* Buttons container */
-.cropWrapper{
+.button-group{
   display: flex;
   justify-content: flex-end;
-  position: absolute;
   top: 0px;
 }
 
@@ -119,32 +170,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: 0.23s;
+  transition: 0.23s ease;
   border: none;
   font-size: 14px;
+  height: 100%;
   gap: 5px;
 }
 #radix-cropper-dialog button:hover{
   background-color: #c9c9c9;
   border-radius: 10px;
 }
-
-.cropper-container {
-  overflow: visible !important;
-  overflow: visible !important;
-  width: 100% !important;
-  height: 100% !important;
-
-}
-.cropper-face.cropper-move{
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.left{
-  width: unset !important;
-}
-
 
 
 @media screen and (max-width:768px){

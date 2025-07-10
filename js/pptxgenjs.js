@@ -208,23 +208,71 @@ export async function generatePptxFromSlides(slidesData) {
         let imgBase64 = slide.image.src.startsWith("data:")
           ? slide.image.src
           : await convertImageToBase64(slide.image.src);
-
-        if(slide.style !== "landscape") {
-          pptSlide.addImage({
-            data: imgBase64,
-            x: pxToIn(slide.image.x < 800 ? slide.image.x : slide.image.x - 25),
-            y: pxToIn(slide.image.y),
-            w: pxToIn(slide.image.w - 20),
-            h: pxToIn(slide.image.h - 20),
-            fill: { color: "transparent" },
-          });
-        }else if (slide.style === "landscape") {
-          imgBase64 = await applyImageOpacity(imgBase64, 0.8);
-        
-          const imageClassList = slide.imageClasses || []; 
-
-          if (imageClassList.includes("bottom")) {
+    
+        if (slide.style !== "landscape") {
+            const div = document.querySelectorAll("#main-slides .editor-slide-scaler")[slidesData.indexOf(slide)];
+            const wrapper = div.querySelector(".image-wrapper");
+            const img = wrapper?.querySelector("img");
+          
+            if (img && wrapper) {
+              const wrapperRect = wrapper.getBoundingClientRect();
+              const imgRect = img.getBoundingClientRect();
+          
+              const cropLeft = wrapperRect.left - imgRect.left;
+              const cropTop = wrapperRect.top - imgRect.top;
+              const cropWidth = Math.min(wrapperRect.width, imgRect.width - cropLeft);
+              const cropHeight = Math.min(wrapperRect.height, imgRect.height - cropTop);
+          
+              const imageElement = new Image();
+              imageElement.src = imgBase64;
+          
+              await new Promise((resolve) => (imageElement.onload = resolve));
+          
+              const scaleX = imageElement.width / imgRect.width;
+              const scaleY = imageElement.height / imgRect.height;
+          
+              const canvas = document.createElement("canvas");
+              canvas.width = cropWidth * scaleX;
+              canvas.height = cropHeight * scaleY;
+              const ctx = canvas.getContext("2d");
+          
+              ctx.drawImage(
+                imageElement,
+                cropLeft * scaleX, cropTop * scaleY,  // Source crop start
+                cropWidth * scaleX, cropHeight * scaleY,  // Source crop size
+                0, 0,
+                canvas.width, canvas.height  // Destination canvas size
+              );
+          
+              const croppedBase64 = canvas.toDataURL("image/png");
+          
+              // Export cropped image at wrapper position
+              if(slide.img_wrapper.x > 800){
+                pptSlide.addImage({
+                  data: croppedBase64,
+                  x: pxToIn(slide.img_wrapper.x)-0.25,
+                  y: pxToIn(slide.img_wrapper.y),
+                  w: pxToIn(slide.img_wrapper.w)-0.2,
+                  h: pxToIn(slide.img_wrapper.h)-0.2,
+                  fill: { color: "transparent" },
+                });
+              }else{
+                pptSlide.addImage({
+                  data: croppedBase64,
+                  x: pxToIn(slide.img_wrapper.x),
+                  y: pxToIn(slide.img_wrapper.y),
+                  w: pxToIn(slide.img_wrapper.w)-0.2,
+                  h: pxToIn(slide.img_wrapper.h)-0.2,
+                  fill: { color: "transparent" },
+                });
+              }
             
+          }
+        } else if (slide.style === "landscape") {
+          imgBase64 = await applyImageOpacity(imgBase64, 0.8);
+          const imageClassList = slide.imageClasses || [];
+    
+          if (imageClassList.includes("bottom")) {
             pptSlide.addImage({
               data: imgBase64,
               x: pxToIn(slide.image.x),
@@ -233,13 +281,13 @@ export async function generatePptxFromSlides(slidesData) {
               h: "53%",
               fill: { color: "transparent" },
             });
-          } else if (imageClassList.includes("left")) { 
+          } else if (imageClassList.includes("left")) {
             pptSlide.addImage({
               data: imgBase64,
               x: pxToIn(slide.image.x),
               y: pxToIn(slide.image.y),
               w: "60%",
-              h: pxToIn(slide.image.h),
+              h: pxToIn(slide.image.h)-0.2,
               fill: { color: "transparent" },
             });
           } else if (imageClassList.includes("threetext")) {
@@ -247,14 +295,12 @@ export async function generatePptxFromSlides(slidesData) {
               data: imgBase64,
               x: pxToIn(slide.image.x),
               y: pxToIn(slide.image.y),
-              w: pxToIn(slide.image.w),
+              w: pxToIn(slide.image.w)-0.3,
               h: "70%",
               fill: { color: "transparent" },
             });
           }
-          
         }
-        
       } catch (e) {
         console.warn("Failed to add slide image:", e);
       }
@@ -374,9 +420,12 @@ export async function generatePptxFromSlides(slidesData) {
       }
     }
   }
-  if(window.innerWidth < 769){
-    const blob = await pptx.write("blob");
-    const url = URL.createObjectURL(blob);
+  if (window.innerWidth < 769) {
+    const rawBlob = await pptx.write("blob");
+    const pptxBlob = new Blob([rawBlob], {
+      type: "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    });
+    const url = URL.createObjectURL(pptxBlob);
   
     setTimeout(() => {
       const a = document.createElement("a");
@@ -388,7 +437,7 @@ export async function generatePptxFromSlides(slidesData) {
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }, 100);
-  }else{
+  } else {
     await pptx.writeFile({ fileName: "presentation.pptx" });
   }
 }

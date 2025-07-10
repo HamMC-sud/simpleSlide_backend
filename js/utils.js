@@ -1,4 +1,4 @@
-import { CreateCropperImage } from './cropper.js';
+import { CreateCropperImage } from './cropping.js';
 import { initThumbnails } from './main.js';
 import { loadSlidesAndGenerate, takeFirstSlideScreenshot } from './pptxgenjs.js';
 import { initTemplateOne, initTemplateTwo, initJson } from './templates.js';
@@ -29,9 +29,15 @@ export async function getPresentation(token) {
     presentationTitle.textContent = data.title
 
     if (data.type === 'saved') {
-      initJson(slidesData , data.type);
+      initJson(slidesData);
     } else {
-      initTemplateOne(slidesData);
+      if (data.slag === 'templateOne') {
+        initTemplateOne(slidesData);
+        saveSlidesToLocalStorage()
+      } else if (data.slag === 'templateTwo') {
+        initTemplateTwo(slidesData);
+        saveSlidesToLocalStorage()
+      }
     }
     updateScale()
     initDragAndDrop(".draggable", ".editor-slide-inner");
@@ -61,7 +67,7 @@ export async function getPresentation(token) {
 // @returns {Promise<string|null>} - Возвращает новый URL изображения или null в случае ошибки
 export async function uploadPhoto(photo, token, slide_id, currentImageUrl) {
   const formData = new FormData();
-  formData.append('photo', photo);
+  formData.append('image', photo);
   formData.append('token', token);
   formData.append('slide_id', slide_id);
   formData.append('current_url', currentImageUrl);
@@ -146,7 +152,7 @@ export function renderAuthorHTML(authorArray) {
 
 export function initDragAndDrop(elementsSelector, containerSelector) {
   const containers = document.querySelectorAll(containerSelector);
-
+  
   containers.forEach(container => {
     if (!container) return;
 
@@ -660,6 +666,8 @@ export function extractSlideData(slide, index) {
   const innerSlide = slide.querySelector('.editor-slide-inner');
   let image_slide = '';
   let bg_slide = '';
+  let img_wrapper = {}
+  let newClassName = ''
   const imageRect = scaler.getBoundingClientRect();
 
   if (imageEl && scaler) {
@@ -669,7 +677,6 @@ export function extractSlideData(slide, index) {
       const bg = getComputedStyle(scaler).backgroundImage;
       const match = bg.match(/url\(["']?(.*?)["']?\)/);
       const src = match?.[1] || '';  
-
       bg_slide = {
         src,
         x: Math.round((imageRect.left - parentRect.left) / scale),
@@ -678,13 +685,16 @@ export function extractSlideData(slide, index) {
         h: Math.round(imageRect.height / scale),
       };
   }else{
+    const imageWrapper = slide.querySelector(".image-wrapper")
+      const wrapper = imageWrapper.getBoundingClientRect()
+      newClassName = imageWrapper.classList[1]
       const scaler = slide.querySelector('.editor-slide-scaler');
       const bgImage = getComputedStyle(scaler).backgroundImage;
       const match = bgImage.match(/url\(["']?(.*?)["']?\)/);
       
         if (match && match[1]) {
           
-          let src = match[1];
+          let src = match[1];    
           bg_slide = {
             src,
             x: Math.round((imageRect.left - parentRect.left) / scale),
@@ -692,6 +702,13 @@ export function extractSlideData(slide, index) {
             w: Math.round(imageRect.width / scale),
             h: Math.round(imageRect.height / scale),
           };
+          img_wrapper = {
+            x: Math.round((wrapper.left - parentRect.left) / scale),
+            y: Math.round((wrapper.top - parentRect.top) / scale),
+            w: Math.round(wrapper.width / scale),
+            h: Math.round(wrapper.height / scale),
+            attr:newClassName
+          }
         }   
     }
   }else{
@@ -713,19 +730,41 @@ export function extractSlideData(slide, index) {
       } 
     
   }
-
+  let scaleofImage = null
+  function getTransformValues(el) {
+      const style = window.getComputedStyle(el);
+      const transform = style.transform || 'none';
+      const matrix = new DOMMatrixReadOnly(transform);
+      scaleofImage = Math.hypot(matrix.a, matrix.b);
+    
+      const parent = el.parentElement;
+      const elRect = el.getBoundingClientRect();
+      const parentRect = parent.getBoundingClientRect();
+    
+      const x = (elRect.left - parentRect.left) / scale;
+      const y = (elRect.top - parentRect.top) / scale;
+      return {
+        scaleofImage,
+        x,
+        y,
+      };
+    }
+  
   if (imageEl) {
     let newClassName = ''
     const imageRect = imageEl.getBoundingClientRect();
+    const {scaleofImage ,x,y,} =  getTransformValues(imageEl)
+    
     if(parent.classList.contains("landscape")){
       newClassName =  imageEl.classList[2]
     }
     image_slide = {
+      scaleofImage ,
       src: imageEl.src || '',
-      x: Math.round((imageRect.left - parentRect.left) / scale),
-      y: Math.round((imageRect.top - parentRect.top) / scale),
-      w: Math.round(imageRect.width / scale),
-      h: Math.round(imageRect.height / scale),
+      x: Math.round(x),
+      y: Math.round(y),
+      w: Math.round(imageRect.width / scale)/scaleofImage,
+      h: Math.round(imageRect.height / scale)/scaleofImage,
       attr:newClassName || ''
     };
   }
@@ -735,6 +774,7 @@ export function extractSlideData(slide, index) {
     text: normalizeTextArray(text),
     author_slide: author_slide ? author_slide : '',
     author_pres: author_pres ? author_pres : '',
+    img_wrapper,
     image: image_slide || '',
     bg_Image:bg_slide  || '',
     style: innerSlide?.classList[1] || 'default',
@@ -763,6 +803,8 @@ getDownloadModalBtn.addEventListener("click", () => {
   loader.classList.remove("hidden")
   saveSlidesToLocalStorage()
   loadSlidesAndGenerate(slideDataArray)
+  const currentData = JSON.parse(localStorage.getItem('slidesData')) 
+  savePresentation(currentData , token)
 })
 
 export function renderThumbnails() {
@@ -875,15 +917,33 @@ export function renderThumbnails() {
       });
     });
 }
+export function checkSteps(){
+  const undoBtn = document.querySelector(".step-back");
+  const undoFwd = document.querySelector(".step-forward");
+  let steps =JSON.parse(localStorage.getItem('steps')) 
+
+  if(undoBtn && undoFwd){
+    if(steps.past.length === 0){ 
+      undoBtn.style.color = "grey"
+      undoBtn.style.cursor = "not-allowed"
+    }else{
+      undoBtn.style.color = "black"
+      undoBtn.style.cursor = "pointer"
+    }
+    if(steps.future.length === 0){
+      undoFwd.style.color = "grey"
+      undoFwd.style.cursor = "not-allowed"
+    }else{
+      undoFwd.style.color = "black"
+      undoFwd.style.cursor = "pointer"
+    }
+  }
+}
 
 export function saveStep() {
   const currentState = JSON.parse(localStorage.getItem('slidesData'));
   if (!currentState) return;
-  const steps = JSON.parse(localStorage.getItem('steps')) || {
-    past: [],
-    present: null,
-    future: []
-  };
+  const steps = JSON.parse(localStorage.getItem('steps'))
 
   if (steps.present) {
     steps.past.push(steps.present);
@@ -896,6 +956,7 @@ export function saveStep() {
   steps.future = [];
 
   localStorage.setItem('steps', JSON.stringify(steps));
+  checkSteps()
 }
 
 export function undoStep() {
@@ -903,20 +964,24 @@ export function undoStep() {
   const steps = JSON.parse(localStorage.getItem('steps'));
   if (!steps || steps.past.length === 0) return;
 
-  steps.future.unshift(steps.present); // можно делать redo
+  steps.future.unshift(steps.present);
   if (steps.future.length > 5) steps.future.pop();
 
   steps.present = steps.past.pop();
 
   localStorage.setItem('steps', JSON.stringify(steps));
+  
+
+requestAnimationFrame(() => {
   initJson(steps.present);
   updateScale();
   renderThumbnails();
   CreateCropperImage();
   saveSlidesToLocalStorage();
   initDragAndDrop(".draggable", ".editor-slide-inner");
+  checkSteps();
+  });
   return steps.present;
-
 }
 
 export function redoStep() {
@@ -929,12 +994,15 @@ export function redoStep() {
   steps.present = steps.future.shift();
 
   localStorage.setItem('steps', JSON.stringify(steps));
+  requestAnimationFrame(() => {
   initJson(steps.present);
   updateScale();
   renderThumbnails();
   initDragAndDrop(".draggable", ".editor-slide-inner");
   saveSlidesToLocalStorage();
   CreateCropperImage();
+  checkSteps();
+  });
   return steps.present;
 }
 
@@ -944,6 +1012,7 @@ export function attachEditableListeners() {
   editableElements.forEach(el => {
     if (el.dataset.listenerAttached !== 'true') {
       el.addEventListener('blur', () => {
+        saveSlidesToLocalStorage()
         saveStep();
       });
       el.dataset.listenerAttached = 'true';
@@ -1054,7 +1123,6 @@ document.addEventListener("DOMContentLoaded",async () => {
   saveSlide.addEventListener('click' , ()=>{
     saveSlidesToLocalStorage()
     const currentData = JSON.parse(localStorage.getItem('slidesData')) 
-    
     savePresentation(currentData , token)
   })
   updateScale()
