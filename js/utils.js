@@ -1103,52 +1103,48 @@ document.addEventListener("DOMContentLoaded",async () => {
     const fixIosKeyboard = () => {
       clearTimeout(debounceTimeout);
       debounceTimeout = setTimeout(() => {
-        const bottomOffset = window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop;
-  
+        const viewport = window.visualViewport;
+        const bottomOffset = window.innerHeight - viewport.height - viewport.offsetTop;
         if (bottomOffset > 150) {
           if (!keyboardOpen) {
             scrollYBeforeKeyboard = window.scrollY;
+            keyboardOpen = true;
           }
-          keyboardOpen = true;
           actions.style.position = 'absolute';
           actions.style.bottom = `${bottomOffset}px`;
         } else {
-          actions.style.position = 'fixed';
-          actions.style.bottom = '0';
+          if (keyboardOpen) {
+            keyboardOpen = false;
+            setTimeout(() => {
+              document.body.style.transform = 'translateY(0)';
+              setTimeout(() => {
+                actions.style.position = 'fixed';
+                actions.style.bottom = '0';
+                window.scrollTo(0, scrollYBeforeKeyboard);
+                document.body.style.transform = '';
+              }, 0);
+            }, 200);
+          }
         }
-      }, 50);
+      }, 100);
     };
   
-    const resetLayout = () => {
+    const onFocusIn = () => {
+      scrollYBeforeKeyboard = window.scrollY;
+    };
+  
+    const onTouchStart = () => {
       if (keyboardOpen) {
-        setTimeout(() => {
-          // ✅ Safari fix: force repaint so scrollTo works
-          document.body.style.transform = 'translateY(0px)';
-          setTimeout(() => {
-            window.scrollTo(0, scrollYBeforeKeyboard);
-            actions.style.position = 'fixed';
-            actions.style.bottom = '0';
-            keyboardOpen = false;
-            document.body.style.transform = ''; // clean up
-          }, 0);
-        }, 300);
+        fixIosKeyboard();
       }
     };
   
     window.visualViewport.addEventListener('resize', fixIosKeyboard);
     window.visualViewport.addEventListener('scroll', fixIosKeyboard);
   
-    document.addEventListener('focusin', () => {
-      scrollYBeforeKeyboard = window.scrollY;
-    });
-  
-    document.addEventListener('focusout', resetLayout);
-  
-    document.addEventListener('touchstart', () => {
-      if (keyboardOpen) {
-        resetLayout();
-      }
-    });
+    document.addEventListener('focusin', onFocusIn);
+    document.addEventListener('focusout', fixIosKeyboard);
+    document.addEventListener('touchstart', onTouchStart);
   }
   
   
