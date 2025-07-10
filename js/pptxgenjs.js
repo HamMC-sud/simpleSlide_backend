@@ -421,23 +421,38 @@ export async function generatePptxFromSlides(slidesData) {
     }
   }
   if (window.innerWidth < 769) {
-    const rawBlob = await pptx.write("blob");
-    const pptxBlob = new Blob([rawBlob], {
-      type: "application/vnd.openxmlformats-officedocument.presentationml.presentation"
-    });
-    const url = URL.createObjectURL(pptxBlob);
-  
-    setTimeout(() => {
+  const rawBlob = await pptx.write("blob");
+  const pptxBlob = new Blob([rawBlob], {
+    type: "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+  });
+
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+  if (isIOS) {
+    // iOS-specific workaround
+    const reader = new FileReader();
+    reader.onloadend = function () {
       const a = document.createElement("a");
-      a.href = url;
+      a.href = reader.result;
       a.download = "presentation.pptx";
       a.style.display = "none";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 100);
+    };
+    reader.readAsDataURL(pptxBlob);
   } else {
+    const url = URL.createObjectURL(pptxBlob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "presentation.pptx";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+} else {
     await pptx.writeFile({ fileName: "presentation.pptx" });
   }
 }
