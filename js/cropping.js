@@ -9,6 +9,7 @@ const cropperBox = document.querySelector(".cropper-box");
 const cropInner = document.querySelector(".cropper-grid");
 const cropBtnsHolder = document.querySelector(".cropper-controls")
 const cropSaveBtn = document.querySelector(".save-button")
+const saveSlide = document.querySelector(".action.save")
 let isEditing = false;
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -73,7 +74,7 @@ function handleReplace(e) {
     try {
       const newUrl = await uploadPhoto(file, token, slideId, activeImage.src);
       if (newUrl) {
-        activeImage.src = newUrl;
+        activeImage.src = `${newUrl}?t=${Date.now()}`;
         activeImage.dataset.originalSrc = newUrl;
         activeImage.style.height = `${minHeight}px`;
         activeImage.style.width = "auto";
@@ -86,6 +87,7 @@ function handleReplace(e) {
       console.error("Upload failed", err);
     }
     saveSlidesToLocalStorage()
+    saveSlide.style.display = "flex"
   });
 
   document.body.appendChild(input);
@@ -390,4 +392,5 @@ function initializeSliderFromScale() {
         saveSlidesToLocalStorage()
         const currentData = JSON.parse(localStorage.getItem('slidesData')) 
         savePresentation(currentData , token)
+        saveSlide.style.display = "flex"
     }
